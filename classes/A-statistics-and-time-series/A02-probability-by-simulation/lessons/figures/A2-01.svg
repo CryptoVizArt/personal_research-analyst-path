@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 360 220" width="540" height="330" role="img" aria-label="Share of up days per year for Bitcoin from 2018 to 2025, shown as the distance from 50 percent">
+<style>svg text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.cell{fill:#d2dad5}.hit{fill:#1c6c88}
+.lab{fill:#17211d;font-size:13.5px;font-weight:500}.sub{fill:#56645e;font-size:12px}
+.val{fill:#17211d;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:500}
+.track{fill:#d2dad5}.fill{fill:#1c6c88}.ghost{fill:#56645e;opacity:.45}
+.ref{stroke:#56645e;stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:#d2dad5;stroke-width:1}.line{fill:none;stroke:#1c6c88;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:#1c6c88;opacity:.14}.pt{fill:#1c6c88}.pt2{fill:#ffffff;stroke:#56645e;stroke-width:1.5}
+.fill2{fill:#56645e;opacity:.7}.line2{fill:none;stroke:#56645e;stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:#56645e;stroke-width:1}.dotp{fill:#1c6c88;opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}</style>
+<rect x="-10" y="-10" width="360" height="220" fill="#ffffff"/>
+        <line class="grid" x1="40" y1="165.2" x2="332" y2="165.2"/><text class="sub end" x="35" y="169.2">47%</text>
+        <line class="grid" x1="40" y1="126.9" x2="332" y2="126.9"/><text class="sub end" x="35" y="130.9">50%</text>
+        <line class="grid" x1="40" y1="88.6" x2="332" y2="88.6"/><text class="sub end" x="35" y="92.6">53%</text>
+        <line class="grid" x1="40" y1="50.3" x2="332" y2="50.3"/><text class="sub end" x="35" y="54.3">56%</text>
+        <rect class="fill" x="50.0" y="114.7" width="22.8" height="12.2"/>
+        <rect class="fill" x="85.6" y="107.7" width="22.8" height="19.2"/>
+        <rect class="fill" x="121.2" y="29.2" width="22.8" height="97.7"/>
+        <rect class="fill" x="156.8" y="86.7" width="22.8" height="40.2"/>
+        <rect class="fill2" x="192.4" y="126.9" width="22.8" height="22.7"/>
+        <rect class="fill" x="228.0" y="118.2" width="22.8" height="8.7"/>
+        <rect class="fill" x="263.6" y="92.0" width="22.8" height="34.9"/>
+        <rect class="fill" x="299.2" y="118.2" width="22.8" height="8.7"/>
+        <line class="axis" x1="40" y1="126.9" x2="332" y2="126.9"/>
+        <text class="sub mid" x="61.4" y="194">'18</text>
+        <text class="sub mid" x="97.0" y="194">'19</text>
+        <text class="sub mid" x="132.6" y="194">'20</text>
+        <text class="sub mid" x="168.2" y="194">'21</text>
+        <text class="sub mid" x="203.8" y="194">'22</text>
+        <text class="sub mid" x="239.4" y="194">'23</text>
+        <text class="sub mid" x="275.0" y="194">'24</text>
+        <text class="sub mid" x="310.6" y="194">'25</text>
+      </svg>

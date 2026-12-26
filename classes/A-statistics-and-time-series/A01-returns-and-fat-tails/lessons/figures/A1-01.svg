@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 360 220" width="540" height="330" role="img" aria-label="Days per year from 2017 to 2025 when Bitcoin moved more than 1,000 dollars and more than 5 percent">
+<style>svg text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.cell{fill:#d2dad5}.hit{fill:#1c6c88}
+.lab{fill:#17211d;font-size:13.5px;font-weight:500}.sub{fill:#56645e;font-size:12px}
+.val{fill:#17211d;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:500}
+.track{fill:#d2dad5}.fill{fill:#1c6c88}.ghost{fill:#56645e;opacity:.45}
+.ref{stroke:#56645e;stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:#d2dad5;stroke-width:1}.line{fill:none;stroke:#1c6c88;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:#1c6c88;opacity:.14}.pt{fill:#1c6c88}.pt2{fill:#ffffff;stroke:#56645e;stroke-width:1.5}
+.fill2{fill:#56645e;opacity:.7}.line2{fill:none;stroke:#56645e;stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:#56645e;stroke-width:1}.dotp{fill:#1c6c88;opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}</style>
+<rect x="-10" y="-10" width="360" height="220" fill="#ffffff"/>
+        <line class="grid" x1="40" y1="178.0" x2="332" y2="178.0"/><text class="sub end" x="35" y="182.0">0</text>
+        <line class="grid" x1="40" y1="102.5" x2="332" y2="102.5"/><text class="sub end" x="35" y="106.5">100</text>
+        <line class="grid" x1="40" y1="27.1" x2="332" y2="27.1"/><text class="sub end" x="35" y="31.1">200</text>
+        <rect class="fill2" x="46.3" y="168.9" width="12.1" height="9.1"/>
+        <rect class="fill2" x="78.1" y="170.5" width="12.1" height="7.5"/>
+        <rect class="fill2" x="109.8" y="170.5" width="12.1" height="7.5"/>
+        <rect class="fill2" x="141.6" y="170.5" width="12.1" height="7.5"/>
+        <rect class="fill2" x="173.3" y="31.6" width="12.1" height="146.4"/>
+        <rect class="fill2" x="205.0" y="122.2" width="12.1" height="55.8"/>
+        <rect class="fill2" x="236.8" y="145.6" width="12.1" height="32.4"/>
+        <rect class="fill2" x="268.5" y="52.7" width="12.1" height="125.3"/>
+        <rect class="fill2" x="300.3" y="23.3" width="12.1" height="154.7"/>
+        <rect class="fill" x="59.7" y="110.1" width="12.1" height="67.9"/>
+        <rect class="fill" x="91.4" y="121.4" width="12.1" height="56.6"/>
+        <rect class="fill" x="123.2" y="144.8" width="12.1" height="33.2"/>
+        <rect class="fill" x="154.9" y="146.3" width="12.1" height="31.7"/>
+        <rect class="fill" x="186.6" y="123.7" width="12.1" height="54.3"/>
+        <rect class="fill" x="218.4" y="150.1" width="12.1" height="27.9"/>
+        <rect class="fill" x="250.1" y="162.2" width="12.1" height="15.8"/>
+        <rect class="fill" x="281.9" y="159.9" width="12.1" height="18.1"/>
+        <rect class="fill" x="313.6" y="168.9" width="12.1" height="9.1"/>
+        <text class="sub mid" x="59.0" y="194">'17</text>
+        <text class="sub mid" x="90.8" y="194">'18</text>
+        <text class="sub mid" x="122.5" y="194">'19</text>
+        <text class="sub mid" x="154.3" y="194">'20</text>
+        <text class="sub mid" x="186.0" y="194">'21</text>
+        <text class="sub mid" x="217.7" y="194">'22</text>
+        <text class="sub mid" x="249.5" y="194">'23</text>
+        <text class="sub mid" x="281.2" y="194">'24</text>
+        <text class="sub mid" x="313.0" y="194">'25</text>
+      </svg>

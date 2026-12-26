@@ -25,6 +25,8 @@ GitHub shows an HTML file as source code. The ways to open a page on a computer 
 5. Set the names at the top of every card: class, module, lesson and concept.
 6. Fill the four `path:` meta tags in the head: lesson id, module id, day and title. `tracker.py` reads them to list what is built.
 7. Point the "All lessons" link at `index.html` in the repo root, and end the last card with a link to the next lesson.
+8. Run `python make_markdown.py` in the repo root. It writes the markdown copy of the lesson, saves each chart as an `.svg` file and updates `classes/README.md`.
+9. Run `python tracker.py <yourname>` so the tracker lists the new lesson.
 
 ## Card rules
 

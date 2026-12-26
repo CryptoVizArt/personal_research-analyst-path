@@ -4,19 +4,20 @@ A self-paced path to an **intermediate quantitative skillset**: 36 modules and 4
 
 The plan is fixed. Lessons, labs and artifacts are added module by module. The first 10 lessons are built, and [the tracker](learners/maz/tracker.md) lists what exists.
 
-**New here?** Go to [Start from zero](#9-start-from-zero-fetch-or-rebuild). It shows how to fetch what is already built and how to rebuild the rest yourself.
+**New here?** Read the first lesson on GitHub from [the lesson list](classes/README.md), or go to [Start from zero](#9-start-from-zero-fetch-or-rebuild) to make your own copy. To study with an AI assistant, see [section 10](#10-load-it-into-an-ai-conversation).
 
 | File | What it is |
 | --- | --- |
 | `README.md` | The master plan and the design of this repo. You are reading it |
 | [`RESEARCH.md`](RESEARCH.md) | The research the path is built on, with sources |
 | [`map.html`](map.html) | The interactive map of the three tracks. Download it and open it in a browser |
-| [`index.html`](index.html) | The lessons that are built, in reading order. Start here once the repo is on your machine |
-| [`classes/`](classes/) | The lesson pages, one folder per module |
+| [`classes/`](classes/) | The lessons, one folder per module. [`classes/README.md`](classes/README.md) lists them in reading order, and each one can be read on GitHub |
+| [`index.html`](index.html) | The same list as a page for your browser, once the repo is on your machine |
+| [`CLAUDE.md`](CLAUDE.md) | The guide an AI assistant reads when you load this repo into a conversation |
 | [`tracker.py`](tracker.py) | Writes your tracker file: what is built, what you have read, what you have learned |
 | [`templates/`](templates/) | The blank HTML lesson page and a sample lesson with three cards, one per class |
 
-**Contents:** [The path in one picture](#1-the-path-in-one-picture) · [How far it goes](#2-how-far-it-goes) · [How a module works](#3-how-a-module-works) · [Pace](#4-pace) · [Modules](#5-modules) · [Where the classes cross](#6-where-the-classes-cross) · [Capstones](#7-capstones) · [Repo design](#8-repo-design) · [Start from zero](#9-start-from-zero-fetch-or-rebuild)
+**Contents:** [The path in one picture](#1-the-path-in-one-picture) · [How far it goes](#2-how-far-it-goes) · [How a module works](#3-how-a-module-works) · [Pace](#4-pace) · [Modules](#5-modules) · [Where the classes cross](#6-where-the-classes-cross) · [Capstones](#7-capstones) · [Repo design](#8-repo-design) · [Start from zero](#9-start-from-zero-fetch-or-rebuild) · [Load it into an AI conversation](#10-load-it-into-an-ai-conversation)
 
 ## 1. The path in one picture
 
@@ -482,13 +483,16 @@ research-analyst-path/
 ├─ map.html                  interactive map
 ├─ index.html                the lessons that are built, in reading order
 ├─ tracker.py                writes learners/<you>/tracker.md
+├─ make_markdown.py          writes a markdown copy of every lesson, and classes/README.md
+├─ CLAUDE.md, AGENTS.md      the guide an AI assistant reads when the repo is loaded
 ├─ templates/                lesson.html, sample-lesson.html and the script behind its charts
 ├─ classes/
 │  ├─ A-statistics-and-time-series/
 │  │  └─ A04-tests-and-multiple-testing/
 │  │     ├─ README.md        the lessons in order, with links to their web pages
 │  │     ├─ lessons/         01-short-name.html, one page per lesson, 5 or 6 cards
-│  │     │  └─ figures/      scripts for charts drawn from data
+│  │     │  │                01-short-name.md, the same lesson for reading on GitHub
+│  │     │  └─ figures/      the data script, and each chart as an .svg file
 │  │     ├─ lab/
 │  │     │  ├─ spec.md       the task, the data, the known answers
 │  │     │  ├─ agent-brief.md   what you hand to your coding agent
@@ -626,10 +630,11 @@ Leave other folders under `learners/` alone. They hold someone else's record. To
 
 ### Step 3 · Open the pages
 
-`map.html` and every lesson are HTML pages, and GitHub shows HTML as source code. Pick the row that fits.
+Every lesson exists twice: as an HTML card deck to swipe through, and as a markdown page with the same cards and charts. GitHub shows HTML as source code, so pick the row that fits.
 
 | Where you read | How |
 | --- | --- |
+| On github.com, phone or computer | Open [`classes/README.md`](classes/README.md) and follow "Read here". No setup |
 | Computer | Open the file from your clone in a browser, for example `templates/sample-lesson.html` |
 | Phone on the same Wi-Fi | Run `python -m http.server 8000` in the repo folder, then open `http://<your computer's address>:8000/` on the phone |
 | Phone anywhere | Turn on GitHub Pages for your fork (Settings, Pages, deploy from branch `main`). The pages are then at `https://<you>.github.io/personal_research-analyst-path/`. On GitHub's free plan this needs a public repo |
@@ -642,16 +647,16 @@ One lesson a day, five cards a lesson. The classes take turns, starting with **C
 
 | Day | Module | Lesson |
 | --- | --- | --- |
-| 1 | C1 Reading Python | [Read a script line by line](classes/C-ai-engineering/C01-reading-python/lessons/01-read-a-script-line-by-line.html) |
-| 2 | A1 Returns and fat tails | [From prices to returns](classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/01-from-prices-to-returns.html) |
-| 3 | B1 Asset classes and return drivers | [What each asset pays you for](classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/01-what-each-asset-pays-you-for.html) |
-| 4 | C1 Reading Python | [Reading tables in pandas](classes/C-ai-engineering/C01-reading-python/lessons/02-reading-tables-in-pandas.html) |
-| 5 | A1 Returns and fat tails | [Fat tails](classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/02-fat-tails.html) |
-| 6 | B1 Asset classes and return drivers | [Rates and risk premia](classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/02-rates-and-risk-premia.html) |
-| 7 | C1 Reading Python | [Functions, loops and branches](classes/C-ai-engineering/C01-reading-python/lessons/03-functions-loops-and-branches.html) |
-| 8 | A2 Probability by simulation | [Probability as counting](classes/A-statistics-and-time-series/A02-probability-by-simulation/lessons/01-probability-as-counting.html) |
-| 9 | B1 Asset classes and return drivers | [One table for all assets](classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/03-one-table-for-all-assets.html) |
-| 10 | C1 Reading Python | [Dates, joins and the classic bugs](classes/C-ai-engineering/C01-reading-python/lessons/04-dates-joins-and-the-classic-bugs.html) |
+| 1 | C1 Reading Python | [Read a script line by line](classes/C-ai-engineering/C01-reading-python/lessons/01-read-a-script-line-by-line.md) |
+| 2 | A1 Returns and fat tails | [From prices to returns](classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/01-from-prices-to-returns.md) |
+| 3 | B1 Asset classes and return drivers | [What each asset pays you for](classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/01-what-each-asset-pays-you-for.md) |
+| 4 | C1 Reading Python | [Reading tables in pandas](classes/C-ai-engineering/C01-reading-python/lessons/02-reading-tables-in-pandas.md) |
+| 5 | A1 Returns and fat tails | [Fat tails](classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/02-fat-tails.md) |
+| 6 | B1 Asset classes and return drivers | [Rates and risk premia](classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/02-rates-and-risk-premia.md) |
+| 7 | C1 Reading Python | [Functions, loops and branches](classes/C-ai-engineering/C01-reading-python/lessons/03-functions-loops-and-branches.md) |
+| 8 | A2 Probability by simulation | [Probability as counting](classes/A-statistics-and-time-series/A02-probability-by-simulation/lessons/01-probability-as-counting.md) |
+| 9 | B1 Asset classes and return drivers | [One table for all assets](classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/03-one-table-for-all-assets.md) |
+| 10 | C1 Reading Python | [Dates, joins and the classic bugs](classes/C-ai-engineering/C01-reading-python/lessons/04-dates-joins-and-the-classic-bugs.md) |
 
 ### Step 4 · Take each module by route A or route B
 
@@ -724,6 +729,28 @@ Pass any two of these, then mark the module as learned in your tracker.
 - **Break it.** You put in a known bug and the output changed the way you expected.
 - **Known answer.** The code reproduced a number already known to be right.
 - **Read it.** You read an agent-written function and said what it returns before running it.
+
+## 10. Load it into an AI conversation
+
+An assistant can pick the repo up from its link. [`CLAUDE.md`](CLAUDE.md) tells it what the path is, which files to open and how to take you through a lesson card by card. The markdown lessons are light enough to load whole: about a third of the size of the HTML pages.
+
+| Where | How to load it |
+| --- | --- |
+| Claude, in a chat | Choose "Add from GitHub" from the + menu, paste the repo link, then send your message. Steps are in [Anthropic's guide](https://support.claude.com/en/articles/10167454-use-the-github-integration) |
+| Claude, in a project | Add the repo to the project's knowledge from GitHub |
+| Another assistant that can browse | Paste the repo link together with the prompt below |
+| A coding agent in a terminal | Clone the repo and start the agent inside it. It finds `CLAUDE.md` or `AGENTS.md` on its own |
+
+The repo has to be visible to whoever loads it: public, or private with that person added as a collaborator.
+
+A prompt to start with:
+
+```text
+Load this repo: https://github.com/CryptoVizArt/personal_research-analyst-path
+Read CLAUDE.md first, then README.md and classes/README.md.
+My name for the tracker is <name>. Take me through the next lesson I have not read, one card at a time.
+Ask the "Predict first" question, wait for my answer, then walk me through the card.
+```
 
 ## Status and licence
 

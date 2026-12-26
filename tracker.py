@@ -119,7 +119,8 @@ def render(name, read, learned, checks, notes):
            "## Lessons, in reading order", "",
            "| Day | Lesson | Title | Cards built | Read on |", "| --- | --- | --- | --- | --- |"]
     for l in ls:
-        out.append(f"| {l['day']} | {l['id']} | [{l['title']}]({up}{l['path']}) | {l['cards']} | {read.get(l['id']) or EMPTY} |")
+        page = l["path"][:-5] + ".md" if (ROOT / (l["path"][:-5] + ".md")).exists() else l["path"]
+        out.append(f"| {l['day']} | {l['id']} | [{l['title']}]({up}{page}) | {l['cards']} | {read.get(l['id']) or EMPTY} |")
     if not ls:
         out.append("| | | No lesson is built yet | | |")
 

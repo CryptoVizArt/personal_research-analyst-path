@@ -139,7 +139,7 @@ figure .scroll{margin:0}figure table{font-size:12.5px}figure td,figure th{paddin
 <span class="ln"> 2</span>  sp = shiller["SP500"]
 <span class="ln"> 3</span>  both = pd.concat([btc, sp], axis=1)
 <span class="ln"> 4</span>  print(len(both.dropna()))</pre>
-      <figcaption>Monthly Bitcoin closes joined with Shiller's monthly S&P 500 prices.</figcaption>
+      <figcaption>Monthly Bitcoin closes joined with Shiller's monthly S&amp;P 500 prices.</figcaption>
     </figure>
     <h3>The point</h3>
     <p>The script prints 0. pandas joins two tables by matching their row labels exactly. Bitcoin's month is stamped 2014-01-31 and the S&amp;P 500's is stamped 2014-01-01. No label matches, every row has one empty side, and <code>dropna()</code> removes all of them.</p>

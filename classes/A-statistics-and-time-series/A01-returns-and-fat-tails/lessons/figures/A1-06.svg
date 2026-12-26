@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 360 220" width="540" height="330" role="img" aria-label="Histogram of Bitcoin daily log returns from 2018 to 2025 in one percent bins, with a normal curve of the same mean and volatility">
+<style>svg text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.cell{fill:#d2dad5}.hit{fill:#1c6c88}
+.lab{fill:#17211d;font-size:13.5px;font-weight:500}.sub{fill:#56645e;font-size:12px}
+.val{fill:#17211d;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:500}
+.track{fill:#d2dad5}.fill{fill:#1c6c88}.ghost{fill:#56645e;opacity:.45}
+.ref{stroke:#56645e;stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:#d2dad5;stroke-width:1}.line{fill:none;stroke:#1c6c88;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:#1c6c88;opacity:.14}.pt{fill:#1c6c88}.pt2{fill:#ffffff;stroke:#56645e;stroke-width:1.5}
+.fill2{fill:#56645e;opacity:.7}.line2{fill:none;stroke:#56645e;stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:#56645e;stroke-width:1}.dotp{fill:#1c6c88;opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}</style>
+<rect x="-10" y="-10" width="360" height="220" fill="#ffffff"/>
+        <line class="grid" x1="40" y1="178.0" x2="332" y2="178.0"/><text class="sub end" x="35" y="182.0">0</text>
+        <line class="grid" x1="40" y1="124.5" x2="332" y2="124.5"/><text class="sub end" x="35" y="128.5">200</text>
+        <line class="grid" x1="40" y1="70.9" x2="332" y2="70.9"/><text class="sub end" x="35" y="74.9">400</text>
+        <line class="grid" x1="40" y1="17.4" x2="332" y2="17.4"/><text class="sub end" x="35" y="21.4">600</text>
+        <rect class="fill" x="40.8" y="177.2" width="8.2" height="0.8"/>
+        <rect class="fill" x="50.5" y="177.7" width="8.2" height="0.6"/>
+        <rect class="fill" x="60.2" y="177.7" width="8.2" height="0.6"/>
+        <rect class="fill" x="70.0" y="175.3" width="8.2" height="2.7"/>
+        <rect class="fill" x="79.7" y="174.3" width="8.2" height="3.7"/>
+        <rect class="fill" x="89.4" y="175.1" width="8.2" height="2.9"/>
+        <rect class="fill" x="99.2" y="174.5" width="8.2" height="3.5"/>
+        <rect class="fill" x="108.9" y="173.7" width="8.2" height="4.3"/>
+        <rect class="fill" x="118.6" y="167.6" width="8.2" height="10.4"/>
+        <rect class="fill" x="128.4" y="164.3" width="8.2" height="13.7"/>
+        <rect class="fill" x="138.1" y="156.6" width="8.2" height="21.4"/>
+        <rect class="fill" x="147.8" y="144.5" width="8.2" height="33.5"/>
+        <rect class="fill" x="157.6" y="129.5" width="8.2" height="48.5"/>
+        <rect class="fill" x="167.3" y="96.6" width="8.2" height="81.4"/>
+        <rect class="fill" x="177.0" y="30.7" width="8.2" height="147.3"/>
+        <rect class="fill" x="186.8" y="24.3" width="8.2" height="153.7"/>
+        <rect class="fill" x="196.5" y="85.4" width="8.2" height="92.6"/>
+        <rect class="fill" x="206.2" y="122.3" width="8.2" height="55.7"/>
+        <rect class="fill" x="216.0" y="142.7" width="8.2" height="35.3"/>
+        <rect class="fill" x="225.7" y="151.8" width="8.2" height="26.2"/>
+        <rect class="fill" x="235.4" y="167.3" width="8.2" height="10.7"/>
+        <rect class="fill" x="245.2" y="170.2" width="8.2" height="7.8"/>
+        <rect class="fill" x="254.9" y="169.4" width="8.2" height="8.6"/>
+        <rect class="fill" x="264.6" y="174.8" width="8.2" height="3.2"/>
+        <rect class="fill" x="274.4" y="172.6" width="8.2" height="5.4"/>
+        <rect class="fill" x="284.1" y="174.8" width="8.2" height="3.2"/>
+        <rect class="fill" x="293.8" y="177.2" width="8.2" height="0.8"/>
+        <rect class="fill" x="303.6" y="176.4" width="8.2" height="1.6"/>
+        <rect class="fill" x="313.3" y="177.7" width="8.2" height="0.6"/>
+        <rect class="fill" x="323.0" y="177.2" width="8.2" height="0.8"/>
+        <polyline class="line2" points="44.9,178.0 54.6,178.0 64.3,177.9 74.1,177.7 83.8,177.1 93.5,176.0 103.3,173.7 113.0,169.6 122.7,163.0 132.5,153.1 142.2,140.1 151.9,124.9 161.7,109.5 171.4,96.7 181.1,89.2 190.9,88.7 200.6,95.4 210.3,107.7 220.1,122.9 229.8,138.3 239.5,151.7 249.3,161.9 259.0,169.0 268.7,173.3 278.5,175.8 288.2,177.0 297.9,177.6 307.7,177.9 317.4,177.9 327.1,178.0"/>
+        <text class="sub mid" x="88.7" y="194">−10%</text>
+        <text class="sub mid" x="137.3" y="194">−5%</text>
+        <text class="sub mid" x="186.0" y="194">0</text>
+        <text class="sub mid" x="234.7" y="194">+5%</text>
+        <text class="sub mid" x="283.3" y="194">+10%</text>
+      </svg>

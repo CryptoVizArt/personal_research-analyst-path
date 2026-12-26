@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 360 204" width="540" height="306" role="img" aria-label="US stocks 1926 to 2025: yearly return split into dividends, earnings growth and change in valuation">
+<style>svg text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.cell{fill:#d2dad5}.hit{fill:#a2540e}
+.lab{fill:#17211d;font-size:13.5px;font-weight:500}.sub{fill:#56645e;font-size:12px}
+.val{fill:#17211d;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:500}
+.track{fill:#d2dad5}.fill{fill:#a2540e}.ghost{fill:#56645e;opacity:.45}
+.ref{stroke:#56645e;stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:#d2dad5;stroke-width:1}.line{fill:none;stroke:#a2540e;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:#a2540e;opacity:.14}.pt{fill:#a2540e}.pt2{fill:#ffffff;stroke:#56645e;stroke-width:1.5}
+.fill2{fill:#56645e;opacity:.7}.line2{fill:none;stroke:#56645e;stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:#56645e;stroke-width:1}.dotp{fill:#a2540e;opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}</style>
+<rect x="-10" y="-10" width="360" height="204" fill="#ffffff"/>
+        <text class="lab" x="0" y="16">Dividends</text>
+        <rect class="fill" x="0.0" y="24" width="69.7" height="16" rx="3"/>
+        <text class="val" x="76.7" y="37">3.7%</text>
+        <text class="lab" x="0" y="62">Growth in earnings</text>
+        <rect class="fill" x="0.0" y="70" width="101.6" height="16" rx="3"/>
+        <text class="val" x="108.6" y="83">5.4%</text>
+        <text class="lab" x="0" y="108">Change in valuation</text>
+        <rect class="fill" x="0.0" y="116" width="20.3" height="16" rx="3"/>
+        <text class="val" x="27.3" y="129">1.1%</text>
+        <text class="lab" x="0" y="154">Total return per year</text>
+        <rect class="fill2" x="0.0" y="162" width="197.2" height="16" rx="3"/>
+        <text class="val" x="204.2" y="175">10.4%</text>
+      </svg>

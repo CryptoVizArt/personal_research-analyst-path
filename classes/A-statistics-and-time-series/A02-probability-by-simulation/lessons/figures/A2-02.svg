@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 360 158" width="540" height="237" role="img" aria-label="Chance that Bitcoin closes up: on all days, after an up day, and after a down day">
+<style>svg text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.cell{fill:#d2dad5}.hit{fill:#1c6c88}
+.lab{fill:#17211d;font-size:13.5px;font-weight:500}.sub{fill:#56645e;font-size:12px}
+.val{fill:#17211d;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:500}
+.track{fill:#d2dad5}.fill{fill:#1c6c88}.ghost{fill:#56645e;opacity:.45}
+.ref{stroke:#56645e;stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:#d2dad5;stroke-width:1}.line{fill:none;stroke:#1c6c88;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:#1c6c88;opacity:.14}.pt{fill:#1c6c88}.pt2{fill:#ffffff;stroke:#56645e;stroke-width:1.5}
+.fill2{fill:#56645e;opacity:.7}.line2{fill:none;stroke:#56645e;stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:#56645e;stroke-width:1}.dotp{fill:#1c6c88;opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}</style>
+<rect x="-10" y="-10" width="360" height="158" fill="#ffffff"/>
+        <text class="lab" x="0" y="16">All days</text>
+        <rect class="fill2" x="0.0" y="24" width="175.1" height="16" rx="3"/>
+        <text class="val" x="182.1" y="37">52.0%</text>
+        <text class="lab" x="0" y="62">After an up day</text>
+        <rect class="fill" x="0.0" y="70" width="163.8" height="16" rx="3"/>
+        <text class="val" x="170.8" y="83">48.6%</text>
+        <text class="lab" x="0" y="108">After a down day</text>
+        <rect class="fill" x="0.0" y="116" width="187.4" height="16" rx="3"/>
+        <text class="val" x="194.4" y="129">55.6%</text>
+      </svg>

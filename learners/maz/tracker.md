@@ -29,16 +29,16 @@ Learned  ░░░░░░░░░░░░░░░░░░░░  0 of 619 
 
 | Day | Lesson | Title | Cards built | Read on |
 | --- | --- | --- | --- | --- |
-| 1 | C1-L1 | [Read a script line by line](../../classes/C-ai-engineering/C01-reading-python/lessons/01-read-a-script-line-by-line.html) | 5 | not yet |
-| 2 | A1-L1 | [From prices to returns](../../classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/01-from-prices-to-returns.html) | 5 | not yet |
-| 3 | B1-L1 | [What each asset pays you for](../../classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/01-what-each-asset-pays-you-for.html) | 5 | not yet |
-| 4 | C1-L2 | [Reading tables in pandas](../../classes/C-ai-engineering/C01-reading-python/lessons/02-reading-tables-in-pandas.html) | 5 | not yet |
-| 5 | A1-L2 | [Fat tails](../../classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/02-fat-tails.html) | 5 | not yet |
-| 6 | B1-L2 | [Rates and risk premia](../../classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/02-rates-and-risk-premia.html) | 5 | not yet |
-| 7 | C1-L3 | [Functions, loops and branches](../../classes/C-ai-engineering/C01-reading-python/lessons/03-functions-loops-and-branches.html) | 5 | not yet |
-| 8 | A2-L1 | [Probability as counting](../../classes/A-statistics-and-time-series/A02-probability-by-simulation/lessons/01-probability-as-counting.html) | 5 | not yet |
-| 9 | B1-L3 | [One table for all assets](../../classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/03-one-table-for-all-assets.html) | 5 | not yet |
-| 10 | C1-L4 | [Dates, joins and the classic bugs](../../classes/C-ai-engineering/C01-reading-python/lessons/04-dates-joins-and-the-classic-bugs.html) | 5 | not yet |
+| 1 | C1-L1 | [Read a script line by line](../../classes/C-ai-engineering/C01-reading-python/lessons/01-read-a-script-line-by-line.md) | 5 | not yet |
+| 2 | A1-L1 | [From prices to returns](../../classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/01-from-prices-to-returns.md) | 5 | not yet |
+| 3 | B1-L1 | [What each asset pays you for](../../classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/01-what-each-asset-pays-you-for.md) | 5 | not yet |
+| 4 | C1-L2 | [Reading tables in pandas](../../classes/C-ai-engineering/C01-reading-python/lessons/02-reading-tables-in-pandas.md) | 5 | not yet |
+| 5 | A1-L2 | [Fat tails](../../classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/02-fat-tails.md) | 5 | not yet |
+| 6 | B1-L2 | [Rates and risk premia](../../classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/02-rates-and-risk-premia.md) | 5 | not yet |
+| 7 | C1-L3 | [Functions, loops and branches](../../classes/C-ai-engineering/C01-reading-python/lessons/03-functions-loops-and-branches.md) | 5 | not yet |
+| 8 | A2-L1 | [Probability as counting](../../classes/A-statistics-and-time-series/A02-probability-by-simulation/lessons/01-probability-as-counting.md) | 5 | not yet |
+| 9 | B1-L3 | [One table for all assets](../../classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/03-one-table-for-all-assets.md) | 5 | not yet |
+| 10 | C1-L4 | [Dates, joins and the classic bugs](../../classes/C-ai-engineering/C01-reading-python/lessons/04-dates-joins-and-the-classic-bugs.md) | 5 | not yet |
 
 ## Modules
 

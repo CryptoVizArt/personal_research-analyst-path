@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 360 220" width="540" height="330" role="img" aria-label="Compound yearly return to the end of 2025 for Bitcoin and US stocks from six different start dates">
+<style>svg text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.cell{fill:#d2dad5}.hit{fill:#a2540e}
+.lab{fill:#17211d;font-size:13.5px;font-weight:500}.sub{fill:#56645e;font-size:12px}
+.val{fill:#17211d;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:500}
+.track{fill:#d2dad5}.fill{fill:#a2540e}.ghost{fill:#56645e;opacity:.45}
+.ref{stroke:#56645e;stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:#d2dad5;stroke-width:1}.line{fill:none;stroke:#a2540e;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:#a2540e;opacity:.14}.pt{fill:#a2540e}.pt2{fill:#ffffff;stroke:#56645e;stroke-width:1.5}
+.fill2{fill:#56645e;opacity:.7}.line2{fill:none;stroke:#56645e;stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:#56645e;stroke-width:1}.dotp{fill:#a2540e;opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}</style>
+<rect x="-10" y="-10" width="360" height="220" fill="#ffffff"/>
+        <line class="grid" x1="40" y1="178.0" x2="332" y2="178.0"/><text class="sub end" x="35" y="182.0">0</text>
+        <line class="grid" x1="40" y1="126.1" x2="332" y2="126.1"/><text class="sub end" x="35" y="130.1">25%</text>
+        <line class="grid" x1="40" y1="74.2" x2="332" y2="74.2"/><text class="sub end" x="35" y="78.2">50%</text>
+        <line class="grid" x1="40" y1="22.4" x2="332" y2="22.4"/><text class="sub end" x="35" y="26.4">75%</text>
+        <rect class="fill" x="50.4" y="77.9" width="17.0" height="100.1"/>
+        <rect class="fill" x="97.5" y="31.4" width="17.0" height="146.6"/>
+        <rect class="fill" x="144.6" y="126.7" width="17.0" height="51.3"/>
+        <rect class="fill" x="191.7" y="58.3" width="17.0" height="119.7"/>
+        <rect class="fill" x="238.7" y="157.7" width="17.0" height="20.3"/>
+        <rect class="fill" x="285.8" y="24.9" width="17.0" height="153.1"/>
+        <rect class="fill2" x="69.2" y="149.6" width="17.0" height="28.4"/>
+        <rect class="fill2" x="116.3" y="147.4" width="17.0" height="30.6"/>
+        <rect class="fill2" x="163.4" y="148.2" width="17.0" height="29.8"/>
+        <rect class="fill2" x="210.5" y="143.0" width="17.0" height="35.0"/>
+        <rect class="fill2" x="257.6" y="154.2" width="17.0" height="23.8"/>
+        <rect class="fill2" x="304.7" y="131.8" width="17.0" height="46.2"/>
+        <text class="sub mid" x="68.3" y="194">2013</text>
+        <text class="sub mid" x="115.4" y="194">2015</text>
+        <text class="sub mid" x="162.5" y="194">2017</text>
+        <text class="sub mid" x="209.5" y="194">2018</text>
+        <text class="sub mid" x="256.6" y="194">2021</text>
+        <text class="sub mid" x="303.7" y="194">2022</text>
+      </svg>

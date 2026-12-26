@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 360 112" width="540" height="168" role="img" aria-label="Bitcoin yearly volatility from monthly returns, measured on month-end prices and on monthly average prices, 2018 to 2025">
+<style>svg text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.cell{fill:#d2dad5}.hit{fill:#6a4c93}
+.lab{fill:#17211d;font-size:13.5px;font-weight:500}.sub{fill:#56645e;font-size:12px}
+.val{fill:#17211d;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:500}
+.track{fill:#d2dad5}.fill{fill:#6a4c93}.ghost{fill:#56645e;opacity:.45}
+.ref{stroke:#56645e;stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:#d2dad5;stroke-width:1}.line{fill:none;stroke:#6a4c93;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:#6a4c93;opacity:.14}.pt{fill:#6a4c93}.pt2{fill:#ffffff;stroke:#56645e;stroke-width:1.5}
+.fill2{fill:#56645e;opacity:.7}.line2{fill:none;stroke:#56645e;stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:#56645e;stroke-width:1}.dotp{fill:#6a4c93;opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}</style>
+<rect x="-10" y="-10" width="360" height="112" fill="#ffffff"/>
+        <text class="lab" x="0" y="16">From month-end closes</text>
+        <rect class="fill" x="0.0" y="24" width="197.3" height="16" rx="3"/>
+        <text class="val" x="204.3" y="37">66.9%</text>
+        <text class="lab" x="0" y="62">From monthly average prices</text>
+        <rect class="fill2" x="0.0" y="70" width="164.6" height="16" rx="3"/>
+        <text class="val" x="171.6" y="83">55.8%</text>
+      </svg>

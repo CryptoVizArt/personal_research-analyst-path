@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 360 220" width="540" height="330" role="img" aria-label="Return against volatility for US stocks, Treasuries, gold and Bitcoin, 2014 to 2025">
+<style>svg text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.cell{fill:#d2dad5}.hit{fill:#a2540e}
+.lab{fill:#17211d;font-size:13.5px;font-weight:500}.sub{fill:#56645e;font-size:12px}
+.val{fill:#17211d;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:500}
+.track{fill:#d2dad5}.fill{fill:#a2540e}.ghost{fill:#56645e;opacity:.45}
+.ref{stroke:#56645e;stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:#d2dad5;stroke-width:1}.line{fill:none;stroke:#a2540e;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:#a2540e;opacity:.14}.pt{fill:#a2540e}.pt2{fill:#ffffff;stroke:#56645e;stroke-width:1.5}
+.fill2{fill:#56645e;opacity:.7}.line2{fill:none;stroke:#56645e;stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:#56645e;stroke-width:1}.dotp{fill:#a2540e;opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}</style>
+<rect x="-10" y="-10" width="360" height="220" fill="#ffffff"/>
+        <line class="grid" x1="40" y1="178.0" x2="332" y2="178.0"/><text class="sub end" x="35" y="182.0">0</text>
+        <line class="grid" x1="40" y1="118.7" x2="332" y2="118.7"/><text class="sub end" x="35" y="122.7">20%</text>
+        <line class="grid" x1="40" y1="59.4" x2="332" y2="59.4"/><text class="sub end" x="35" y="63.4">40%</text>
+        <circle class="pt" cx="89.5" cy="137.4" r="4.5"/>
+        <circle class="pt" cx="64.3" cy="173.0" r="4.5"/>
+        <circle class="pt" cx="86.7" cy="145.2" r="4.5"/>
+        <circle class="pt" cx="290.5" cy="35.0" r="4.5"/>
+        <text class="sub mid" x="123.4" y="194">20%</text>
+        <text class="sub mid" x="206.9" y="194">40%</text>
+        <text class="sub mid" x="290.3" y="194">60%</text>
+        <text class="sub" x="96.5" y="132.4">Stocks</text>
+        <text class="sub" x="71.3" y="177.0">Bonds</text>
+        <text class="sub" x="93.7" y="157.2">Gold</text>
+        <text class="sub end" x="282.5" y="39.0">Bitcoin</text>
+      </svg>
