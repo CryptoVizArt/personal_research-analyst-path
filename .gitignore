@@ -1,0 +1,8 @@
+# Data is downloaded by scripts and never committed
+**/figures/*.csv
+**/figures/*.json
+data/*
+!data/sample/
+
+__pycache__/
+.DS_Store

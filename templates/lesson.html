@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesson template</title>
-<meta name="claude:search" content="A blank lesson page for writing short learning cards. Each card has a chart, one point, one example and a line to keep, and cards are swiped sideways like a deck.">
+<meta name="claude:search" content="A blank lesson page for writing learning cards. Each card names its class, module, lesson and concept, then gives a chart, the point, how it works, a worked example, a common mistake and a line to keep.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -26,8 +26,24 @@ a{color:inherit}
 .deck::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:16px 14px 24px}
 .card{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:16px 18px}
-.meta{display:flex;justify-content:space-between;gap:12px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--k);margin:0 0 8px}
-.meta .min{color:var(--muted)}
+.where{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.where span{display:block}
+.course{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.module{font:600 16px/1.3 var(--display);margin-top:4px}
+.lesson{font-size:13.5px;color:var(--muted);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px!important}
+.concept{font:500 12.5px var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:999px;padding:2px 10px}
+.min{font:500 12px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.scroll{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right}
+.card ol{margin:4px 0 8px;padding-left:22px}
+.card li{margin-bottom:5px}
+.say{font:400 13.5px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0 10px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .mistake{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:8px 12px;margin:14px 0 0;font-size:15.5px}
+.card .src{font-size:13px;color:var(--muted);margin:12px 0 0}
 h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
 .predict{background:color-mix(in srgb,var(--k) 10%,var(--surface));border-left:3px solid var(--k);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 14px;font-size:15.5px}
 figure{margin:0 0 14px}
@@ -54,6 +70,8 @@ svg text{font-family:var(--body)}
 .val{fill:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:500}
 .track{fill:var(--line)}.fill{fill:var(--k)}.ghost{fill:var(--muted);opacity:.45}
 .ref{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1}.line{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:var(--k);opacity:.14}.pt{fill:var(--k)}.pt2{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
 </style>
 </head>
 <body>
@@ -65,8 +83,10 @@ svg text{font-family:var(--body)}
   3. Copy one <section class="slide"> block per card. Set the class on the card to a, b or c.
   4. Give every card its id (module, dash, number, for example A4-03) and use the same id
      in aria-labelledby, in the h2 id and in the checkbox id.
-  Card rules: chart first, the point in three sentences or fewer, one real example with its source,
-  at most one question (Predict first), one line to keep.
+  5. Set the three names at the top of every card (class, module, lesson) and its concept.
+  Card rules: names on top, chart first, the point, how it works, a worked example on real market data
+  (prices, indicators or other financial time series) with its source, the common mistake, one line to keep.
+  At most one question (Predict first).
 -->
 <header class="top">
   <h1>A0 · Lesson 1 · The name of the lesson</h1>
@@ -75,7 +95,12 @@ svg text{font-family:var(--body)}
 <main class="deck" id="deck" aria-label="Cards">
   <section class="slide">
   <article class="card a" id="A0-01" aria-labelledby="A0-01-t">
-    <p class="meta"><span>A0 · card 1</span><span class="min">7 min</span></p>
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A0 · The name of the module</span>
+      <span class="lesson">Lesson 1 · The name of the lesson</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: the concept in two or three words</span><span class="min">Card 1 · 9 min</span></p>
     <h2 id="A0-01-t">The claim of this card, in one line</h2>
     <p class="predict"><b>Predict first.</b> One question, answered before reading on. Delete this paragraph if the card does not need it.</p>
     <figure>
@@ -90,16 +115,27 @@ svg text{font-family:var(--body)}
       <figcaption>One line that says what the chart shows.</figcaption>
     </figure>
     <h3>The point</h3>
-    <p>Three sentences or fewer. Say the thing with no warm-up.</p>
-    <h3>Example</h3>
-    <p>One worked example with real numbers, and a link to where they come from.</p>
+    <p>One short paragraph that states the claim, with no warm-up.</p>
+    <h3>How it works</h3>
+    <p>The mechanism in a few sentences. A formula in words or a small table helps here.</p>
+    <p class="say">a formula in words goes in a block like this</p>
+    <h3>Worked example</h3>
+    <p>Real market data and where it comes from, worked step by step: a price series, an indicator or another financial time series.</p>
+    <ol><li>First step, with its number.</li><li>Second step.</li><li>What the result means.</li></ol>
+    <p class="mistake"><b>Common mistake.</b> The trap this card protects against, in one or two sentences.</p>
     <p class="keep"><span>Keep this</span>One line worth remembering.</p>
+    <p class="src">Sources: <a href="https://example.org">Name of the source</a>.</p>
     <label class="done" for="done-A0-01"><input type="checkbox" id="done-A0-01"> I have read this card</label>
   </article>
   </section>
   <section class="slide">
   <article class="card a" id="A0-02" aria-labelledby="A0-02-t">
-    <p class="meta"><span>A0 · card 2</span><span class="min">6 min</span></p>
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A0 · The name of the module</span>
+      <span class="lesson">Lesson 1 · The name of the lesson</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: the concept in two or three words</span><span class="min">Card 2 · 9 min</span></p>
     <h2 id="A0-02-t">The next claim</h2>
     <figure>
       <!-- The chart. Draw it as inline SVG and style it with the chart classes in the stylesheet:
@@ -113,10 +149,16 @@ svg text{font-family:var(--body)}
       <figcaption>One line that says what the chart shows.</figcaption>
     </figure>
     <h3>The point</h3>
-    <p>Three sentences or fewer.</p>
-    <h3>Example</h3>
-    <p>One worked example with real numbers.</p>
+    <p>One short paragraph that states the claim, with no warm-up.</p>
+    <h3>How it works</h3>
+    <p>The mechanism in a few sentences. A formula in words or a small table helps here.</p>
+    <p class="say">a formula in words goes in a block like this</p>
+    <h3>Worked example</h3>
+    <p>Real market data and where it comes from, worked step by step: a price series, an indicator or another financial time series.</p>
+    <ol><li>First step, with its number.</li><li>Second step.</li><li>What the result means.</li></ol>
+    <p class="mistake"><b>Common mistake.</b> The trap this card protects against, in one or two sentences.</p>
     <p class="keep"><span>Keep this</span>One line worth remembering.</p>
+    <p class="src">Sources: <a href="https://example.org">Name of the source</a>.</p>
     <label class="done" for="done-A0-02"><input type="checkbox" id="done-A0-02"> I have read this card</label>
   </article>
   </section>

@@ -4,7 +4,7 @@ Lessons are built as HTML pages. One page is one lesson, and its cards are swipe
 
 ```mermaid
 flowchart LR
-  A["Card<br/>one idea<br/>5 to 10 min"] --> B["Lesson page<br/>5 or 6 cards<br/>one HTML file"]
+  A["Card<br/>one idea<br/>about 10 min"] --> B["Lesson page<br/>5 or 6 cards<br/>one HTML file"]
   B --> C["Module<br/>lessons + lab + artifact"]
 ```
 
@@ -12,8 +12,9 @@ flowchart LR
 | --- | --- |
 | [`lesson.html`](lesson.html) | The blank lesson page. Copy it for every new lesson |
 | [`sample-lesson.html`](sample-lesson.html) | Three finished cards, one from each class |
+| [`figures/sample-cards-data.py`](figures/sample-cards-data.py) | The script that computes every number and chart in the sample cards from Bitcoin daily prices |
 
-GitHub shows an HTML file as source code. To see a page, download it and open it in a browser, or open the web page linked from the module's `README.md`.
+GitHub shows an HTML file as source code. The ways to open a page on a computer or a phone are in [step 3 of the main README](../README.md#step-3--open-the-pages).
 
 ## Making a lesson
 
@@ -21,14 +22,18 @@ GitHub shows an HTML file as source code. To see a page, download it and open it
 2. Change the title, the search description and the heading.
 3. Copy one `<section class="slide">` block per card and set the card's class to `a`, `b` or `c`.
 4. Give every card its id, such as `A4-03`, and use it in the heading id and the checkbox id too.
+5. Set the names at the top of every card: class, module, lesson and concept.
 
 ## Card rules
 
 | Rule | What it means |
 | --- | --- |
+| Names on top | Every card prints its class, module, lesson and concept |
 | Picture first | The card opens with a chart that carries the idea |
-| To the point | The point takes three sentences or fewer, with no warm-up |
-| One real example | Real numbers, with a link to their source |
+| The point | One short paragraph that states the claim, with no warm-up |
+| How it works | The mechanism, with a formula in words or a small table where it helps |
+| Worked example | Real market data, worked step by step: a price series, an indicator or another financial time series, with its source |
+| Common mistake | The trap the card protects against |
 | At most one question | A single predict-first prompt. No lists of questions at the end |
 | One line to keep | The card ends with a sentence worth remembering |
 
@@ -44,7 +49,11 @@ Charts are inline SVG, styled by classes in the page's stylesheet so they follow
 | `hit` | A highlighted grid square |
 | `lab`, `sub`, `val` | A label, a small note, a number |
 
-A chart drawn from data keeps its script in `lessons/figures/`.
+A chart drawn from data keeps its script in `lessons/figures/`. Data files are downloaded by the script and are not committed. To check your setup, run `python templates/figures/sample-cards-data.py` and compare its output with [step 5 of the main README](../README.md#step-5--get-the-data).
+
+## Examples
+
+Every worked example uses market data: prices, indicators or other financial time series. This holds in all three classes. A card about coding agents, for instance, works its example on a Bitcoin price series.
 
 ## The tick box
 

@@ -4,6 +4,8 @@ A self-paced path to an **intermediate quantitative skillset**: 36 modules and 4
 
 This repo starts with three files and a folder of templates. Everything else is added as it gets built.
 
+**New here?** Go to [Start from zero](#9-start-from-zero-fetch-or-rebuild). It shows how to fetch what is already built and how to rebuild the rest yourself.
+
 | File | What it is |
 | --- | --- |
 | `README.md` | The master plan and the design of this repo. You are reading it |
@@ -11,7 +13,7 @@ This repo starts with three files and a folder of templates. Everything else is 
 | [`map.html`](map.html) | The interactive map of the three tracks. Download it and open it in a browser |
 | [`templates/`](templates/) | The blank HTML lesson page and a sample lesson with three cards, one per class |
 
-**Contents:** [The path in one picture](#1-the-path-in-one-picture) · [How far it goes](#2-how-far-it-goes) · [How a module works](#3-how-a-module-works) · [Pace](#4-pace) · [Modules](#5-modules) · [Where the classes cross](#6-where-the-classes-cross) · [Capstones](#7-capstones) · [Repo design](#8-repo-design) · [Follow it yourself](#9-follow-this-path-yourself)
+**Contents:** [The path in one picture](#1-the-path-in-one-picture) · [How far it goes](#2-how-far-it-goes) · [How a module works](#3-how-a-module-works) · [Pace](#4-pace) · [Modules](#5-modules) · [Where the classes cross](#6-where-the-classes-cross) · [Capstones](#7-capstones) · [Repo design](#8-repo-design) · [Start from zero](#9-start-from-zero-fetch-or-rebuild)
 
 ## 1. The path in one picture
 
@@ -57,7 +59,7 @@ The target is a research seat at a digital-asset research group or a crypto fund
 
 ```mermaid
 flowchart LR
-  A["Cards<br/>5 to 10 min each<br/>phone"] --> B["Lab<br/>you predict<br/>an agent codes<br/>you verify"]
+  A["Cards<br/>about 10 min each<br/>phone"] --> B["Lab<br/>you predict<br/>an agent codes<br/>you verify"]
   B --> C["Artifact<br/>interactive page<br/>you keep"]
   C --> D["Two checks"]
   D --> E["You mark it<br/>confirmed"]
@@ -475,7 +477,7 @@ research-analyst-path/
 ├─ README.md                 master plan and repo design
 ├─ RESEARCH.md               the research behind the path
 ├─ map.html                  interactive map
-├─ templates/                lesson.html and sample-lesson.html
+├─ templates/                lesson.html, sample-lesson.html and the script behind its charts
 ├─ classes/
 │  ├─ A-statistics-and-time-series/
 │  │  └─ A04-tests-and-multiple-testing/
@@ -496,7 +498,7 @@ research-analyst-path/
 │  └─ CP2-signal-test/       brief and shared starter material
 ├─ toolkit/                  small tested functions that labs reuse
 ├─ data/
-│  └─ sample/                small free files. Nothing else is committed
+│  └─ sample/                small free files. Other data is downloaded by scripts, never committed
 └─ learners/
    └─ <you>/
       ├─ progress.md         your tracker
@@ -521,31 +523,41 @@ research-analyst-path/
 
 ### What a card looks like
 
-A card is one idea in 5 to 10 minutes, readable on a phone. Five or six cards make a lesson, and each lesson is one HTML page whose cards you swipe through.
+A card is one idea in about 10 minutes, readable on a phone. Five or six cards make a lesson, and each lesson is one HTML page whose cards you swipe through.
 
 | Rule | What it means |
 | --- | --- |
+| Names on top | Every card prints its class, module, lesson and concept |
 | Picture first | The card opens with a chart that carries the idea |
-| To the point | The point takes three sentences or fewer, with no warm-up |
-| One real example | Real market numbers, with a link to their source |
+| The point | One short paragraph that states the claim, with no warm-up |
+| How it works | The mechanism, with a formula in words or a small table where it helps |
+| Worked example | Real market data, worked step by step: a price series, an indicator or another financial time series, with its source |
+| Common mistake | The trap the card protects against |
 | At most one question | A single predict-first prompt. No lists of questions at the end |
 | One line to keep | The card ends with a sentence worth remembering |
 
-The blank page is [`templates/lesson.html`](templates/lesson.html) and a finished example is [`templates/sample-lesson.html`](templates/sample-lesson.html). GitHub shows HTML as source code, so download a page and open it in a browser, or use the web page linked from the module's `README.md`.
+The blank page is [`templates/lesson.html`](templates/lesson.html) and a finished example is [`templates/sample-lesson.html`](templates/sample-lesson.html). GitHub shows HTML as source code. [Step 3 of section 9](#step-3--open-the-pages) lists the ways to open a page on a computer or a phone.
 
-This is the content of one sample card:
+This is the outline of one sample card:
 
 ```
-B9 · card 2                                     6 min
+CLASS B · MARKETS, STRATEGY, PORTFOLIO AND RISK
+B9 · Asset allocation and Bitcoin's role
+Lesson 1 · Sizing a Bitcoin sleeve              Concept: risk contribution
+
 A small Bitcoin sleeve takes a large share of the risk
 
 1% in Bitcoin    ██ 2% of risk
 2% in Bitcoin    █████ 5% of risk
 4% in Bitcoin    ██████████████ 14% of risk
 
-THE POINT   Size the sleeve by the risk it adds, not by the money it takes.
-EXAMPLE     BlackRock, weekly returns, May 2012 to July 2024.
-KEEP THIS   Ask what share of the risk, never what share of the money.
+THE POINT        Size the sleeve by the risk it adds, not by the money it takes.
+HOW IT WORKS     risk share = weight × covariance(asset, portfolio) ÷ variance(portfolio)
+WORKED EXAMPLE   Bitcoin's 66% volatility (daily returns, 2018 to 2025) with a 10%
+                 portfolio and a 0.4 correlation gives 2.9%, 6.3% and 14.1%,
+                 close to BlackRock's measured 2%, 5% and 14%.
+COMMON MISTAKE   Calling 2% small.
+KEEP THIS        Ask what share of the risk, never what share of the money.
 ```
 
 ### Rules
@@ -554,17 +566,124 @@ KEEP THIS   Ask what share of the risk, never what share of the money.
 2. **One plan.** This README is the master plan. A change to a module is made here first.
 3. **Ids are permanent.** A module keeps its id for life, and a retired id is never reused.
 4. **Links, not copies.** Books, papers and courses are linked with the part used. Their text is not copied in.
-5. **No licensed or employer data.** Only free or sample data is committed.
+5. **No licensed or employer data.** Only small free sample files are committed. Everything else is downloaded by a script.
 6. **Every chart can be redrawn.** A chart drawn from data is committed with the script that produced it.
 7. **A session ends in a commit.** Lesson pages, lab files, the artifact and the journal note go in together, with the module id first: `A4: add lesson 1`.
 
-## 9. Follow this path yourself
+## 9. Start from zero: fetch or rebuild
 
-1. Fork or clone the repo.
-2. Create `learners/<yourname>/progress.md` and paste in the tracker below.
-3. Open `map.html` in a browser to see the three tracks and where they cross.
-4. Start with **C1 Reading Python** and **A1 Returns and fat tails**. C1 and C2 come before any lab.
-5. After each session, tick what you confirmed, add a line to your journal and commit.
+Anyone can follow this path from a fresh copy. The plan, the research, the map and the templates are always here. Lessons, labs and artifacts arrive module by module, so you take each module by one of two routes.
+
+```mermaid
+flowchart TB
+  S["Your own copy of the repo<br/>progress at zero"] --> Q{"Is the module's folder<br/>under classes/ yet?"}
+  Q -- yes --> F["Route A · Fetch<br/>pull it and open the pages"]
+  Q -- no --> B["Route B · Rebuild<br/>make it from the plan and the templates"]
+  F --> W["Your predictions and runs<br/>learners/you/"]
+  B --> W
+  W --> T["Two checks passed<br/>tick the module"]
+```
+
+| | Route A · Fetch | Route B · Rebuild |
+| --- | --- | --- |
+| Use it when | the module's folder is in the repo | the module is not written yet, or you want your own version |
+| Lesson pages | `classes/<class>/<module>/lessons/*.html` | copy `templates/lesson.html` and write the cards |
+| Lab | `lab/spec.md`, `lab/agent-brief.md`, `lab/tests/` | write them from the module's lab line in [section 5](#what-each-module-holds) |
+| Artifact | `artifact/index.html` | build it from the module's artifact line in section 5 |
+| Data | downloaded by the script that sits next to each chart or lab | the same scripts, or a source listed in [`RESEARCH.md`](RESEARCH.md#5-data-and-libraries-for-the-labs) |
+| Your progress | never fetched. It starts at zero | the same |
+
+### Step 1 · Get your own copy
+
+Fork the repo on GitHub and clone your fork. Add the original as `upstream` so you can fetch new modules later.
+
+```bash
+git clone https://github.com/<you>/personal_research-analyst-path.git
+cd personal_research-analyst-path
+git remote add upstream https://github.com/CryptoVizArt/personal_research-analyst-path.git
+```
+
+### Step 2 · Start your record at zero
+
+1. Create `learners/<yourname>/progress.md` and paste in the tracker at the end of this section.
+2. Leave other folders under `learners/` alone. They hold someone else's progress.
+3. To start over later, untick your `progress.md`. The "I have read this card" ticks are kept by the browser on each device, so untick them on the page or clear that site's data.
+
+### Step 3 · Open the pages
+
+`map.html` and every lesson are HTML pages, and GitHub shows HTML as source code. Pick the row that fits.
+
+| Where you read | How |
+| --- | --- |
+| Computer | Open the file from your clone in a browser, for example `templates/sample-lesson.html` |
+| Phone on the same Wi-Fi | Run `python -m http.server 8000` in the repo folder, then open `http://<your computer's address>:8000/` on the phone |
+| Phone anywhere | Turn on GitHub Pages for your fork (Settings, Pages, deploy from branch `main`). The pages are then at `https://<you>.github.io/personal_research-analyst-path/`. On GitHub's free plan this needs a public repo |
+
+Open `map.html` first to see the three tracks and where they cross. Then start with **C1 Reading Python** and **A1 Returns and fat tails**. C1 and C2 come before any lab.
+
+### Step 4 · Take each module by route A or route B
+
+**Route A · Fetch a module that is written**
+
+```bash
+git fetch upstream
+git merge upstream/main
+```
+
+Shared material and your own work sit in different folders, so the merge leaves your progress alone.
+
+1. Open the module's `README.md` and read its lessons in order.
+2. Read `lab/spec.md`, then write your prediction in `learners/<you>/labs/<module>/prediction.md` before any code runs.
+3. Hand `lab/agent-brief.md` to your coding agent and run `lab/tests/`.
+4. Open `lab/reference/` only after your own run.
+5. Open `artifact/index.html`.
+
+**Route B · Rebuild a module that is not written**
+
+1. Read the module's entry in section 5: what you own, the lab and the artifact. Its sources are in [`RESEARCH.md`](RESEARCH.md#4-vetted-resources-by-module).
+2. Copy `templates/lesson.html` to `classes/<class>/<module>/lessons/01-short-name.html`.
+3. Give your coding agent a brief like the one below, and check its numbers before it writes the cards.
+4. Add `lab/spec.md` with at least one known answer, `lab/agent-brief.md` and a test that checks the known answer.
+5. If you want others to fetch your module, send the shared files back as a pull request. Leave `learners/` out of it.
+
+```text
+Build lesson 1 of module A4 "Tests and multiple testing" in this repo.
+First read README.md sections 5 and 8, templates/README.md and templates/sample-lesson.html.
+Copy templates/lesson.html to
+classes/A-statistics-and-time-series/A04-tests-and-multiple-testing/lessons/01-<short-name>.html
+and write 5 or 6 cards that follow the card rules.
+Every worked example uses real market data. Compute it with a script saved in lessons/figures/
+that downloads its own data. Do not commit data files.
+Show me the numbers and where they come from before you write the cards.
+```
+
+A rebuilt module will not match another person's version word for word. The module ids, the plan and the card rules are what stay the same.
+
+### Step 5 · Get the data
+
+No data file is stored in the repo. Each chart and lab comes with a script that downloads what it needs and prints the numbers the cards quote. Downloaded files are ignored by git.
+
+```bash
+pip install numpy pandas scipy
+python templates/figures/sample-cards-data.py
+```
+
+This script downloads Bitcoin daily prices from [Coin Metrics community data](https://github.com/coinmetrics/data), which is free for non-commercial use and needs no key. It should print the numbers on the sample cards:
+
+```text
+annualised volatility: 0.6604
+weight 1%: risk share 0.029
+weight 2%: risk share 0.063
+weight 4%: risk share 0.141
+days: 2921 | passed: [11, 29, 55, 63, 88, 96] | best t: 2.74 p: 0.0061 | Sharpe of best: 0.82
+1000 repeats: mean passes 5.08 | 5th, 50th, 95th percentile [2.0, 5.0, 9.0]
+max drawdown: -0.5308 | peak 2021-04-13 63446 | trough 2021-07-20 29767
+lowest / highest - 1: -0.9266 | low 2020-03-12 4959 | high 2021-11-08 67542
+```
+
+If your output matches, your setup works. The two random-signal lines can differ on another NumPy version. The price lines should match exactly.
+
+### Your tracker
 
 <details>
 <summary><b>Tracker to copy into your progress.md</b></summary>

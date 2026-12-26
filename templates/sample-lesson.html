@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample lesson cards</title>
-<meta name="claude:search" content="A sample lesson of three short learning cards on multiple testing, sizing a Bitcoin position by risk, and working with AI coding agents. Swipe or use the Back and Next buttons to move between cards. Each card opens with a chart, states one point, gives one real example and ends with a line to keep. A flashcard-style lesson deck for a phone.">
+<meta name="claude:search" content="A sample lesson of three short learning cards on multiple testing, sizing a Bitcoin position by risk, and working with AI coding agents. Swipe or use the Back and Next buttons to move between cards. Each card names its course and concept, opens with a chart, explains how the idea works, walks through a worked example with real numbers and ends with a line to keep. A flashcard-style lesson deck for a phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -26,8 +26,24 @@ a{color:inherit}
 .deck::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:16px 14px 24px}
 .card{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:16px 18px}
-.meta{display:flex;justify-content:space-between;gap:12px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--k);margin:0 0 8px}
-.meta .min{color:var(--muted)}
+.where{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.where span{display:block}
+.course{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.module{font:600 16px/1.3 var(--display);margin-top:4px}
+.lesson{font-size:13.5px;color:var(--muted);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px!important}
+.concept{font:500 12.5px var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:999px;padding:2px 10px}
+.min{font:500 12px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.scroll{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right}
+.card ol{margin:4px 0 8px;padding-left:22px}
+.card li{margin-bottom:5px}
+.say{font:400 13.5px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0 10px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .mistake{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:8px 12px;margin:14px 0 0;font-size:15.5px}
+.card .src{font-size:13px;color:var(--muted);margin:12px 0 0}
 h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
 .predict{background:color-mix(in srgb,var(--k) 10%,var(--surface));border-left:3px solid var(--k);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 14px;font-size:15.5px}
 figure{margin:0 0 14px}
@@ -54,6 +70,8 @@ svg text{font-family:var(--body)}
 .val{fill:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:500}
 .track{fill:var(--line)}.fill{fill:var(--k)}.ghost{fill:var(--muted);opacity:.45}
 .ref{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1}.line{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:var(--k);opacity:.14}.pt{fill:var(--k)}.pt2{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
 </style>
 </head>
 <body>
@@ -64,35 +82,49 @@ svg text{font-family:var(--body)}
 <main class="deck" id="deck" aria-label="Cards">
   <section class="slide">
   <article class="card a" id="A4-03" aria-labelledby="A4-03-t">
-    <p class="meta"><span>A4 · card 3</span><span class="min">7 min</span></p>
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A4 · Tests and multiple testing</span>
+      <span class="lesson">Lesson 1 · Why a significant result can be luck</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: multiple testing</span><span class="min">Card 3 · 9 min</span></p>
     <h2 id="A4-03-t">One hundred random signals give you about five winners</h2>
-    <p class="predict"><b>Predict first.</b> You test 100 signals that are pure noise. How many pass a 5% significance test?</p>
+    <p class="predict"><b>Predict first.</b> You make 100 signals out of random numbers and test each against next-day Bitcoin returns. How many pass a 5% significance test?</p>
     <figure>
-      <svg viewBox="0 0 316 316" role="img" aria-label="A grid of 100 squares with 5 highlighted">
+      <svg viewBox="0 0 316 316" role="img" aria-label="A grid of 100 squares with 6 highlighted">
         <rect class="cell" x="0" y="0" width="28" height="28" rx="4"/><rect class="cell" x="32" y="0" width="28" height="28" rx="4"/><rect class="cell" x="64" y="0" width="28" height="28" rx="4"/><rect class="cell" x="96" y="0" width="28" height="28" rx="4"/><rect class="cell" x="128" y="0" width="28" height="28" rx="4"/><rect class="cell" x="160" y="0" width="28" height="28" rx="4"/><rect class="cell" x="192" y="0" width="28" height="28" rx="4"/><rect class="cell" x="224" y="0" width="28" height="28" rx="4"/><rect class="cell" x="256" y="0" width="28" height="28" rx="4"/><rect class="cell" x="288" y="0" width="28" height="28" rx="4"/>
-        <rect class="cell" x="0" y="32" width="28" height="28" rx="4"/><rect class="cell" x="32" y="32" width="28" height="28" rx="4"/><rect class="cell" x="64" y="32" width="28" height="28" rx="4"/><rect class="hit" x="96" y="32" width="28" height="28" rx="4"/><rect class="cell" x="128" y="32" width="28" height="28" rx="4"/><rect class="cell" x="160" y="32" width="28" height="28" rx="4"/><rect class="cell" x="192" y="32" width="28" height="28" rx="4"/><rect class="cell" x="224" y="32" width="28" height="28" rx="4"/><rect class="cell" x="256" y="32" width="28" height="28" rx="4"/><rect class="cell" x="288" y="32" width="28" height="28" rx="4"/>
-        <rect class="cell" x="0" y="64" width="28" height="28" rx="4"/><rect class="cell" x="32" y="64" width="28" height="28" rx="4"/><rect class="cell" x="64" y="64" width="28" height="28" rx="4"/><rect class="cell" x="96" y="64" width="28" height="28" rx="4"/><rect class="cell" x="128" y="64" width="28" height="28" rx="4"/><rect class="cell" x="160" y="64" width="28" height="28" rx="4"/><rect class="cell" x="192" y="64" width="28" height="28" rx="4"/><rect class="cell" x="224" y="64" width="28" height="28" rx="4"/><rect class="hit" x="256" y="64" width="28" height="28" rx="4"/><rect class="cell" x="288" y="64" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="32" width="28" height="28" rx="4"/><rect class="hit" x="32" y="32" width="28" height="28" rx="4"/><rect class="cell" x="64" y="32" width="28" height="28" rx="4"/><rect class="cell" x="96" y="32" width="28" height="28" rx="4"/><rect class="cell" x="128" y="32" width="28" height="28" rx="4"/><rect class="cell" x="160" y="32" width="28" height="28" rx="4"/><rect class="cell" x="192" y="32" width="28" height="28" rx="4"/><rect class="cell" x="224" y="32" width="28" height="28" rx="4"/><rect class="cell" x="256" y="32" width="28" height="28" rx="4"/><rect class="cell" x="288" y="32" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="64" width="28" height="28" rx="4"/><rect class="cell" x="32" y="64" width="28" height="28" rx="4"/><rect class="cell" x="64" y="64" width="28" height="28" rx="4"/><rect class="cell" x="96" y="64" width="28" height="28" rx="4"/><rect class="cell" x="128" y="64" width="28" height="28" rx="4"/><rect class="cell" x="160" y="64" width="28" height="28" rx="4"/><rect class="cell" x="192" y="64" width="28" height="28" rx="4"/><rect class="cell" x="224" y="64" width="28" height="28" rx="4"/><rect class="cell" x="256" y="64" width="28" height="28" rx="4"/><rect class="hit" x="288" y="64" width="28" height="28" rx="4"/>
         <rect class="cell" x="0" y="96" width="28" height="28" rx="4"/><rect class="cell" x="32" y="96" width="28" height="28" rx="4"/><rect class="cell" x="64" y="96" width="28" height="28" rx="4"/><rect class="cell" x="96" y="96" width="28" height="28" rx="4"/><rect class="cell" x="128" y="96" width="28" height="28" rx="4"/><rect class="cell" x="160" y="96" width="28" height="28" rx="4"/><rect class="cell" x="192" y="96" width="28" height="28" rx="4"/><rect class="cell" x="224" y="96" width="28" height="28" rx="4"/><rect class="cell" x="256" y="96" width="28" height="28" rx="4"/><rect class="cell" x="288" y="96" width="28" height="28" rx="4"/>
-        <rect class="cell" x="0" y="128" width="28" height="28" rx="4"/><rect class="hit" x="32" y="128" width="28" height="28" rx="4"/><rect class="cell" x="64" y="128" width="28" height="28" rx="4"/><rect class="cell" x="96" y="128" width="28" height="28" rx="4"/><rect class="cell" x="128" y="128" width="28" height="28" rx="4"/><rect class="cell" x="160" y="128" width="28" height="28" rx="4"/><rect class="cell" x="192" y="128" width="28" height="28" rx="4"/><rect class="cell" x="224" y="128" width="28" height="28" rx="4"/><rect class="cell" x="256" y="128" width="28" height="28" rx="4"/><rect class="cell" x="288" y="128" width="28" height="28" rx="4"/>
-        <rect class="cell" x="0" y="160" width="28" height="28" rx="4"/><rect class="cell" x="32" y="160" width="28" height="28" rx="4"/><rect class="cell" x="64" y="160" width="28" height="28" rx="4"/><rect class="cell" x="96" y="160" width="28" height="28" rx="4"/><rect class="cell" x="128" y="160" width="28" height="28" rx="4"/><rect class="cell" x="160" y="160" width="28" height="28" rx="4"/><rect class="cell" x="192" y="160" width="28" height="28" rx="4"/><rect class="cell" x="224" y="160" width="28" height="28" rx="4"/><rect class="cell" x="256" y="160" width="28" height="28" rx="4"/><rect class="cell" x="288" y="160" width="28" height="28" rx="4"/>
-        <rect class="cell" x="0" y="192" width="28" height="28" rx="4"/><rect class="cell" x="32" y="192" width="28" height="28" rx="4"/><rect class="cell" x="64" y="192" width="28" height="28" rx="4"/><rect class="cell" x="96" y="192" width="28" height="28" rx="4"/><rect class="cell" x="128" y="192" width="28" height="28" rx="4"/><rect class="cell" x="160" y="192" width="28" height="28" rx="4"/><rect class="hit" x="192" y="192" width="28" height="28" rx="4"/><rect class="cell" x="224" y="192" width="28" height="28" rx="4"/><rect class="cell" x="256" y="192" width="28" height="28" rx="4"/><rect class="cell" x="288" y="192" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="128" width="28" height="28" rx="4"/><rect class="cell" x="32" y="128" width="28" height="28" rx="4"/><rect class="cell" x="64" y="128" width="28" height="28" rx="4"/><rect class="cell" x="96" y="128" width="28" height="28" rx="4"/><rect class="cell" x="128" y="128" width="28" height="28" rx="4"/><rect class="cell" x="160" y="128" width="28" height="28" rx="4"/><rect class="cell" x="192" y="128" width="28" height="28" rx="4"/><rect class="cell" x="224" y="128" width="28" height="28" rx="4"/><rect class="cell" x="256" y="128" width="28" height="28" rx="4"/><rect class="cell" x="288" y="128" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="160" width="28" height="28" rx="4"/><rect class="cell" x="32" y="160" width="28" height="28" rx="4"/><rect class="cell" x="64" y="160" width="28" height="28" rx="4"/><rect class="cell" x="96" y="160" width="28" height="28" rx="4"/><rect class="cell" x="128" y="160" width="28" height="28" rx="4"/><rect class="hit" x="160" y="160" width="28" height="28" rx="4"/><rect class="cell" x="192" y="160" width="28" height="28" rx="4"/><rect class="cell" x="224" y="160" width="28" height="28" rx="4"/><rect class="cell" x="256" y="160" width="28" height="28" rx="4"/><rect class="cell" x="288" y="160" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="192" width="28" height="28" rx="4"/><rect class="cell" x="32" y="192" width="28" height="28" rx="4"/><rect class="cell" x="64" y="192" width="28" height="28" rx="4"/><rect class="hit" x="96" y="192" width="28" height="28" rx="4"/><rect class="cell" x="128" y="192" width="28" height="28" rx="4"/><rect class="cell" x="160" y="192" width="28" height="28" rx="4"/><rect class="cell" x="192" y="192" width="28" height="28" rx="4"/><rect class="cell" x="224" y="192" width="28" height="28" rx="4"/><rect class="cell" x="256" y="192" width="28" height="28" rx="4"/><rect class="cell" x="288" y="192" width="28" height="28" rx="4"/>
         <rect class="cell" x="0" y="224" width="28" height="28" rx="4"/><rect class="cell" x="32" y="224" width="28" height="28" rx="4"/><rect class="cell" x="64" y="224" width="28" height="28" rx="4"/><rect class="cell" x="96" y="224" width="28" height="28" rx="4"/><rect class="cell" x="128" y="224" width="28" height="28" rx="4"/><rect class="cell" x="160" y="224" width="28" height="28" rx="4"/><rect class="cell" x="192" y="224" width="28" height="28" rx="4"/><rect class="cell" x="224" y="224" width="28" height="28" rx="4"/><rect class="cell" x="256" y="224" width="28" height="28" rx="4"/><rect class="cell" x="288" y="224" width="28" height="28" rx="4"/>
-        <rect class="cell" x="0" y="256" width="28" height="28" rx="4"/><rect class="cell" x="32" y="256" width="28" height="28" rx="4"/><rect class="cell" x="64" y="256" width="28" height="28" rx="4"/><rect class="cell" x="96" y="256" width="28" height="28" rx="4"/><rect class="cell" x="128" y="256" width="28" height="28" rx="4"/><rect class="cell" x="160" y="256" width="28" height="28" rx="4"/><rect class="cell" x="192" y="256" width="28" height="28" rx="4"/><rect class="cell" x="224" y="256" width="28" height="28" rx="4"/><rect class="cell" x="256" y="256" width="28" height="28" rx="4"/><rect class="cell" x="288" y="256" width="28" height="28" rx="4"/>
-        <rect class="cell" x="0" y="288" width="28" height="28" rx="4"/><rect class="cell" x="32" y="288" width="28" height="28" rx="4"/><rect class="hit" x="64" y="288" width="28" height="28" rx="4"/><rect class="cell" x="96" y="288" width="28" height="28" rx="4"/><rect class="cell" x="128" y="288" width="28" height="28" rx="4"/><rect class="cell" x="160" y="288" width="28" height="28" rx="4"/><rect class="cell" x="192" y="288" width="28" height="28" rx="4"/><rect class="cell" x="224" y="288" width="28" height="28" rx="4"/><rect class="cell" x="256" y="288" width="28" height="28" rx="4"/><rect class="cell" x="288" y="288" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="256" width="28" height="28" rx="4"/><rect class="cell" x="32" y="256" width="28" height="28" rx="4"/><rect class="cell" x="64" y="256" width="28" height="28" rx="4"/><rect class="cell" x="96" y="256" width="28" height="28" rx="4"/><rect class="cell" x="128" y="256" width="28" height="28" rx="4"/><rect class="cell" x="160" y="256" width="28" height="28" rx="4"/><rect class="cell" x="192" y="256" width="28" height="28" rx="4"/><rect class="cell" x="224" y="256" width="28" height="28" rx="4"/><rect class="hit" x="256" y="256" width="28" height="28" rx="4"/><rect class="cell" x="288" y="256" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="288" width="28" height="28" rx="4"/><rect class="cell" x="32" y="288" width="28" height="28" rx="4"/><rect class="cell" x="64" y="288" width="28" height="28" rx="4"/><rect class="cell" x="96" y="288" width="28" height="28" rx="4"/><rect class="cell" x="128" y="288" width="28" height="28" rx="4"/><rect class="cell" x="160" y="288" width="28" height="28" rx="4"/><rect class="hit" x="192" y="288" width="28" height="28" rx="4"/><rect class="cell" x="224" y="288" width="28" height="28" rx="4"/><rect class="cell" x="256" y="288" width="28" height="28" rx="4"/><rect class="cell" x="288" y="288" width="28" height="28" rx="4"/>
       </svg>
-      <figcaption>100 signals with no edge, each tested at the 5% level. The coloured ones look significant.</figcaption>
+      <figcaption>100 random signals tested against next-day Bitcoin returns, 2018 to 2025. The six coloured ones passed a 5% test.</figcaption>
     </figure>
     <h3>The point</h3>
-    <p>A 5% test lets one useless signal in twenty through. Test 100 useless signals and about five will pass. Passing says little until you know how many were tried.</p>
-    <h3>Example</h3>
-    <p>A desk screens 100 on-chain metrics against next-week returns and reports the five that pass. If none had any edge, the report would look the same.</p>
+    <p>A 5% significance test is built to let one useless signal in twenty through. Run it on 100 useless signals and about five will pass. A pass tells you little until you know how many signals were tried, and that number is rarely in the report.</p>
+    <h3>How it works</h3>
+    <p>Each test is a separate draw with a 5% chance of a false pass. The chance that at least one of <i>n</i> independent tests passes by luck is 1 minus 0.95 multiplied by itself <i>n</i> times.</p><div class="scroll"><table><thead><tr><th class=n>Signals tested</th><th class=n>Chance one passes by luck</th><th class=n>False winners to expect</th></tr></thead><tbody><tr><td class=n>1</td><td class=n>5%</td><td class=n>0.05</td></tr><tr><td class=n>10</td><td class=n>40%</td><td class=n>0.5</td></tr><tr><td class=n>20</td><td class=n>64%</td><td class=n>1</td></tr><tr><td class=n>50</td><td class=n>92%</td><td class=n>2.5</td></tr><tr><td class=n>100</td><td class=n>99%</td><td class=n>5</td></tr></tbody></table></div><p>Real signals are correlated, so the exact figures shift. The direction does not.</p>
+    <h3>Worked example</h3>
+    <p>The chart is a real run on Bitcoin's daily returns from 2018 to 2025, 2,921 days. Each of the 100 signals was a column of random numbers with no link to the market.</p><ol><li>Six of the 100 passed the 5% test against the next day's return.</li><li>The best one had a t-statistic of 2.74 and a p-value of 0.006.</li><li>Traded long or short in the direction that worked in the sample, that signal showed an annualized Sharpe ratio of 0.82 before costs. It is noise.</li><li>Repeating the whole run 1,000 times gave 5.1 passes on average, and between 2 and 9 in nine runs out of ten.</li></ol><p>Published work shrinks the same way. Of 141 candidate predictors of Bitcoin returns, 67 looked useful in sample, 29 still held out of sample, and 4 beat a random walk across horizons.</p>
+    <p class="mistake"><b>Common mistake.</b> Reporting the winners without the count. Three metrics that called the top mean nothing until you know whether three or three hundred were screened.</p>
     <p class="keep"><span>Keep this</span>Ask how many were tested before you look at the ones that won.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a> for Bitcoin daily prices (CC BY-NC 4.0). <a href="https://www.researchgate.net/publication/396908181_A_Comprehensive_Look_at_Bitcoin_Return_Predictability">Sanhueza et al., A Comprehensive Look at Bitcoin Return Predictability</a>.</p>
     <label class="done" for="done-A4-03"><input type="checkbox" id="done-A4-03"> I have read this card</label>
   </article>
   </section>
   <section class="slide">
   <article class="card b" id="B9-02" aria-labelledby="B9-02-t">
-    <p class="meta"><span>B9 · card 2</span><span class="min">6 min</span></p>
+    <header class="where">
+      <span class="course">Class B · Markets, strategy, portfolio and risk</span>
+      <span class="module">B9 · Asset allocation and Bitcoin's role</span>
+      <span class="lesson">Lesson 1 · Sizing a Bitcoin sleeve</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: risk contribution</span><span class="min">Card 2 · 10 min</span></p>
     <h2 id="B9-02-t">A small Bitcoin sleeve takes a large share of the risk</h2>
     <figure>
       <svg viewBox="0 0 340 232" role="img" aria-label="Share of portfolio risk for a 1, 2 and 4 percent Bitcoin weight">
@@ -105,39 +137,61 @@ svg text{font-family:var(--body)}
         <text class="lab" x="0" y="142">4% in Bitcoin</text>
         <rect class="ghost" x="0" y="150" width="62" height="7" rx="2"/><text class="sub" x="70" y="157">weight 4%</text>
         <rect class="fill" x="0" y="162" width="217" height="16" rx="3"/><text class="val" x="225" y="175">14% of risk</text>
-        <text class="lab" x="0" y="204">For comparison: an average Magnificent Seven stock</text>
+        <text class="lab" x="0" y="204">Compare: an average Magnificent Seven stock</text>
         <rect class="ghost" x="0" y="212" width="62" height="16" rx="3"/><text class="val" x="70" y="225">4% of risk</text>
       </svg>
-      <figcaption>A Bitcoin sleeve inside a 60/40 portfolio. Grey is its weight, colour is its share of the risk.</figcaption>
+      <figcaption>A Bitcoin sleeve inside a 60/40 portfolio, in BlackRock's data. Grey is its weight, colour is its share of the risk.</figcaption>
     </figure>
     <h3>The point</h3>
-    <p>Size the sleeve by the risk it adds, not by the money it takes. A 2% position can carry more than twice its weight in risk.</p>
-    <h3>Example</h3>
-    <p>BlackRock measured this on weekly returns from May 2012 to July 2024. A 2% sleeve carried about 5% of the portfolio's risk, close to the 4% of an average Magnificent Seven stock. Source: <a href="https://www.blackrock.com/institutions/en-us/insights/thought-leadership/portfolio-design/sizing-bitcoin-in-portfolios">BlackRock, Sizing bitcoin in portfolios</a>.</p>
+    <p>Size the sleeve by the risk it adds, not by the money it takes. A 2% Bitcoin position carried about 5% of a 60/40 portfolio's risk, and the gap widens as the weight grows: doubling the weight from 2% to 4% nearly tripled the risk share.</p>
+    <h3>How it works</h3>
+    <p>An asset's share of portfolio risk is its weight multiplied by how strongly it moves with the whole portfolio.</p><p class="say">risk share = weight × covariance(asset, portfolio) ÷ variance(portfolio)</p><p>A volatile asset moves strongly with any portfolio that holds it, partly because it is itself a growing piece of that portfolio. That second effect is why the risk share rises faster than the weight.</p>
+    <h3>Worked example</h3>
+    <p>Check BlackRock's result yourself. Bitcoin's daily returns from 2018 to 2025 annualize to 66% volatility, so take 65%. Add a 60/40 portfolio with 10% yearly volatility and a correlation of 0.4 between the two. Those last two are assumptions for the exercise.</p><div class="scroll"><table><thead><tr><th class=n>Bitcoin weight</th><th class=n>Risk share, round numbers</th><th class=n>Risk share, BlackRock</th></tr></thead><tbody><tr><td class=n>1%</td><td class=n>2.9%</td><td class=n>about 2%</td></tr><tr><td class=n>2%</td><td class=n>6.3%</td><td class=n>about 5%</td></tr><tr><td class=n>4%</td><td class=n>14.1%</td><td class=n>about 14%</td></tr></tbody></table></div><p>Three plain inputs are enough to reproduce the pattern.</p><p>AQR adds the other half. Over the five years to February 2026, Bitcoin's beta to the S&amp;P 500 was 2.09 against 0.19 for Treasuries, about eleven times as much, with the same 0.53 correlation. A sleeve funded from bonds is mostly extra equity risk.</p>
+    <p class="mistake"><b>Common mistake.</b> Calling 2% small. Measured in risk it is close to a full position in a large stock: an average Magnificent Seven stock carries about 4% of a 60/40 portfolio's risk.</p>
     <p class="keep"><span>Keep this</span>Ask what share of the risk, never what share of the money.</p>
+    <p class="src">Sources: <a href="https://www.blackrock.com/institutions/en-us/insights/thought-leadership/portfolio-design/sizing-bitcoin-in-portfolios">BlackRock, Sizing bitcoin in portfolios</a>, weekly returns from May 2012 to July 2024. <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a> for Bitcoin daily prices (CC BY-NC 4.0). <a href="https://www.aqr.com/Insights/Perspectives/A-Positive-Stock-Bond-Correlation-Is-a-Terrible-Reason-to-Add-More-Equity-Risk-to-Your-Portfolio">AQR, 8 April 2026</a>.</p>
     <label class="done" for="done-B9-02"><input type="checkbox" id="done-B9-02"> I have read this card</label>
   </article>
   </section>
   <section class="slide">
   <article class="card c" id="C2-04" aria-labelledby="C2-04-t">
-    <p class="meta"><span>C2 · card 4</span><span class="min">6 min</span></p>
-    <h2 id="C2-04-t">Ask the agent why, and you keep the skill</h2>
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C2 · Directing coding agents</span>
+      <span class="lesson">Lesson 2 · Staying in charge of the code</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: known-answer test</span><span class="min">Card 4 · 9 min</span></p>
+    <h2 id="C2-04-t">Give the agent a number to hit before it writes the code</h2>
+    <p class="predict"><b>Predict first.</b> Bitcoin closed at $63,446 on 13 April 2021 and at $29,767 on 20 July 2021. How large was that drawdown?</p>
     <figure>
-      <svg viewBox="0 0 340 168" role="img" aria-label="Comprehension scores: 67 percent by hand, 65 percent or more asking AI why, 50 percent delegating">
-        <text class="lab" x="0" y="16">Wrote the code by hand</text>
-        <rect class="track" x="0" y="24" width="215" height="16" rx="3"/><rect class="fill" x="0" y="24" width="144" height="16" rx="3"/><text class="val" x="223" y="37">67%</text>
-        <text class="lab" x="0" y="72">Used AI and asked it why</text>
-        <rect class="track" x="0" y="80" width="215" height="16" rx="3"/><rect class="fill" x="0" y="80" width="140" height="16" rx="3"/><text class="val" x="223" y="93">65% or more</text>
-        <text class="lab" x="0" y="128">Handed the work to AI</text>
-        <rect class="track" x="0" y="136" width="215" height="16" rx="3"/><rect class="fill" x="0" y="136" width="108" height="16" rx="3"/><text class="val" x="223" y="149">50%</text>
+      <svg viewBox="0 0 340 204" role="img" aria-label="Bitcoin weekly close for 2020 and 2021, with the fall from 63,446 dollars in April 2021 to 29,767 dollars in July 2021 shaded">
+        <line class="grid" x1="36" y1="132.9" x2="332" y2="132.9"/><text class="sub" x="0" y="136.9">$20k</text>
+        <line class="grid" x1="36" y1="87.7" x2="332" y2="87.7"/><text class="sub" x="0" y="91.7">$40k</text>
+        <line class="grid" x1="36" y1="42.6" x2="332" y2="42.6"/><text class="sub" x="0" y="46.6">$60k</text>
+        <rect class="band" x="225.8" y="14" width="39.7" height="164"/>
+        <polyline class="line" points="37.6,161.4 40.5,159.6 43.3,158.4 46.1,158.6 49.0,156.9 51.8,155.1 54.7,155.5 57.5,155.5 60.3,158.7 63.2,159.7 66.0,165.9 68.8,164.8 71.7,164.7 74.5,162.7 77.4,162.2 80.2,161.9 83.0,160.7 85.9,157.9 88.7,158.3 91.6,156.1 94.4,158.1 97.2,156.7 100.1,156.0 102.9,156.9 105.7,157.0 108.6,157.4 111.4,157.5 114.3,157.0 117.1,157.2 119.9,155.6 122.8,153.0 125.6,151.6 128.4,151.1 131.3,151.7 134.1,151.6 137.0,154.9 139.8,154.7 142.6,153.3 145.5,153.7 148.3,153.9 151.2,152.3 154.0,152.1 156.8,148.6 159.7,147.0 162.5,143.0 165.3,141.9 168.2,136.3 171.0,136.9 173.9,134.3 176.7,134.8 179.5,124.9 182.4,118.3 185.2,102.9 188.1,91.5 190.9,96.6 193.7,105.3 196.6,103.2 199.4,90.0 202.2,67.8 205.1,48.2 207.9,75.6 210.8,62.7 213.6,42.8 216.4,48.3 219.3,52.2 222.1,46.6 225.0,42.7 227.8,50.7 230.6,67.5 233.5,50.3 236.3,46.4 239.1,74.1 242.0,99.5 244.8,97.5 247.7,97.4 250.5,90.1 253.3,97.6 256.2,100.1 259.0,98.2 261.9,100.7 264.7,106.4 267.5,98.7 270.4,87.8 273.2,78.7 276.0,71.7 278.9,66.6 281.7,67.5 284.6,61.2 287.4,73.8 290.2,71.4 293.1,80.6 295.9,69.2 298.8,54.5 301.6,39.3 304.4,40.6 307.3,39.3 310.1,35.7 312.9,31.2 315.8,44.8 318.6,48.8 321.5,66.7 324.3,64.8 327.1,72.2 330.0,63.3 332.8,73.4"/>
+        <circle class="pt" cx="225.8" cy="34.8" r="4"/><text class="val" x="218.8" y="35.8" text-anchor="end">$63,446</text>
+        <circle class="pt" cx="265.5" cy="110.8" r="4"/><text class="val" x="267.5" y="128.8" text-anchor="middle">$29,767</text>
+        <text class="val" x="245.6" y="170" text-anchor="middle">-53%</text>
+        <circle class="pt2" cx="64.8" cy="166.8" r="3.5"/><text class="sub" x="56.8" y="152.8">low $4,959</text>
+        <circle class="pt2" cx="310.5" cy="25.5" r="3.5"/><text class="sub" x="316.5" y="16.5" text-anchor="end">high $67,542</text>
+        <text class="sub" x="36" y="198">2020</text><text class="sub" x="184.4" y="198">2021</text>
       </svg>
-      <figcaption>Scores on a test of understanding after learning a new Python library.</figcaption>
+      <figcaption>Bitcoin weekly close, 2020 to 2021. The shaded band is the largest drawdown of the two years.</figcaption>
     </figure>
     <h3>The point</h3>
-    <p>Handing the whole job to an agent costs you the understanding. Asking it to explain keeps nearly all of it. The gap is widest on debugging, the skill you need to check its work.</p>
-    <h3>Example</h3>
-    <p>In Anthropic's 2026 trial, 52 mostly junior developers learned a new library. The AI group averaged 50% against 67% for those who coded by hand, and people who used AI for explanations scored 65% or higher. Source: <a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic, AI assistance and coding skills</a>.</p>
-    <p class="keep"><span>Keep this</span>Let the agent write the code, and make it explain every line you will rely on.</p>
+    <p>Before an agent writes a calculation, work out the answer on a slice of real data and put it in the prompt. The code then has a number to hit. Without one, a wrong function returns a plausible number and nothing tells you.</p>
+    <h3>How it works</h3>
+    <p>A maximum drawdown is the largest fall from a running peak to a later low. On Bitcoin's daily closes for 2020 and 2021 you can read it off the chart.</p><div class="scroll"><table><thead><tr><th>Step</th><th>Value</th></tr></thead><tbody><tr><td>Highest close before the fall</td><td>$63,446 on 13 April 2021</td></tr><tr><td>Lowest close after it</td><td>$29,767 on 20 July 2021</td></tr><tr><td>Drawdown</td><td>29,767 ÷ 63,446 − 1 = −53.1%</td></tr></tbody></table></div><p>That −53.1% is the known answer. The habit also protects your own skill: in Anthropic's 2026 trial, developers who handed the work to AI scored 50% on a later test, against 67% for those who coded by hand.</p>
+    <h3>Worked example</h3>
+    <p>A common wrong version divides the lowest price in the window by the highest.</p><div class="scroll"><table><thead><tr><th>Function</th><th>What it computes</th><th class=n>2020 to 2021</th></tr></thead><tbody><tr><td>Wrong</td><td>lowest close ÷ highest close − 1</td><td class=n>−92.7%</td></tr><tr><td>Right</td><td>largest fall from a running peak</td><td class=n>−53.1%</td></tr></tbody></table></div><p>The wrong one pairs the $4,959 low of 12 March 2020 with the $67,542 high of 8 November 2021. The low came 20 months before the high, so nobody lived that fall. Both numbers look like a Bitcoin drawdown, and only the known answer tells them apart.</p><p><b>The prompt</b></p><p class="say">Write max_drawdown(prices) for a daily price series.
+Known answer: on BTC daily closes from 2020-01-01 to 2021-12-31
+it must return -53.1% (peak 2021-04-13, trough 2021-07-20).
+Add that as a test, then explain each line.</p>
+    <p class="mistake"><b>Common mistake.</b> Checking only that the number looks reasonable. For Bitcoin, −92.7% looks reasonable.</p>
+    <p class="keep"><span>Keep this</span>Give the agent the answer first, then make it explain the code.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a> for Bitcoin daily prices (CC BY-NC 4.0). <a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic, AI assistance and coding skills</a>.</p>
     <label class="done" for="done-C2-04"><input type="checkbox" id="done-C2-04"> I have read this card</label>
   </article>
   </section>
