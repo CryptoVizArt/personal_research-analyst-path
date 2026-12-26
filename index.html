@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research analyst path · lessons</title>
+<meta name="claude:search" content="Reading order for a self-paced learning path from on-chain analyst to Bitcoin and digital asset research analyst. Lists every lesson that is built, day by day, across three classes: statistics and time series, markets and portfolio risk, and AI engineering. Each lesson is a deck of five phone-sized cards with charts and worked examples on market data, and the page shows how many cards you have read on this device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a reading list. One row per lesson, in the order to read them, with the class colour on the left edge. */
+/* Layout idea: one card per screen, swiped sideways like a deck. Chart first, then the point, the example and one line to keep. */
+:root{--bg:#f1f4f1;--surface:#ffffff;--ink:#17211d;--muted:#56645e;--line:#d2dad5;--a:#1c6c88;--b:#a2540e;--c:#6a4c93;--ok:#2e7d4f;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.a{--k:var(--a)}.b{--k:var(--b)}.c{--k:var(--c)}
+main{max-width:660px;margin:0 auto;padding:22px 16px 40px}
+h1{font:700 26px/1.15 var(--display);margin:0 0 6px;text-wrap:balance}
+.lede{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+.sum{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12.5px var(--mono);color:var(--muted);margin:0 0 8px;font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:0 0 20px}
+.meter span{display:block;height:100%;width:0;background:var(--ok)}
+h2{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:8px;padding:11px 12px;margin:0 0 8px;text-decoration:none}
+.day{font:500 12.5px var(--mono);color:var(--k);white-space:nowrap;min-width:48px}
+.what{flex:1;min-width:0}
+.what b{display:block;font:600 16px/1.25 var(--display)}
+.what i{display:block;font-style:normal;font-size:13.5px;color:var(--muted);margin-top:2px}
+.n{font:500 12px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.row.done .n{color:var(--ok)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);margin-right:6px}
+.foot{font-size:14px;color:var(--muted);margin:22px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Research analyst path · lessons</h1>
+  <p class="lede">One lesson a day, five cards a lesson, about ten minutes a card. Read them in this order. The classes take turns.</p>
+  <p class="sum"><span>10 lessons</span><span>50 cards</span><span id="read">0 cards read on this device</span></p>
+  <div class="meter" role="img" aria-label="Share of cards read on this device"><span id="bar"></span></div>
+  <p class="key"><span class="a">Class A · Statistics and time series</span><span class="b">Class B · Markets, strategy, portfolio and risk</span><span class="c">Class C · AI engineering</span></p>
+  <h2>Days 1 to 10</h2>
+  <a class="row c" href="classes/C-ai-engineering/C01-reading-python/lessons/01-read-a-script-line-by-line.html" data-cards="C1-01 C1-02 C1-03 C1-04 C1-05">
+    <span class="day">Day 1</span>
+    <span class="what"><b>Read a script line by line</b><i>C1 · Reading Python · Lesson 1</i></span>
+    <span class="n"><span class="k">0</span> of 5 read</span>
+  </a>
+  <a class="row a" href="classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/01-from-prices-to-returns.html" data-cards="A1-01 A1-02 A1-03 A1-04 A1-05">
+    <span class="day">Day 2</span>
+    <span class="what"><b>From prices to returns</b><i>A1 · Returns and fat tails · Lesson 1</i></span>
+    <span class="n"><span class="k">0</span> of 5 read</span>
+  </a>
+  <a class="row b" href="classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/01-what-each-asset-pays-you-for.html" data-cards="B1-01 B1-02 B1-03 B1-04 B1-05">
+    <span class="day">Day 3</span>
+    <span class="what"><b>What each asset pays you for</b><i>B1 · Asset classes and return drivers · Lesson 1</i></span>
+    <span class="n"><span class="k">0</span> of 5 read</span>
+  </a>
+  <a class="row c" href="classes/C-ai-engineering/C01-reading-python/lessons/02-reading-tables-in-pandas.html" data-cards="C1-06 C1-07 C1-08 C1-09 C1-10">
+    <span class="day">Day 4</span>
+    <span class="what"><b>Reading tables in pandas</b><i>C1 · Reading Python · Lesson 2</i></span>
+    <span class="n"><span class="k">0</span> of 5 read</span>
+  </a>
+  <a class="row a" href="classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/02-fat-tails.html" data-cards="A1-06 A1-07 A1-08 A1-09 A1-10">
+    <span class="day">Day 5</span>
+    <span class="what"><b>Fat tails</b><i>A1 · Returns and fat tails · Lesson 2</i></span>
+    <span class="n"><span class="k">0</span> of 5 read</span>
+  </a>
+  <a class="row b" href="classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/02-rates-and-risk-premia.html" data-cards="B1-06 B1-07 B1-08 B1-09 B1-10">
+    <span class="day">Day 6</span>
+    <span class="what"><b>Rates and risk premia</b><i>B1 · Asset classes and return drivers · Lesson 2</i></span>
+    <span class="n"><span class="k">0</span> of 5 read</span>
+  </a>
+  <a class="row c" href="classes/C-ai-engineering/C01-reading-python/lessons/03-functions-loops-and-branches.html" data-cards="C1-11 C1-12 C1-13 C1-14 C1-15">
+    <span class="day">Day 7</span>
+    <span class="what"><b>Functions, loops and branches</b><i>C1 · Reading Python · Lesson 3</i></span>
+    <span class="n"><span class="k">0</span> of 5 read</span>
+  </a>
+  <a class="row a" href="classes/A-statistics-and-time-series/A02-probability-by-simulation/lessons/01-probability-as-counting.html" data-cards="A2-01 A2-02 A2-03 A2-04 A2-05">
+    <span class="day">Day 8</span>
+    <span class="what"><b>Probability as counting</b><i>A2 · Probability by simulation · Lesson 1</i></span>
+    <span class="n"><span class="k">0</span> of 5 read</span>
+  </a>
+  <a class="row b" href="classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/03-one-table-for-all-assets.html" data-cards="B1-11 B1-12 B1-13 B1-14 B1-15">
+    <span class="day">Day 9</span>
+    <span class="what"><b>One table for all assets</b><i>B1 · Asset classes and return drivers · Lesson 3</i></span>
+    <span class="n"><span class="k">0</span> of 5 read</span>
+  </a>
+  <a class="row c" href="classes/C-ai-engineering/C01-reading-python/lessons/04-dates-joins-and-the-classic-bugs.html" data-cards="C1-16 C1-17 C1-18 C1-19 C1-20">
+    <span class="day">Day 10</span>
+    <span class="what"><b>Dates, joins and the classic bugs</b><i>C1 · Reading Python · Lesson 4</i></span>
+    <span class="n"><span class="k">0</span> of 5 read</span>
+  </a>
+  <p class="foot">The whole path is on the <a href="map.html">map</a>. The ticks here are kept by this browser. The lasting record of what is built, read and learned is the tracker file in the repo.</p>
+</main>
+<script>
+(function(){
+var read={};try{read=JSON.parse(localStorage.getItem('path-cards-read')||'{}')||{}}catch(e){}
+var total=0,done=0;
+[].forEach.call(document.querySelectorAll('.row'),function(r){
+  var ids=r.getAttribute('data-cards').split(' '),k=ids.filter(function(i){return read[i]}).length;
+  total+=ids.length;done+=k;r.querySelector('.k').textContent=k;if(k===ids.length)r.classList.add('done');
+});
+document.getElementById('read').textContent=done+' of '+total+' cards read on this device';
+document.getElementById('bar').style.width=(total?100*done/total:0)+'%';
+})();
+</script>
+</body>
+</html>

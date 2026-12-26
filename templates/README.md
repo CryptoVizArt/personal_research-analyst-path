@@ -23,6 +23,8 @@ GitHub shows an HTML file as source code. The ways to open a page on a computer 
 3. Copy one `<section class="slide">` block per card and set the card's class to `a`, `b` or `c`.
 4. Give every card its id, such as `A4-03`, and use it in the heading id and the checkbox id too.
 5. Set the names at the top of every card: class, module, lesson and concept.
+6. Fill the four `path:` meta tags in the head: lesson id, module id, day and title. `tracker.py` reads them to list what is built.
+7. Point the "All lessons" link at `index.html` in the repo root, and end the last card with a link to the next lesson.
 
 ## Card rules
 
@@ -48,6 +50,10 @@ Charts are inline SVG, styled by classes in the page's stylesheet so they follow
 | `ghost` | A muted bar for comparison |
 | `hit` | A highlighted grid square |
 | `lab`, `sub`, `val` | A label, a small note, a number |
+| `fill2`, `line`, `line2` | A muted bar, a line in the class colour, a dashed comparison line |
+| `pt`, `pt2`, `dotp`, `band` | A marked point, a hollow point, a scatter dot, a shaded range |
+
+A card about code uses a code figure instead of a chart: a `<pre class="code">` block with a `<span class="ln">` line number on each line, `<mark>` around a line to point at, and `<span class="out">` for what the code prints.
 
 A chart drawn from data keeps its script in `lessons/figures/`. Data files are downloaded by the script and are not committed. To check your setup, run `python templates/figures/sample-cards-data.py` and compare its output with [step 5 of the main README](../README.md#step-5--get-the-data).
 
@@ -57,4 +63,4 @@ Every worked example uses market data: prices, indicators or other financial tim
 
 ## The tick box
 
-"I have read this card" is remembered on that device only. Your lasting record is `learners/<you>/progress.md`.
+"I have read this card" is remembered on that device only. Your lasting record is `learners/<you>/tracker.md`, written by `tracker.py` in the repo root.

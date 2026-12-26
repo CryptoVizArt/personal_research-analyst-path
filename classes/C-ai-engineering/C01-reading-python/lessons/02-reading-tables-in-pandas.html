@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4 · C1 · Reading tables in pandas</title>
+<meta name="claude:search" content="Lesson cards on reading pandas code: what a DataFrame and its index are, selecting rows by label with loc, filtering with a boolean mask, how shift moves data and creates look-ahead bugs, and how missing values spread. Examples use Bitcoin daily prices and on-chain counts.">
+<meta name="path:lesson" content="C1-L2">
+<meta name="path:module" content="C1">
+<meta name="path:day" content="4">
+<meta name="path:title" content="Reading tables in pandas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one card per screen, swiped sideways like a deck. Chart first, then the point, the example and one line to keep. */
+:root{--bg:#f1f4f1;--surface:#ffffff;--ink:#17211d;--muted:#56645e;--line:#d2dad5;--a:#1c6c88;--b:#a2540e;--c:#6a4c93;--ok:#2e7d4f;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.a{--k:var(--a)}.b{--k:var(--b)}.c{--k:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{display:flex;align-items:baseline;gap:12px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.top{flex-wrap:wrap}
+.top h1{font:600 16px/1.2 var(--display);margin:0;order:2;flex:1 1 100%;min-width:0}
+.count{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;order:1;margin-left:auto}
+.home{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;order:0}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:16px 14px 24px}
+.card{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:16px 18px}
+.where{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.where span{display:block}
+.course{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.module{font:600 16px/1.3 var(--display);margin-top:4px}
+.lesson{font-size:13.5px;color:var(--muted);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px!important}
+.concept{font:500 12.5px var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:999px;padding:2px 10px}
+.min{font:500 12px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.scroll{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right}
+.card ol{margin:4px 0 8px;padding-left:22px}
+.card li{margin-bottom:5px}
+.say{font:400 13.5px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0 10px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .mistake{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:8px 12px;margin:14px 0 0;font-size:15.5px}
+.card .src{font-size:13px;color:var(--muted);margin:12px 0 0}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+.predict{background:color-mix(in srgb,var(--k) 10%,var(--surface));border-left:3px solid var(--k);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 14px;font-size:15.5px}
+figure{margin:0 0 14px}
+figure svg{display:block;width:100%;height:auto;max-width:430px;margin:0 auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+h3{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.card p{margin:0 0 8px}
+code{font-family:var(--mono);font-size:.9em}
+.card .keep{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 17px/1.35 var(--display)}
+.keep span{display:block;font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.done{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14.5px;color:var(--muted);cursor:pointer}
+.done input{width:19px;height:19px;accent-color:var(--ok);margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.nav{appearance:none;font:500 15px var(--body);color:inherit;background:none;border:1px solid var(--ink);border-radius:8px;padding:9px 0;width:96px;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dot{appearance:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--muted);padding:0;background:none;cursor:pointer}
+.dot.read{border-color:var(--ok)}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+.dot.read.on{background:var(--ok);border-color:var(--ok)}
+/* chart parts: use these classes inside any inline SVG */
+svg text{font-family:var(--body)}
+.cell{fill:var(--line)}.hit{fill:var(--k)}
+.lab{fill:var(--ink);font-size:13.5px;font-weight:500}.sub{fill:var(--muted);font-size:12px}
+.val{fill:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:500}
+.track{fill:var(--line)}.fill{fill:var(--k)}.ghost{fill:var(--muted);opacity:.45}
+.ref{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1}.line{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:var(--k);opacity:.14}.pt{fill:var(--k)}.pt2{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.fill2{fill:var(--muted);opacity:.7}.line2{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:var(--muted);stroke-width:1}.dotp{fill:var(--k);opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}
+/* code figures: a pre block with line numbers, marked lines and an output line */
+.code{font:400 12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;overflow-x:auto;white-space:pre;text-align:left}
+.code .ln{color:var(--muted);user-select:none}.code .cm{color:var(--muted)}.code .out{color:var(--k);font-weight:500}
+.code mark{background:color-mix(in srgb,var(--k) 20%,transparent);color:inherit;border-radius:3px}
+figure .scroll{margin:0}figure table{font-size:12.5px}figure td,figure th{padding:6px 5px}
+.card .nextday{margin:14px 0 0}.nextday a{display:block;text-align:center;border:1px solid var(--ink);border-radius:8px;padding:10px;font:500 15px var(--body);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../../../../index.html">All lessons</a>
+  <h1>Day 4 · C1 · Reading tables in pandas</h1>
+  <span class="count" id="count">Card 1 of 5</span>
+</header>
+<main class="deck" id="deck" aria-label="Cards">
+  <section class="slide">
+  <article class="card c" id="C1-06" aria-labelledby="C1-06-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 2 · Reading tables in pandas</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: DataFrame and index</span><span class="min">Card 6 · 9 min</span></p>
+    <h2 id="C1-06-t">A DataFrame is a table whose rows have labels</h2>
+    <p class="predict"><b>Predict first.</b> This table has a date on every row and three columns of numbers. What does <code>df.shape</code> return?</p>
+    <figure>
+      <div class="scroll"><table><thead><tr><th>time</th><th class=n>PriceUSD</th><th class=n>AdrActCnt</th><th class=n>TxCnt</th></tr></thead><tbody><tr><td>2024‑01‑01</td><td class=n>44,049.47</td><td class=n>827,239</td><td class=n>655,722</td></tr><tr><td>2024‑01‑02</td><td class=n>44,941.16</td><td class=n>867,688</td><td class=n>364,237</td></tr><tr><td>2024‑01‑03</td><td class=n>42,773.65</td><td class=n>940,343</td><td class=n>502,203</td></tr><tr><td>2024‑01‑04</td><td class=n>44,250.75</td><td class=n>1,010,934</td><td class=n>482,718</td></tr><tr><td>2024‑01‑05</td><td class=n>44,146.32</td><td class=n>813,324</td><td class=n>416,347</td></tr></tbody></table></div>
+      <figcaption>The first five days of 2024 from the Coin Metrics file: price, active addresses and transaction count.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>A DataFrame is a table. Each column has a name and each row has a label, and the row labels together are called the index. Here the index is the date. It is not one of the columns, so <code>df.shape</code> returns (5, 3).</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>You see</th><th>It returns</th></tr></thead><tbody><tr><td><code>df["PriceUSD"]</code></td><td>one column, with its dates</td></tr><tr><td><code>df[["PriceUSD", "TxCnt"]]</code></td><td>a smaller table of two columns</td></tr><tr><td><code>df.loc["2024-01-03"]</code></td><td>one row, all three values</td></tr><tr><td><code>df.index</code></td><td>the row labels</td></tr><tr><td><code>df.shape</code></td><td>(rows, columns)</td></tr></tbody></table></div><p>A single column is called a Series. Most of what a script does to prices is done to a Series.</p>
+    <h3>Worked example</h3>
+    <p>Read one cell by its row label and its column name.</p><pre class="code"><span class="ln"> 1</span>  df.loc["2024-01-03", "PriceUSD"]
+<span class="out">    42773.65</span></pre><p>On 3 January 2024 Bitcoin closed at $42,773.65. That day 940,343 addresses were active and 502,203 transactions were confirmed. The column names are Coin Metrics' own: <code>AdrActCnt</code> counts active addresses and <code>TxCnt</code> counts transactions.</p><p>Because every column shares the same date labels, an operation between two columns lines them up by date for you.</p>
+    <p class="mistake"><b>Common mistake.</b> Taking the dates for an ordinary column. If a file is read without naming the index, the dates sit in a column, the rows are labelled 0, 1, 2 and every date selection fails.</p>
+    <p class="keep"><span>Keep this</span>Rows have labels and columns have names. Find both before reading on.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0), with its on-chain counts. <a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a>.</p>
+    <label class="done" for="done-C1-06"><input type="checkbox" id="done-C1-06"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-07" aria-labelledby="C1-07-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 2 · Reading tables in pandas</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: selecting by label</span><span class="min">Card 7 · 9 min</span></p>
+    <h2 id="C1-07-t">loc selects by label and keeps the end label</h2>
+    <p class="predict"><b>Predict first.</b> 13 April and 20 July 2021 are 98 days apart. How many rows does line 2 select?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  a, b = "2021-04-13", "2021-07-20"
+<span class="ln"> 2</span>  fall = px.loc[a:b]
+<span class="ln"> 3</span>  print(len(fall))</pre>
+      <figcaption>px is the daily price column. Line 2 selects a range of dates from it.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p><code>loc</code> selects rows by their labels and includes both ends, so the range from 13 April to 20 July 2021 returns 99 rows. List slices and <code>iloc</code> select by position and leave the stop out. The two rules sit side by side in most scripts.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>You see</th><th>Selects by</th><th>End</th></tr></thead><tbody><tr><td><code>px.loc["2021-04-13":"2021-07-20"]</code></td><td>label</td><td>included</td></tr><tr><td><code>px.iloc[0:99]</code></td><td>position</td><td>left out</td></tr><tr><td><code>closes[0:99]</code> on a list</td><td>position</td><td>left out</td></tr></tbody></table></div><p>A date range needs both of its days, which is why label slices keep the end.</p>
+    <h3>Worked example</h3>
+    <p>The two ends of this range are the peak and the trough of the 2021 drawdown.</p><div class="scroll"><table><thead><tr><th>Code</th><th>Returns</th></tr></thead><tbody><tr><td><code>fall.iloc[0]</code></td><td>$63,446 on 13 April 2021</td></tr><tr><td><code>fall.iloc[-1]</code></td><td>$29,767 on 20 July 2021</td></tr><tr><td><code>fall.iloc[-1] / fall.iloc[0] - 1</code></td><td>−53.1%</td></tr></tbody></table></div><p>If the end label were left out, the trough day would be missing and the fall would be measured to the day before. The result would still look like a drawdown.</p>
+    <p class="mistake"><b>Common mistake.</b> Carrying the list rule over to <code>loc</code>, or the <code>loc</code> rule over to <code>iloc</code>. Check which one a line uses before counting its rows.</p>
+    <p class="keep"><span>Keep this</span>loc uses labels and keeps the end. iloc uses positions and leaves it out.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://pandas.pydata.org/docs/user_guide/indexing.html">pandas guide, indexing and selecting data</a>.</p>
+    <label class="done" for="done-C1-07"><input type="checkbox" id="done-C1-07"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-08" aria-labelledby="C1-08-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 2 · Reading tables in pandas</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: boolean mask</span><span class="min">Card 8 · 9 min</span></p>
+    <h2 id="C1-08-t">A condition in brackets is a filter</h2>
+    <p class="predict"><b>Predict first.</b> Bitcoin has 4,748 daily returns from 2013 to 2025. On how many days did it fall more than 10%?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  ret = px.pct_change()
+<span class="ln"> 2</span>  ret = ret["2013":"2025"]
+<span class="ln"> 3</span>  crash = ret &lt; -0.10
+<span class="ln"> 4</span>  print(crash.sum())
+<span class="ln"> 5</span>  print(len(ret[crash]))</pre>
+      <figcaption>Line 3 builds a column of True and False. Lines 4 and 5 use it in two ways.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>A comparison on a column returns a column of True and False, one per row. It is called a mask. Summing it counts the True rows, and putting it inside brackets keeps only those rows. Both lines print 62.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>You see</th><th>It does</th></tr></thead><tbody><tr><td><code>ret &lt; -0.10</code></td><td>True on every day that fell more than 10%</td></tr><tr><td><code>crash.sum()</code></td><td>counts the True rows, since True counts as 1</td></tr><tr><td><code>ret[crash]</code></td><td>keeps the rows where the mask is True</td></tr><tr><td><code>(ret &lt; -0.10) &amp; (ret.index &gt;= "2018")</code></td><td>both conditions, each in its own parentheses</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>Bitcoin fell more than 10% on 62 of 4,748 days, or 1.3% of them: 37 from 2013 to 2017 and 25 from 2018 to 2025. The three largest:</p><div class="scroll"><table><thead><tr><th>Date</th><th class=n>Return</th></tr></thead><tbody><tr><td>11 April 2013</td><td class=n>−48.6%</td></tr><tr><td>12 March 2020</td><td class=n>−37.5%</td></tr><tr><td>10 April 2013</td><td class=n>−30.1%</td></tr></tbody></table></div><p>Now the units trap. If the script had written <code>ret &lt; -10</code>, with returns stored as fractions, the mask would be False on every row and the count would be 0. No error would appear.</p>
+    <p class="mistake"><b>Common mistake.</b> Believing a count of zero. When a filter returns nothing, check the units and the comparison before concluding that nothing happened.</p>
+    <p class="keep"><span>Keep this</span>A mask is a column of True and False. Sum it to count, index with it to filter.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://pandas.pydata.org/docs/user_guide/indexing.html">pandas guide, indexing and selecting data</a>.</p>
+    <label class="done" for="done-C1-08"><input type="checkbox" id="done-C1-08"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-09" aria-labelledby="C1-09-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 2 · Reading tables in pandas</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: shift and look-ahead</span><span class="min">Card 9 · 10 min</span></p>
+    <h2 id="C1-09-t">shift moves the values and leaves the dates</h2>
+    <p class="predict"><b>Predict first.</b> A rule holds Bitcoin on days when "the return is positive". Tested on 2018 to 2025 it earns 439% a year. What went wrong?</p>
+    <figure>
+      <div class="scroll"><table><thead><tr><th>Date</th><th class=n>ret</th><th class=n>shift(1)</th><th class=n>shift(-1)</th></tr></thead><tbody><tr><td>01‑02</td><td class=n>+2.02%</td><td class=n>+4.34%</td><td class=n>−4.82%</td></tr><tr><td>01‑03</td><td class=n>−4.82%</td><td class=n>+2.02%</td><td class=n>+3.45%</td></tr><tr><td>01‑04</td><td class=n>+3.45%</td><td class=n>−4.82%</td><td class=n>−0.24%</td></tr><tr><td>01‑05</td><td class=n>−0.24%</td><td class=n>+3.45%</td><td class=n>−0.52%</td></tr><tr><td>01‑06</td><td class=n>−0.52%</td><td class=n>−0.24%</td><td class=n>−0.17%</td></tr></tbody></table></div>
+      <figcaption>Daily returns for 2 to 6 January 2024 (month and day), then ret.shift(1) and ret.shift(-1): the same column moved one row down and one row up.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p><code>shift(1)</code> moves every value one row down, so each date shows yesterday's number. <code>shift(-1)</code> moves them up, so each date shows tomorrow's. The first is information you had on the day. The second is the future. A backtest that mixes them up earns returns nobody could have earned.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>You see</th><th>On each date you get</th><th>Safe in a signal</th></tr></thead><tbody><tr><td><code>ret</code></td><td>that day's return</td><td>no, the day is not over</td></tr><tr><td><code>ret.shift(1)</code></td><td>the previous day's return</td><td>yes</td></tr><tr><td><code>ret.shift(-1)</code></td><td>the next day's return</td><td>never</td></tr></tbody></table></div><p>Check it on the table: the 3 January row of <code>ret.shift(1)</code> holds the 2 January return.</p>
+    <h3>Worked example</h3>
+    <p>The rule from the question, written two ways.</p><pre class="code"><span class="ln"> 1</span>  signal = ret &gt; 0
+<span class="ln"> 2</span>  <mark>wrong = signal * ret</mark>
+<span class="ln"> 3</span>  right = signal.shift(1) * ret</pre><div class="scroll"><table><thead><tr><th>Version</th><th class=n>Return a year</th><th class=n>Sharpe ratio</th></tr></thead><tbody><tr><td><code>wrong</code></td><td class=n>439%</td><td class=n>10.6</td></tr><tr><td><code>right</code></td><td class=n>11.9%</td><td class=n>0.26</td></tr><tr><td>Buy and hold</td><td class=n>44.6%</td><td class=n>0.68</td></tr></tbody></table></div><p>Line 2 decides to hold using the same day's return, so it keeps every up day and skips every down day. With the signal taken from the day before, the rule earns less than holding. The figures are average daily returns times 365.</p>
+    <p class="mistake"><b>Common mistake.</b> Accepting a daily backtest with a Sharpe ratio above 3. The first thing to check is whether a signal and the return it earns sit on the same row.</p>
+    <p class="keep"><span>Keep this</span>A signal must come from an earlier row than the return it earns.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0).</p>
+    <label class="done" for="done-C1-09"><input type="checkbox" id="done-C1-09"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-10" aria-labelledby="C1-10-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 2 · Reading tables in pandas</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: missing values</span><span class="min">Card 10 · 10 min</span></p>
+    <h2 id="C1-10-t">NaN is an empty cell, and it spreads</h2>
+    <p class="predict"><b>Predict first.</b> A 200-day average needs 200 prices. How many of its first values are empty?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  ma200 = px.rolling(200).mean()
+<span class="ln"> 2</span>  print(ma200.isna().sum())
+<span class="ln"> 3</span>  cols = ["PriceUSD", "FlowInExUSD"]
+<span class="ln"> 4</span>  two = df[cols]
+<span class="ln"> 5</span>  print(len(two), len(two.dropna()))</pre>
+      <figcaption>Two ways empty cells appear: a rolling window that is not full yet, and a column that starts later than its neighbour.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>NaN, short for "not a number", is how pandas marks an empty cell. Any sum, ratio or comparison that touches a NaN gives NaN or False. The 200-day average has 199 of them at the start, and a table that joins a long column with a shorter one has them wherever the shorter one is missing.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>You see</th><th>With empty cells it</th></tr></thead><tbody><tr><td><code>x.mean()</code> in pandas</td><td>skips them without saying so</td></tr><tr><td><code>np.mean(x)</code> in numpy</td><td>returns nan</td></tr><tr><td><code>len(x)</code></td><td>counts every row</td></tr><tr><td><code>x.count()</code></td><td>counts the filled rows only</td></tr><tr><td><code>x.dropna()</code></td><td>removes every row with an empty cell</td></tr></tbody></table></div><p>The same data can therefore give two different averages, depending on which library computes it.</p>
+    <h3>Worked example</h3>
+    <p>Line 2 prints 199: the average is first available on 2 February 2011. Line 5 prints 5,646 and 5,366.</p><div class="scroll"><table><thead><tr><th>Column</th><th class=n>Filled rows to end of 2025</th></tr></thead><tbody><tr><td><code>PriceUSD</code></td><td class=n>5,646</td></tr><tr><td><code>FlowInExUSD</code>, exchange inflow</td><td class=n>5,366</td></tr><tr><td>Both, after <code>dropna()</code></td><td class=n>5,366</td></tr></tbody></table></div><p>The exchange inflow series starts on 24 April 2011, so <code>dropna()</code> removed 280 rows of price history. Any statistic computed afterwards describes a shorter period than the price column suggests.</p><p>For the first week of January 2024, the mean of the seven daily returns is nan in numpy and −0.04% in pandas, because the first return is empty.</p>
+    <p class="mistake"><b>Common mistake.</b> Not counting rows. A <code>dropna()</code> or a join can remove a year of data and the script still runs.</p>
+    <p class="keep"><span>Keep this</span>Count the rows before and after every step that can drop them.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://pandas.pydata.org/docs/user_guide/missing_data.html">pandas guide, working with missing data</a>.</p>
+    <label class="done" for="done-C1-10"><input type="checkbox" id="done-C1-10"> I have read this card</label>
+    <p class="nextday"><a href="../../../../classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/02-fat-tails.html">Next: Day 5 · A1 · Fat tails</a></p>
+  </article>
+  </section>
+</main>
+<nav class="bar" aria-label="Card navigation">
+  <button class="nav" id="prev">Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next</button>
+</nav>
+<script>
+(function(){
+var deck=document.getElementById('deck'),slides=[].slice.call(deck.children),count=document.getElementById('count'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),KEY='path-cards-read',read={};
+try{read=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function cid(s){return s.querySelector('.card').id}
+function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+function paint(){
+  var i=idx(),n=slides.filter(function(s){return read[cid(s)]}).length;
+  count.textContent='Card '+(i+1)+' of '+slides.length+' \u00b7 '+n+' read';
+  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);d.classList.toggle('read',!!read[cid(slides[j])])});
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+}
+slides.forEach(function(s,i){
+  var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Go to card '+(i+1));d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  var box=s.querySelector('.done input');
+  if(box){box.checked=!!read[cid(s)];box.addEventListener('change',function(){read[cid(s)]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}paint()})}
+});
+deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint)});
+prev.addEventListener('click',function(){go(idx()-1)});
+next.addEventListener('click',function(){go(idx()+1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+window.addEventListener('resize',paint);
+var h=location.hash.slice(1),t=h&&document.getElementById(h);
+if(t){var k=slides.indexOf(t.closest('.slide'));if(k>0)deck.scrollTo({left:k*deck.clientWidth})}
+paint();
+})();
+</script>
+</body>
+</html>

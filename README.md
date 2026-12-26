@@ -2,7 +2,7 @@
 
 A self-paced path to an **intermediate quantitative skillset**: 36 modules and 4 capstones in three classes that you take side by side, about 619 hours in all.
 
-This repo starts with three files and a folder of templates. Everything else is added as it gets built.
+The plan is fixed. Lessons, labs and artifacts are added module by module. The first 10 lessons are built, and [the tracker](learners/maz/tracker.md) lists what exists.
 
 **New here?** Go to [Start from zero](#9-start-from-zero-fetch-or-rebuild). It shows how to fetch what is already built and how to rebuild the rest yourself.
 
@@ -11,6 +11,9 @@ This repo starts with three files and a folder of templates. Everything else is 
 | `README.md` | The master plan and the design of this repo. You are reading it |
 | [`RESEARCH.md`](RESEARCH.md) | The research the path is built on, with sources |
 | [`map.html`](map.html) | The interactive map of the three tracks. Download it and open it in a browser |
+| [`index.html`](index.html) | The lessons that are built, in reading order. Start here once the repo is on your machine |
+| [`classes/`](classes/) | The lesson pages, one folder per module |
+| [`tracker.py`](tracker.py) | Writes your tracker file: what is built, what you have read, what you have learned |
 | [`templates/`](templates/) | The blank HTML lesson page and a sample lesson with three cards, one per class |
 
 **Contents:** [The path in one picture](#1-the-path-in-one-picture) · [How far it goes](#2-how-far-it-goes) · [How a module works](#3-how-a-module-works) · [Pace](#4-pace) · [Modules](#5-modules) · [Where the classes cross](#6-where-the-classes-cross) · [Capstones](#7-capstones) · [Repo design](#8-repo-design) · [Start from zero](#9-start-from-zero-fetch-or-rebuild)
@@ -461,7 +464,7 @@ flowchart TB
     T["toolkit/<br/>tested functions"]
   end
   subgraph ME["Your own work"]
-    L["learners/you/<br/>progress, journal, lab runs"]
+    L["learners/you/<br/>tracker, journal, lab runs"]
   end
   R --> SH
   R --> ME
@@ -477,6 +480,8 @@ research-analyst-path/
 ├─ README.md                 master plan and repo design
 ├─ RESEARCH.md               the research behind the path
 ├─ map.html                  interactive map
+├─ index.html                the lessons that are built, in reading order
+├─ tracker.py                writes learners/<you>/tracker.md
 ├─ templates/                lesson.html, sample-lesson.html and the script behind its charts
 ├─ classes/
 │  ├─ A-statistics-and-time-series/
@@ -501,7 +506,7 @@ research-analyst-path/
 │  └─ sample/                small free files. Other data is downloaded by scripts, never committed
 └─ learners/
    └─ <you>/
-      ├─ progress.md         your tracker
+      ├─ tracker.md          what is built, what you have read, what you have learned
       ├─ journal/            one dated note per session
       ├─ labs/A4/            your prediction, your run, your results
       └─ capstones/CP2/      your capstone work
@@ -568,7 +573,7 @@ KEEP THIS        Ask what share of the risk, never what share of the money.
 4. **Links, not copies.** Books, papers and courses are linked with the part used. Their text is not copied in.
 5. **No licensed or employer data.** Only small free sample files are committed. Everything else is downloaded by a script.
 6. **Every chart can be redrawn.** A chart drawn from data is committed with the script that produced it.
-7. **A session ends in a commit.** Lesson pages, lab files, the artifact and the journal note go in together, with the module id first: `A4: add lesson 1`.
+7. **A session ends in a commit.** Lesson pages, lab files, the artifact and the journal note go in together, with the module id first: `A4: add lesson 1`. Refresh your tracker before you commit.
 
 ## 9. Start from zero: fetch or rebuild
 
@@ -591,7 +596,7 @@ flowchart TB
 | Lab | `lab/spec.md`, `lab/agent-brief.md`, `lab/tests/` | write them from the module's lab line in [section 5](#what-each-module-holds) |
 | Artifact | `artifact/index.html` | build it from the module's artifact line in section 5 |
 | Data | downloaded by the script that sits next to each chart or lab | the same scripts, or a source listed in [`RESEARCH.md`](RESEARCH.md#5-data-and-libraries-for-the-labs) |
-| Your progress | never fetched. It starts at zero | the same |
+| Your record | never fetched. Your tracker starts at zero | the same |
 
 ### Step 1 · Get your own copy
 
@@ -605,9 +610,19 @@ git remote add upstream https://github.com/CryptoVizArt/personal_research-analys
 
 ### Step 2 · Start your record at zero
 
-1. Create `learners/<yourname>/progress.md` and paste in the tracker at the end of this section.
-2. Leave other folders under `learners/` alone. They hold someone else's progress.
-3. To start over later, untick your `progress.md`. The "I have read this card" ticks are kept by the browser on each device, so untick them on the page or clear that site's data.
+```bash
+python tracker.py <yourname>
+```
+
+This writes `learners/<yourname>/tracker.md`, with every module and every lesson that is built, and nothing marked as read or learned.
+
+| The tracker shows | Where it comes from | How it changes |
+| --- | --- | --- |
+| **Built** | the repo: lesson pages, labs and artifacts that exist | run the command again after you fetch or build something |
+| **Read** | you | `python tracker.py <yourname> read C1-L1` when you finish a lesson |
+| **Learned** | you, after two checks | `python tracker.py <yourname> learned A1 "explain it back, known answer"` |
+
+Leave other folders under `learners/` alone. They hold someone else's record. To start over, delete your tracker file and run the command again. The "I have read this card" ticks on the lesson pages are kept by the browser on each device, so they are a convenience and the tracker file is the record.
 
 ### Step 3 · Open the pages
 
@@ -619,7 +634,24 @@ git remote add upstream https://github.com/CryptoVizArt/personal_research-analys
 | Phone on the same Wi-Fi | Run `python -m http.server 8000` in the repo folder, then open `http://<your computer's address>:8000/` on the phone |
 | Phone anywhere | Turn on GitHub Pages for your fork (Settings, Pages, deploy from branch `main`). The pages are then at `https://<you>.github.io/personal_research-analyst-path/`. On GitHub's free plan this needs a public repo |
 
-Open `map.html` first to see the three tracks and where they cross. Then start with **C1 Reading Python** and **A1 Returns and fat tails**. C1 and C2 come before any lab.
+Open `map.html` first to see the three tracks and where they cross. Then open `index.html`, which lists the lessons that are built in the order to read them. C1 and C2 come before any lab.
+
+### The first 10 days
+
+One lesson a day, five cards a lesson. The classes take turns, starting with **C1 Reading Python** and **A1 Returns and fat tails** as the plan says.
+
+| Day | Module | Lesson |
+| --- | --- | --- |
+| 1 | C1 Reading Python | [Read a script line by line](classes/C-ai-engineering/C01-reading-python/lessons/01-read-a-script-line-by-line.html) |
+| 2 | A1 Returns and fat tails | [From prices to returns](classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/01-from-prices-to-returns.html) |
+| 3 | B1 Asset classes and return drivers | [What each asset pays you for](classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/01-what-each-asset-pays-you-for.html) |
+| 4 | C1 Reading Python | [Reading tables in pandas](classes/C-ai-engineering/C01-reading-python/lessons/02-reading-tables-in-pandas.html) |
+| 5 | A1 Returns and fat tails | [Fat tails](classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/02-fat-tails.html) |
+| 6 | B1 Asset classes and return drivers | [Rates and risk premia](classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/02-rates-and-risk-premia.html) |
+| 7 | C1 Reading Python | [Functions, loops and branches](classes/C-ai-engineering/C01-reading-python/lessons/03-functions-loops-and-branches.html) |
+| 8 | A2 Probability by simulation | [Probability as counting](classes/A-statistics-and-time-series/A02-probability-by-simulation/lessons/01-probability-as-counting.html) |
+| 9 | B1 Asset classes and return drivers | [One table for all assets](classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/03-one-table-for-all-assets.html) |
+| 10 | C1 Reading Python | [Dates, joins and the classic bugs](classes/C-ai-engineering/C01-reading-python/lessons/04-dates-joins-and-the-classic-bugs.html) |
 
 ### Step 4 · Take each module by route A or route B
 
@@ -683,73 +715,9 @@ lowest / highest - 1: -0.9266 | low 2020-03-12 4959 | high 2021-11-08 67542
 
 If your output matches, your setup works. The two random-signal lines can differ on another NumPy version. The price lines should match exactly.
 
-### Your tracker
-
-<details>
-<summary><b>Tracker to copy into your progress.md</b></summary>
-
-```markdown
-# Progress
-
-Tick a module only when you have passed two checks and you say it is learned. Add the date.
-
-## Stage 1 · Foundations
-- [ ] A1 Returns and fat tails (6 h)
-- [ ] A2 Probability by simulation (8 h)
-- [ ] A3 Distributions and the CLT (6 h)
-- [ ] A4 Tests and multiple testing (20 h)
-- [ ] B1 Asset classes and return drivers (12 h)
-- [ ] B2 Risk and performance metrics (20 h)
-- [ ] B3 Research workflow (8 h)
-- [ ] C1 Reading Python (15 h)
-- [ ] C2 Directing coding agents (15 h)
-- [ ] C3 Data plumbing (8 h)
-- [ ] C4 LLMs and structured outputs (8 h)
-- [ ] CP1 Hardened market note (15 h)
-
-## Stage 2 · Evidence
-- [ ] A5 Regression (20 h)
-- [ ] A6 Random walks and stationarity (20 h)
-- [ ] A7 Autocorrelation and forecasting (15 h)
-- [ ] B4 Backtesting done properly (25 h)
-- [ ] B5 Strategy families (15 h)
-- [ ] B6 On-chain signals (12 h)
-- [ ] C5 Evals and testing (20 h)
-- [ ] CP2 Pre-registered signal test: on-chain against trend (30 h)
-
-## Stage 3 · Portfolios
-- [ ] A8 Volatility modelling (20 h)
-- [ ] A9 Regimes and structural breaks (12 h)
-- [ ] A10 Correlation and diversification (8 h)
-- [ ] B7 Macro and cross-asset (15 h)
-- [ ] B8 Sizing and portfolio construction (20 h)
-- [ ] B9 Asset allocation and Bitcoin's role (15 h)
-- [ ] B10 Risk management in practice (15 h)
-- [ ] C6 Tool use and MCP (12 h)
-- [ ] C7 Shipping to production (20 h)
-- [ ] CP3 Bitcoin's place in a portfolio (25 h)
-
-## Stage 4 · Breadth
-- [ ] A11 Lead-lag and cointegration (15 h)
-- [ ] A12 Monte Carlo and volatility drag (10 h)
-- [ ] B11 Derivatives and market structure (12 h)
-- [ ] B12 Hiring readiness (12 h)
-- [ ] C8 Retrieval (15 h)
-- [ ] C9 Agents and workflows (25 h)
-- [ ] C10 Security and guardrails (10 h)
-- [ ] C11 Machine learning literacy (15 h)
-- [ ] C12 Cost and monitoring (15 h)
-- [ ] CP4 Research agent with evals (30 h)
-
-## Re-entry notes
-Module, where I stopped, the prediction still open, the next step.
-```
-
-</details>
-
 ### How a module gets confirmed
 
-Pass any two of these, then tick the module.
+Pass any two of these, then mark the module as learned in your tracker.
 
 - **Explain it back.** Five plain sentences to a colleague, with one Bitcoin example.
 - **Predict, then simulate.** Your guess was written down before the code ran.
@@ -759,6 +727,8 @@ Pass any two of these, then tick the module.
 
 ## Status and licence
 
-Plan dated 26 December 2026. The plan, the research and the map are complete. Cards, labs and artifacts are written module by module, starting with C1.
+Plan dated 26 December 2026. The plan, the research and the map are complete and fixed.
+
+Built so far: 10 lessons with 50 cards, covering C1 lessons 1 to 4, A1 lessons 1 and 2, B1 lessons 1 to 3 and A2 lesson 1. No lab or artifact is built yet. [`learners/maz/tracker.md`](learners/maz/tracker.md) has the current list.
 
 No licence has been chosen yet. Until a licence file is added, ask before reusing the material.

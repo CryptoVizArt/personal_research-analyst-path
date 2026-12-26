@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8 · A2 · Probability as counting</title>
+<meta name="claude:search" content="Lesson cards on probability as counting, using Bitcoin daily returns from 2018 to 2025: base rates, conditional probability, why a signal must be compared with the base rate, why the chance of A given B differs from B given A, and when to simulate instead of count.">
+<meta name="path:lesson" content="A2-L1">
+<meta name="path:module" content="A2">
+<meta name="path:day" content="8">
+<meta name="path:title" content="Probability as counting">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one card per screen, swiped sideways like a deck. Chart first, then the point, the example and one line to keep. */
+:root{--bg:#f1f4f1;--surface:#ffffff;--ink:#17211d;--muted:#56645e;--line:#d2dad5;--a:#1c6c88;--b:#a2540e;--c:#6a4c93;--ok:#2e7d4f;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.a{--k:var(--a)}.b{--k:var(--b)}.c{--k:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{display:flex;align-items:baseline;gap:12px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.top{flex-wrap:wrap}
+.top h1{font:600 16px/1.2 var(--display);margin:0;order:2;flex:1 1 100%;min-width:0}
+.count{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;order:1;margin-left:auto}
+.home{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;order:0}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:16px 14px 24px}
+.card{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:16px 18px}
+.where{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.where span{display:block}
+.course{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.module{font:600 16px/1.3 var(--display);margin-top:4px}
+.lesson{font-size:13.5px;color:var(--muted);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px!important}
+.concept{font:500 12.5px var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:999px;padding:2px 10px}
+.min{font:500 12px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.scroll{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right}
+.card ol{margin:4px 0 8px;padding-left:22px}
+.card li{margin-bottom:5px}
+.say{font:400 13.5px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0 10px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .mistake{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:8px 12px;margin:14px 0 0;font-size:15.5px}
+.card .src{font-size:13px;color:var(--muted);margin:12px 0 0}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+.predict{background:color-mix(in srgb,var(--k) 10%,var(--surface));border-left:3px solid var(--k);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 14px;font-size:15.5px}
+figure{margin:0 0 14px}
+figure svg{display:block;width:100%;height:auto;max-width:430px;margin:0 auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+h3{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.card p{margin:0 0 8px}
+code{font-family:var(--mono);font-size:.9em}
+.card .keep{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 17px/1.35 var(--display)}
+.keep span{display:block;font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.done{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14.5px;color:var(--muted);cursor:pointer}
+.done input{width:19px;height:19px;accent-color:var(--ok);margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.nav{appearance:none;font:500 15px var(--body);color:inherit;background:none;border:1px solid var(--ink);border-radius:8px;padding:9px 0;width:96px;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dot{appearance:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--muted);padding:0;background:none;cursor:pointer}
+.dot.read{border-color:var(--ok)}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+.dot.read.on{background:var(--ok);border-color:var(--ok)}
+/* chart parts: use these classes inside any inline SVG */
+svg text{font-family:var(--body)}
+.cell{fill:var(--line)}.hit{fill:var(--k)}
+.lab{fill:var(--ink);font-size:13.5px;font-weight:500}.sub{fill:var(--muted);font-size:12px}
+.val{fill:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:500}
+.track{fill:var(--line)}.fill{fill:var(--k)}.ghost{fill:var(--muted);opacity:.45}
+.ref{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1}.line{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:var(--k);opacity:.14}.pt{fill:var(--k)}.pt2{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.fill2{fill:var(--muted);opacity:.7}.line2{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:var(--muted);stroke-width:1}.dotp{fill:var(--k);opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}
+/* code figures: a pre block with line numbers, marked lines and an output line */
+.code{font:400 12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;overflow-x:auto;white-space:pre;text-align:left}
+.code .ln{color:var(--muted);user-select:none}.code .cm{color:var(--muted)}.code .out{color:var(--k);font-weight:500}
+.code mark{background:color-mix(in srgb,var(--k) 20%,transparent);color:inherit;border-radius:3px}
+figure .scroll{margin:0}figure table{font-size:12.5px}figure td,figure th{padding:6px 5px}
+.card .nextday{margin:14px 0 0}.nextday a{display:block;text-align:center;border:1px solid var(--ink);border-radius:8px;padding:10px;font:500 15px var(--body);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../../../../index.html">All lessons</a>
+  <h1>Day 8 · A2 · Probability as counting</h1>
+  <span class="count" id="count">Card 1 of 5</span>
+</header>
+<main class="deck" id="deck" aria-label="Cards">
+  <section class="slide">
+  <article class="card a" id="A2-01" aria-labelledby="A2-01-t">
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A2 · Probability by simulation</span>
+      <span class="lesson">Lesson 1 · Probability as counting</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: base rate</span><span class="min">Card 1 · 9 min</span></p>
+    <h2 id="A2-01-t">A probability is a count divided by a count</h2>
+    <p class="predict"><b>Predict first.</b> On what share of days from 2018 to 2025 did Bitcoin close higher than the day before?</p>
+    <figure>
+      <svg viewBox="0 0 340 200" role="img" aria-label="Share of up days per year for Bitcoin from 2018 to 2025, shown as the distance from 50 percent">
+        <line class="grid" x1="40" y1="165.2" x2="332" y2="165.2"/><text class="sub end" x="35" y="169.2">47%</text>
+        <line class="grid" x1="40" y1="126.9" x2="332" y2="126.9"/><text class="sub end" x="35" y="130.9">50%</text>
+        <line class="grid" x1="40" y1="88.6" x2="332" y2="88.6"/><text class="sub end" x="35" y="92.6">53%</text>
+        <line class="grid" x1="40" y1="50.3" x2="332" y2="50.3"/><text class="sub end" x="35" y="54.3">56%</text>
+        <rect class="fill" x="50.0" y="114.7" width="22.8" height="12.2"/>
+        <rect class="fill" x="85.6" y="107.7" width="22.8" height="19.2"/>
+        <rect class="fill" x="121.2" y="29.2" width="22.8" height="97.7"/>
+        <rect class="fill" x="156.8" y="86.7" width="22.8" height="40.2"/>
+        <rect class="fill2" x="192.4" y="126.9" width="22.8" height="22.7"/>
+        <rect class="fill" x="228.0" y="118.2" width="22.8" height="8.7"/>
+        <rect class="fill" x="263.6" y="92.0" width="22.8" height="34.9"/>
+        <rect class="fill" x="299.2" y="118.2" width="22.8" height="8.7"/>
+        <line class="axis" x1="40" y1="126.9" x2="332" y2="126.9"/>
+        <text class="sub mid" x="61.4" y="194">'18</text>
+        <text class="sub mid" x="97.0" y="194">'19</text>
+        <text class="sub mid" x="132.6" y="194">'20</text>
+        <text class="sub mid" x="168.2" y="194">'21</text>
+        <text class="sub mid" x="203.8" y="194">'22</text>
+        <text class="sub mid" x="239.4" y="194">'23</text>
+        <text class="sub mid" x="275.0" y="194">'24</text>
+        <text class="sub mid" x="310.6" y="194">'25</text>
+      </svg>
+      <figcaption>Share of days Bitcoin closed up, by year, measured from 50%.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Bitcoin closed up on 1,518 of 2,922 days, which is 52.0%. That long-run frequency is the base rate. It is the answer you give before you know anything else about the day, and the number any signal has to beat.</p>
+    <h3>How it works</h3>
+    <p class="say">probability = days it happened ÷ days it could have happened</p><div class="scroll"><table><thead><tr><th>Count</th><th class=n>Days</th></tr></thead><tbody><tr><td>Up days</td><td class=n>1,518</td></tr><tr><td>All days</td><td class=n>2,922</td></tr><tr><td>Share</td><td class=n>52.0%</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>By year the share ran from 48.2% in 2022 to 57.7% in 2020. Even in 2022, a year of deep losses, nearly half the days were up. How often Bitcoin rises says little about how far it moves.</p><p>Most of that spread is noise. A fair coin flipped 365 times lands between 47% and 53% heads in about two years out of three. Only 2020 sits clearly outside that band.</p>
+    <p class="mistake"><b>Common mistake.</b> Quoting a rate without its counts. A "70% win rate" from 10 trades is 7 trades.</p>
+    <p class="keep"><span>Keep this</span>Every probability is a count over a count. Ask for both.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://seeing-theory.brown.edu/">Seeing Theory</a>, chapter 1.</p>
+    <label class="done" for="done-A2-01"><input type="checkbox" id="done-A2-01"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card a" id="A2-02" aria-labelledby="A2-02-t">
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A2 · Probability by simulation</span>
+      <span class="lesson">Lesson 1 · Probability as counting</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: conditional probability</span><span class="min">Card 2 · 10 min</span></p>
+    <h2 id="A2-02-t">A condition changes which days you count</h2>
+    <p class="predict"><b>Predict first.</b> Bitcoin rose on 52% of days. After an up day, is the chance of another up day above or below 52%?</p>
+    <figure>
+      <svg viewBox="0 0 340 138" role="img" aria-label="Chance that Bitcoin closes up: on all days, after an up day, and after a down day">
+        <text class="lab" x="0" y="16">All days</text>
+        <rect class="fill2" x="0.0" y="24" width="175.1" height="16" rx="3"/>
+        <text class="val" x="182.1" y="37">52.0%</text>
+        <text class="lab" x="0" y="62">After an up day</text>
+        <rect class="fill" x="0.0" y="70" width="163.8" height="16" rx="3"/>
+        <text class="val" x="170.8" y="83">48.6%</text>
+        <text class="lab" x="0" y="108">After a down day</text>
+        <rect class="fill" x="0.0" y="116" width="187.4" height="16" rx="3"/>
+        <text class="val" x="194.4" y="129">55.6%</text>
+      </svg>
+      <figcaption>Chance of an up day for Bitcoin, 2018 to 2025, on all days and split by what happened the day before.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>A conditional probability keeps only the days that meet a condition and counts again. The answer can sit above or below the base rate, and the size of the gap is what the condition tells you.</p>
+    <h3>How it works</h3>
+    <p class="say">P(up, given up yesterday) = days with both ÷ days after an up day</p><div class="scroll"><table><thead><tr><th>Condition</th><th class=n>Days counted</th><th class=n>Up days</th><th class=n>Chance</th></tr></thead><tbody><tr><td>None</td><td class=n>2,922</td><td class=n>1,518</td><td class=n>52.0%</td></tr><tr><td>Up yesterday</td><td class=n>1,519</td><td class=n>738</td><td class=n>48.6%</td></tr><tr><td>Down yesterday</td><td class=n>1,403</td><td class=n>780</td><td class=n>55.6%</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>Direction barely remembers the day before. Size does. Call a move of more than 5% in either direction a big day.</p><div class="scroll"><table><thead><tr><th>Condition</th><th class=n>Days counted</th><th class=n>Big days</th><th class=n>Chance</th></tr></thead><tbody><tr><td>None</td><td class=n>2,922</td><td class=n>327</td><td class=n>11.2%</td></tr><tr><td>Big day yesterday</td><td class=n>328</td><td class=n>72</td><td class=n>22.0%</td></tr></tbody></table></div><p>A big day doubles the chance of another one. Large moves arrive in clusters, and module A8 builds volatility models on that fact.</p>
+    <p class="mistake"><b>Common mistake.</b> Turning 48.6% against 55.6% into a trading rule on sight. A gap found in one sample is a hypothesis. Module A4 shows how to test it.</p>
+    <p class="keep"><span>Keep this</span>A condition changes the denominator. Say which days you counted.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://seeing-theory.brown.edu/">Seeing Theory</a>, chapter 2, for conditional probability and Bayes' rule.</p>
+    <label class="done" for="done-A2-02"><input type="checkbox" id="done-A2-02"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card a" id="A2-03" aria-labelledby="A2-03-t">
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A2 · Probability by simulation</span>
+      <span class="lesson">Lesson 1 · Probability as counting</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: base rates and signals</span><span class="min">Card 3 · 10 min</span></p>
+    <h2 id="A2-03-t">Compare every signal with the base rate</h2>
+    <p class="predict"><b>Predict first.</b> 46% of Bitcoin's crash days came while price was under its 200-day average. How much does being under the average raise the chance of a crash tomorrow?</p>
+    <figure>
+      <svg viewBox="0 0 340 138" role="img" aria-label="Chance of a crash day for Bitcoin: on any day, when price is below its 200-day average, and when it is above">
+        <text class="lab" x="0" y="16">Any day</text>
+        <rect class="fill2" x="0.0" y="24" width="143.6" height="16" rx="3"/>
+        <text class="val" x="150.6" y="37">5.5%</text>
+        <text class="lab" x="0" y="62">Price below its 200-day average</text>
+        <rect class="fill" x="0.0" y="70" width="151.3" height="16" rx="3"/>
+        <text class="val" x="158.3" y="83">5.8%</text>
+        <text class="lab" x="0" y="108">Price above its 200-day average</text>
+        <rect class="fill" x="0.0" y="116" width="137.7" height="16" rx="3"/>
+        <text class="val" x="144.7" y="129">5.3%</text>
+      </svg>
+      <figcaption>Chance that Bitcoin falls more than 5% in a day, 2018 to 2025, by where yesterday's close stood against its 200-day average.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>A signal is worth what it adds to the base rate. Bitcoin fell more than 5% on 5.5% of all days. On days that began below the 200-day average the figure was 5.8%. The signal moved the odds by a third of a percentage point.</p>
+    <h3>How it works</h3>
+    <p>The headline figure sounds strong because it leaves out how often the signal is on. Price was below its 200-day average on 43.3% of all days. A warning that is on that often will sit in front of about that share of anything, crashes included.</p><div class="scroll"><table><thead><tr><th>Question</th><th class=n>Answer</th></tr></thead><tbody><tr><td>How often is the signal on?</td><td class=n>43.3%</td></tr><tr><td>What share of crash days did it precede?</td><td class=n>45.6%</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>The full count, with "below" fixed from the previous day's close so that it was known in advance.</p><div class="scroll"><table><thead><tr><th>Yesterday's close</th><th class=n>Crash days</th><th class=n>Other days</th><th class=n>Crash chance</th></tr></thead><tbody><tr><td>Below the average</td><td class=n>73</td><td class=n>1,192</td><td class=n>5.8%</td></tr><tr><td>Above the average</td><td class=n>87</td><td class=n>1,570</td><td class=n>5.3%</td></tr><tr><td>All days</td><td class=n>160</td><td class=n>2,762</td><td class=n>5.5%</td></tr></tbody></table></div><p>73 crashes in 1,265 days against 87 in 1,657. Module A4 will ask whether a gap that small is distinguishable from chance.</p>
+    <p class="mistake"><b>Common mistake.</b> Reporting that an indicator "flagged 46% of crashes" without saying it was switched on 43% of the time. An alarm that never stops ringing catches every fire.</p>
+    <p class="keep"><span>Keep this</span>Before you credit a signal, compare it with the base rate.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0).</p>
+    <label class="done" for="done-A2-03"><input type="checkbox" id="done-A2-03"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card a" id="A2-04" aria-labelledby="A2-04-t">
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A2 · Probability by simulation</span>
+      <span class="lesson">Lesson 1 · Probability as counting</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: reversing a condition</span><span class="min">Card 4 · 9 min</span></p>
+    <h2 id="A2-04-t">The chance of A given B is not the chance of B given A</h2>
+    <figure>
+      <svg viewBox="0 0 340 92" role="img" aria-label="Two different questions about the same days: the chance price was below its average given a crash, and the chance of a crash given price was below its average">
+        <text class="lab" x="0" y="16">Given a crash, price was below the average</text>
+        <rect class="fill2" x="0.0" y="24" width="179.5" height="16" rx="3"/>
+        <text class="val" x="186.5" y="37">45.6%</text>
+        <text class="lab" x="0" y="62">Given price below the average, a crash</text>
+        <rect class="fill" x="0.0" y="70" width="22.7" height="16" rx="3"/>
+        <text class="val" x="29.7" y="83">5.8%</text>
+      </svg>
+      <figcaption>Both bars are built on the same 73 days. Only the group they are divided by changes.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>"Given a crash, price was below its average" and "given price below its average, a crash" sound alike and differ by a factor of eight. Research notes usually report the first. A position needs the second.</p>
+    <h3>How it works</h3>
+    <p>The same 73 days sit on top of both fractions. The first divides by the 160 crash days, the second by the 1,265 days below the average. Bayes' rule converts one into the other.</p><p class="say">P(crash, given below) = P(below, given crash) × P(crash) ÷ P(below)</p><p>45.6% × 5.5% ÷ 43.3% = 5.8%. A rare event stays rare unless the signal is far more common before it than at other times.</p>
+    <h3>Worked example</h3>
+    <p>Read the table across for one question and down for the other.</p><div class="scroll"><table><thead><tr><th></th><th class=n>Crash day</th><th class=n>Other day</th><th class=n>Total</th></tr></thead><tbody><tr><td>Below the average</td><td class=n>73</td><td class=n>1,192</td><td class=n>1,265</td></tr><tr><td>Above the average</td><td class=n>87</td><td class=n>1,570</td><td class=n>1,657</td></tr><tr><td>Total</td><td class=n>160</td><td class=n>2,762</td><td class=n>2,922</td></tr></tbody></table></div><p>Across the first row: 73 ÷ 1,265 = 5.8%. Down the first column: 73 ÷ 160 = 45.6%.</p>
+    <p class="mistake"><b>Common mistake.</b> Reading "this pattern preceded 90% of market tops" as "this pattern means a 90% chance of a top". The sentence says how tops looked, and nothing about how often the pattern appears without one.</p>
+    <p class="keep"><span>Keep this</span>Check which way the "given" points.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://seeing-theory.brown.edu/">Seeing Theory</a>, chapter 2, for conditional probability and Bayes' rule.</p>
+    <label class="done" for="done-A2-04"><input type="checkbox" id="done-A2-04"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card a" id="A2-05" aria-labelledby="A2-05-t">
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A2 · Probability by simulation</span>
+      <span class="lesson">Lesson 1 · Probability as counting</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: simulation</span><span class="min">Card 5 · 10 min</span></p>
+    <h2 id="A2-05-t">When the count is hard, simulate</h2>
+    <p class="predict"><b>Predict first.</b> You buy Bitcoin today. What is the chance that at some point in the next 90 days it trades 30% below your entry?</p>
+    <figure>
+      <svg viewBox="0 0 340 246" role="img" aria-label="Chance that Bitcoin trades 20, 30 or 40 percent below entry within 90 days: counted from history and estimated by simulation">
+        <text class="lab" x="0" y="16">Down 20% · counted from history</text>
+        <rect class="fill" x="0.0" y="24" width="162.0" height="16" rx="3"/>
+        <text class="val" x="169.0" y="37">34.3%</text>
+        <text class="lab" x="0" y="57">Down 20% · simulated</text>
+        <rect class="fill2" x="0.0" y="65" width="177.4" height="16" rx="3"/>
+        <text class="val" x="184.4" y="78">37.6%</text>
+        <text class="lab" x="0" y="98">Down 30% · counted from history</text>
+        <rect class="fill" x="0.0" y="106" width="92.7" height="16" rx="3"/>
+        <text class="val" x="99.7" y="119">19.6%</text>
+        <text class="lab" x="0" y="139">Down 30% · simulated</text>
+        <rect class="fill2" x="0.0" y="147" width="90.5" height="16" rx="3"/>
+        <text class="val" x="97.5" y="160">19.2%</text>
+        <text class="lab" x="0" y="180">Down 40% · counted from history</text>
+        <rect class="fill" x="0.0" y="188" width="53.3" height="16" rx="3"/>
+        <text class="val" x="60.3" y="201">11.3%</text>
+        <text class="lab" x="0" y="221">Down 40% · simulated</text>
+        <rect class="fill2" x="0.0" y="229" width="37.2" height="16" rx="3"/>
+        <text class="val" x="44.2" y="242">7.9%</text>
+      </svg>
+      <figcaption>Chance of trading 20%, 30% or 40% below entry within 90 days. Colour is counted from 2018 to 2025 history, grey is a simulation.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Some probabilities have no neat formula, because they depend on the whole path and not only on where it ends. A simulation builds thousands of possible paths and counts. For a 30% fall within 90 days it gives 19.2%, against 19.6% counted from history.</p>
+    <h3>How it works</h3>
+    <p>The recipe is short.</p><ol><li>Draw 90 daily returns at random from the 2,922 that happened.</li><li>Compound them into a path and record its lowest point.</li><li>Repeat 20,000 times.</li><li>The share of paths that touched −30% is the estimate.</li></ol><p>This method is called a bootstrap, because it reuses the data it already has.</p>
+    <h3>Worked example</h3>
+    <p>The check against history uses all 2,832 overlapping 90-day windows from 2018 to 2025.</p><div class="scroll"><table><thead><tr><th>Fall within 90 days</th><th class=n>History</th><th class=n>Simulation</th></tr></thead><tbody><tr><td>20% or more</td><td class=n>34.3%</td><td class=n>37.6%</td></tr><tr><td>30% or more</td><td class=n>19.6%</td><td class=n>19.2%</td></tr><tr><td>40% or more</td><td class=n>11.3%</td><td class=n>7.9%</td></tr></tbody></table></div><p>The two agree at 30% and part at 40%. Shuffling the days breaks up the clusters of bad days seen on card 2, so the simulation has too few deep falls.</p><p>A simulation also has its own noise. With 2,000 paths instead of 20,000, twenty repeat runs gave answers from 17.6% to 20.5%.</p>
+    <p class="mistake"><b>Common mistake.</b> Reporting a simulated probability without the number of paths and the assumption behind the draws. Here the assumption is that each day is independent of the last.</p>
+    <p class="keep"><span>Keep this</span>A simulation answers the question you coded, under the assumption you coded.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0).</p>
+    <label class="done" for="done-A2-05"><input type="checkbox" id="done-A2-05"> I have read this card</label>
+    <p class="nextday"><a href="../../../../classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/03-one-table-for-all-assets.html">Next: Day 9 · B1 · One table for all assets</a></p>
+  </article>
+  </section>
+</main>
+<nav class="bar" aria-label="Card navigation">
+  <button class="nav" id="prev">Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next</button>
+</nav>
+<script>
+(function(){
+var deck=document.getElementById('deck'),slides=[].slice.call(deck.children),count=document.getElementById('count'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),KEY='path-cards-read',read={};
+try{read=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function cid(s){return s.querySelector('.card').id}
+function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+function paint(){
+  var i=idx(),n=slides.filter(function(s){return read[cid(s)]}).length;
+  count.textContent='Card '+(i+1)+' of '+slides.length+' \u00b7 '+n+' read';
+  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);d.classList.toggle('read',!!read[cid(slides[j])])});
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+}
+slides.forEach(function(s,i){
+  var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Go to card '+(i+1));d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  var box=s.querySelector('.done input');
+  if(box){box.checked=!!read[cid(s)];box.addEventListener('change',function(){read[cid(s)]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}paint()})}
+});
+deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint)});
+prev.addEventListener('click',function(){go(idx()-1)});
+next.addEventListener('click',function(){go(idx()+1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+window.addEventListener('resize',paint);
+var h=location.hash.slice(1),t=h&&document.getElementById(h);
+if(t){var k=slides.indexOf(t.closest('.slide'));if(k>0)deck.scrollTo({left:k*deck.clientWidth})}
+paint();
+})();
+</script>
+</body>
+</html>

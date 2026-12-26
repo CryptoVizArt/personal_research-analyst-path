@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7 · C1 · Functions, loops and branches</title>
+<meta name="claude:search" content="Lesson cards on reading Python control flow: what a function returns, how indentation decides what is inside a block, tracing a loop pass by pass, if and else with their boundary cases, and how one vectorised pandas line replaces a loop. Examples compute Bitcoin returns and drawdowns.">
+<meta name="path:lesson" content="C1-L3">
+<meta name="path:module" content="C1">
+<meta name="path:day" content="7">
+<meta name="path:title" content="Functions, loops and branches">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one card per screen, swiped sideways like a deck. Chart first, then the point, the example and one line to keep. */
+:root{--bg:#f1f4f1;--surface:#ffffff;--ink:#17211d;--muted:#56645e;--line:#d2dad5;--a:#1c6c88;--b:#a2540e;--c:#6a4c93;--ok:#2e7d4f;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.a{--k:var(--a)}.b{--k:var(--b)}.c{--k:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{display:flex;align-items:baseline;gap:12px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.top{flex-wrap:wrap}
+.top h1{font:600 16px/1.2 var(--display);margin:0;order:2;flex:1 1 100%;min-width:0}
+.count{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;order:1;margin-left:auto}
+.home{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;order:0}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:16px 14px 24px}
+.card{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:16px 18px}
+.where{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.where span{display:block}
+.course{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.module{font:600 16px/1.3 var(--display);margin-top:4px}
+.lesson{font-size:13.5px;color:var(--muted);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px!important}
+.concept{font:500 12.5px var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:999px;padding:2px 10px}
+.min{font:500 12px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.scroll{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right}
+.card ol{margin:4px 0 8px;padding-left:22px}
+.card li{margin-bottom:5px}
+.say{font:400 13.5px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0 10px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .mistake{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:8px 12px;margin:14px 0 0;font-size:15.5px}
+.card .src{font-size:13px;color:var(--muted);margin:12px 0 0}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+.predict{background:color-mix(in srgb,var(--k) 10%,var(--surface));border-left:3px solid var(--k);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 14px;font-size:15.5px}
+figure{margin:0 0 14px}
+figure svg{display:block;width:100%;height:auto;max-width:430px;margin:0 auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+h3{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.card p{margin:0 0 8px}
+code{font-family:var(--mono);font-size:.9em}
+.card .keep{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 17px/1.35 var(--display)}
+.keep span{display:block;font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.done{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14.5px;color:var(--muted);cursor:pointer}
+.done input{width:19px;height:19px;accent-color:var(--ok);margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.nav{appearance:none;font:500 15px var(--body);color:inherit;background:none;border:1px solid var(--ink);border-radius:8px;padding:9px 0;width:96px;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dot{appearance:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--muted);padding:0;background:none;cursor:pointer}
+.dot.read{border-color:var(--ok)}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+.dot.read.on{background:var(--ok);border-color:var(--ok)}
+/* chart parts: use these classes inside any inline SVG */
+svg text{font-family:var(--body)}
+.cell{fill:var(--line)}.hit{fill:var(--k)}
+.lab{fill:var(--ink);font-size:13.5px;font-weight:500}.sub{fill:var(--muted);font-size:12px}
+.val{fill:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:500}
+.track{fill:var(--line)}.fill{fill:var(--k)}.ghost{fill:var(--muted);opacity:.45}
+.ref{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1}.line{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:var(--k);opacity:.14}.pt{fill:var(--k)}.pt2{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.fill2{fill:var(--muted);opacity:.7}.line2{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:var(--muted);stroke-width:1}.dotp{fill:var(--k);opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}
+/* code figures: a pre block with line numbers, marked lines and an output line */
+.code{font:400 12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;overflow-x:auto;white-space:pre;text-align:left}
+.code .ln{color:var(--muted);user-select:none}.code .cm{color:var(--muted)}.code .out{color:var(--k);font-weight:500}
+.code mark{background:color-mix(in srgb,var(--k) 20%,transparent);color:inherit;border-radius:3px}
+figure .scroll{margin:0}figure table{font-size:12.5px}figure td,figure th{padding:6px 5px}
+.card .nextday{margin:14px 0 0}.nextday a{display:block;text-align:center;border:1px solid var(--ink);border-radius:8px;padding:10px;font:500 15px var(--body);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../../../../index.html">All lessons</a>
+  <h1>Day 7 · C1 · Functions, loops and branches</h1>
+  <span class="count" id="count">Card 1 of 5</span>
+</header>
+<main class="deck" id="deck" aria-label="Cards">
+  <section class="slide">
+  <article class="card c" id="C1-11" aria-labelledby="C1-11-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 3 · Functions, loops and branches</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: functions</span><span class="min">Card 11 · 9 min</span></p>
+    <h2 id="C1-11-t">A function takes inputs and hands back one value</h2>
+    <p class="predict"><b>Predict first.</b> Bitcoin closed at $44,049 on 1 January 2024 and at $93,390 on 31 December 2024. What does this script print?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  def simple_return(p0, p1):
+<span class="ln"> 2</span>      change = p1 / p0 - 1
+<span class="ln"> 3</span>      return change
+<span class="ln"> 4</span>  
+<span class="ln"> 5</span>  r = simple_return(44049, 93390)
+<span class="ln"> 6</span>  print(round(r, 4))</pre>
+      <figcaption>Lines 1 to 3 define a function. Line 5 calls it with two closes.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>A function is a named piece of code with inputs. Nothing inside it runs until it is called. A call copies the arguments into the parameter names, runs the body, and comes back with whatever follows <code>return</code>.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>Part</th><th>In this script</th></tr></thead><tbody><tr><td>Name</td><td><code>simple_return</code></td></tr><tr><td>Parameters</td><td><code>p0</code> and <code>p1</code>, filled in order</td></tr><tr><td>Body</td><td>the indented lines 2 and 3</td></tr><tr><td>Return value</td><td>the value of <code>change</code></td></tr><tr><td>Call</td><td>line 5, with 44049 and 93390</td></tr></tbody></table></div><p>Names created inside a function, such as <code>change</code>, exist only while it runs.</p>
+    <h3>Worked example</h3>
+    <p>The script prints 1.1201: Bitcoin returned +112.0% in 2024. Now swap the two arguments.</p><div class="scroll"><table><thead><tr><th>Call</th><th class=n>Result</th></tr></thead><tbody><tr><td><code>simple_return(44049, 93390)</code></td><td class=n>+112.0%</td></tr><tr><td><code>simple_return(93390, 44049)</code></td><td class=n>−52.8%</td></tr><tr><td><code>simple_return(p0=44049, p1=93390)</code></td><td class=n>+112.0%</td></tr></tbody></table></div><p>Arguments are matched by position, so the swapped call measures the year backwards and reports a loss. Naming them, as in the third row, removes the risk.</p>
+    <p class="mistake"><b>Common mistake.</b> Overlooking a missing <code>return</code>. A function without one hands back <code>None</code>, even if it printed the right number on the way.</p>
+    <p class="keep"><span>Keep this</span>Find the return line first. It tells you what the function is for.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://docs.python.org/3/tutorial/controlflow.html">Python tutorial, control flow and functions</a>.</p>
+    <label class="done" for="done-C1-11"><input type="checkbox" id="done-C1-11"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-12" aria-labelledby="C1-12-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 3 · Functions, loops and branches</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: indentation</span><span class="min">Card 12 · 9 min</span></p>
+    <h2 id="C1-12-t">Indentation decides what is inside</h2>
+    <p class="predict"><b>Predict first.</b> Called on five Bitcoin closes from 2021, this function returns 0.0. Which line is wrong?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  def worst_fall(prices):
+<span class="ln"> 2</span>      peak = prices[0]
+<span class="ln"> 3</span>      worst = 0
+<span class="ln"> 4</span>      for p in prices:
+<span class="ln"> 5</span>          peak = max(peak, p)
+<span class="ln"> 6</span>          dd = p / peak - 1
+<span class="ln"> 7</span>          worst = min(worst, dd)
+<span class="ln"> 8</span>          return worst</pre>
+      <figcaption>A function meant to return the largest fall from a running peak.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Python has no braces. The indentation of a line says which block it belongs to. Lines 5 to 8 are indented under <code>for</code>, so they repeat on every pass. Line 8 should not be among them: a <code>return</code> inside the loop ends the function on the first pass.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>Indented under</th><th>Lines</th><th>Runs</th></tr></thead><tbody><tr><td><code>def</code></td><td>2 to 8</td><td>once per call</td></tr><tr><td><code>for</code></td><td>5 to 8</td><td>once per price</td></tr></tbody></table></div><p>The fix is four spaces. Move line 8 left to line up with <code>for</code>, and it runs once, after the loop has seen every price.</p>
+    <h3>Worked example</h3>
+    <p>Call both versions on <code>[63446, 37643, 32395, 29767, 66062]</code>, five closes from April to October 2021.</p><div class="scroll"><table><thead><tr><th>Version</th><th class=n>Returns</th><th>Why</th></tr></thead><tbody><tr><td>As written</td><td class=n>0.0</td><td>stops after the first price, which is its own peak</td></tr><tr><td>Line 8 moved left</td><td class=n>−0.5308</td><td>sees all five prices</td></tr></tbody></table></div><p>The correct answer is a fall of −53.1%. The broken version reports no drawdown at all, and inside a larger report a 0.0 in one cell is easy to pass over.</p>
+    <p class="mistake"><b>Common mistake.</b> Checking the logic and skipping the layout. In Python the layout is part of the logic.</p>
+    <p class="keep"><span>Keep this</span>Check which block each line sits in, starting with return.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://docs.python.org/3/tutorial/controlflow.html">Python tutorial, control flow and functions</a>.</p>
+    <label class="done" for="done-C1-12"><input type="checkbox" id="done-C1-12"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-13" aria-labelledby="C1-13-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 3 · Functions, loops and branches</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: loops</span><span class="min">Card 13 · 10 min</span></p>
+    <h2 id="C1-13-t">A loop repeats its block once per item</h2>
+    <p class="predict"><b>Predict first.</b> The fifth close is a new high. What is <code>worst</code> after the fifth pass?</p>
+    <figure>
+      <div class="scroll"><table><thead><tr><th>Pass</th><th class=n>p</th><th class=n>peak</th><th class=n>dd</th><th class=n>worst</th></tr></thead><tbody><tr><td>1</td><td class=n>63,446</td><td class=n>63,446</td><td class=n>0</td><td class=n>0</td></tr><tr><td>2</td><td class=n>37,643</td><td class=n>63,446</td><td class=n>−40.7%</td><td class=n>−40.7%</td></tr><tr><td>3</td><td class=n>32,395</td><td class=n>63,446</td><td class=n>−48.9%</td><td class=n>−48.9%</td></tr><tr><td>4</td><td class=n>29,767</td><td class=n>63,446</td><td class=n>−53.1%</td><td class=n>−53.1%</td></tr><tr><td>5</td><td class=n>66,062</td><td class=n>66,062</td><td class=n>0</td><td class=n>−53.1%</td></tr></tbody></table></div>
+      <figcaption>A trace of the corrected worst_fall: one row per pass, showing each name after the pass.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p><code>for p in prices:</code> takes the items one at a time, in order, and runs the indented block for each. Names set before the loop, here <code>peak</code> and <code>worst</code>, carry their values from one pass to the next. A trace table with one row per pass shows exactly what the loop does.</p>
+    <h3>How it works</h3>
+    <p>The block has three lines, and each pass runs them in order.</p><pre class="code"><span class="ln"> 1</span>  peak = max(peak, p)
+<span class="ln"> 2</span>  dd = p / peak - 1
+<span class="ln"> 3</span>  worst = min(worst, dd)</pre><p>The first keeps the highest price seen so far. The second measures how far the current price sits below it. The third keeps the largest fall seen so far.</p>
+    <h3>Worked example</h3>
+    <div class="scroll"><table><thead><tr><th>Pass</th><th>Date</th><th>What changes</th></tr></thead><tbody><tr><td>1</td><td>13 April 2021</td><td>the first price is the peak</td></tr><tr><td>2</td><td>19 May 2021</td><td>price below the peak, fall of 40.7%</td></tr><tr><td>3</td><td>22 June 2021</td><td>lower again, 48.9%</td></tr><tr><td>4</td><td>20 July 2021</td><td>the low, 53.1%</td></tr><tr><td>5</td><td>20 October 2021</td><td>new high: peak moves up, dd is 0</td></tr></tbody></table></div><p>On pass 5 the price sets a new peak and <code>dd</code> goes back to 0. <code>worst</code> is the smaller of −53.1% and 0, so it stays at −53.1%. The loop remembers the fall after the price has recovered.</p>
+    <p class="mistake"><b>Common mistake.</b> Putting a starting value inside the loop. If <code>worst = 0</code> sat in the block, it would be wiped on every pass and only the last price would count.</p>
+    <p class="keep"><span>Keep this</span>Write one row per pass and the loop explains itself.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://docs.python.org/3/tutorial/controlflow.html">Python tutorial, control flow and functions</a>.</p>
+    <label class="done" for="done-C1-13"><input type="checkbox" id="done-C1-13"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-14" aria-labelledby="C1-14-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 3 · Functions, loops and branches</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: branches</span><span class="min">Card 14 · 9 min</span></p>
+    <h2 id="C1-14-t">if picks one branch, and missing data picks for you</h2>
+    <p class="predict"><b>Predict first.</b> On what share of days from 2018 to 2025 did Bitcoin close above its 200-day average?</p>
+    <figure>
+      <svg viewBox="0 0 340 92" role="img" aria-label="Days from 2018 to 2025 on which Bitcoin closed above and below its 200-day average">
+        <text class="lab" x="0" y="16">Closed above its 200-day average</text>
+        <rect class="fill" x="0.0" y="24" width="186.1" height="16" rx="3"/>
+        <text class="val" x="193.1" y="37">1,656 days</text>
+        <text class="lab" x="0" y="62">Closed below it</text>
+        <rect class="fill2" x="0.0" y="70" width="142.3" height="16" rx="3"/>
+        <text class="val" x="149.3" y="83">1,266 days</text>
+      </svg>
+      <figcaption>Bitcoin daily closes, 2018 to 2025, sorted by one if statement.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>An <code>if</code> runs its block when the condition is True and the <code>else</code> block otherwise. Bitcoin closed above its 200-day average on 1,656 of 2,922 days, or 56.7%. The interesting question in any branch is what lands in <code>else</code>.</p>
+    <h3>How it works</h3>
+    <pre class="code"><span class="ln"> 1</span>  if price &gt; ma200:
+<span class="ln"> 2</span>      regime = "above"
+<span class="ln"> 3</span>  else:
+<span class="ln"> 4</span>      regime = "below"</pre><div class="scroll"><table><thead><tr><th>Operator</th><th>True when</th></tr></thead><tbody><tr><td><code>&gt;</code> and <code>&gt;=</code></td><td>greater, or greater or equal</td></tr><tr><td><code>&lt;</code> and <code>&lt;=</code></td><td>less, or less or equal</td></tr><tr><td><code>==</code> and <code>!=</code></td><td>equal, or not equal</td></tr><tr><td>any of them with NaN</td><td>never</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>The last row is the trap. A 200-day average is empty for its first 199 days. On those days <code>price &gt; ma200</code> is False, so the code above labels them "below".</p><div class="scroll"><table><thead><tr><th>Days</th><th>True state</th><th>Label given</th></tr></thead><tbody><tr><td>First 199 days of the price history</td><td>unknown</td><td>"below"</td></tr><tr><td>Every later day</td><td>above or below</td><td>correct</td></tr></tbody></table></div><p>No error is raised and 199 days are filed under the wrong regime. The count on this card starts in 2018, after the average exists, so it is not affected. A script run on the full history would be.</p>
+    <p class="mistake"><b>Common mistake.</b> Letting <code>else</code> catch everything that is not True. Missing values need their own branch, tested first.</p>
+    <p class="keep"><span>Keep this</span>For every branch, ask what happens at the boundary and when the value is missing.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://docs.python.org/3/tutorial/controlflow.html">Python tutorial, control flow and functions</a>.</p>
+    <label class="done" for="done-C1-14"><input type="checkbox" id="done-C1-14"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-15" aria-labelledby="C1-15-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 3 · Functions, loops and branches</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: vectorised code</span><span class="min">Card 15 · 10 min</span></p>
+    <h2 id="C1-15-t">One line can hide a whole loop</h2>
+    <p class="predict"><b>Predict first.</b> Line 2 does the work of the loop on card 13. What does <code>px.cummax()</code> hold on 20 July 2021?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  px = px["2020":"2021"]
+<span class="ln"> 2</span>  dd = px / px.cummax() - 1
+<span class="ln"> 3</span>  print(round(dd.min(), 4))
+<span class="ln"> 4</span>  print(dd.idxmin().date())</pre>
+      <figcaption>The drawdown calculation in pandas. No loop is written, and one still runs.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>pandas applies an operation to a whole column at once. <code>px.cummax()</code> is the running peak, <code>px / peak − 1</code> is the fall on every day, and <code>.min()</code> is the worst of them. On 20 July 2021 the running peak is $63,446, set on 13 April 2021.</p>
+    <h3>How it works</h3>
+    <p>To read a line like this, expand it into the columns it creates.</p><div class="scroll"><table><thead><tr><th>Date</th><th class=n>px</th><th class=n>px.cummax()</th><th class=n>dd</th></tr></thead><tbody><tr><td>04-13</td><td class=n>63,446</td><td class=n>63,446</td><td class=n>0</td></tr><tr><td>05-19</td><td class=n>37,643</td><td class=n>63,446</td><td class=n>−40.7%</td></tr><tr><td>06-22</td><td class=n>32,395</td><td class=n>63,446</td><td class=n>−48.9%</td></tr><tr><td>07-20</td><td class=n>29,767</td><td class=n>63,446</td><td class=n>−53.1%</td></tr><tr><td>10-20</td><td class=n>66,062</td><td class=n>66,062</td><td class=n>0</td></tr></tbody></table></div><p>These are the same five dates and the same numbers as the trace on card 13. The loop and the one-liner are two spellings of one calculation.</p>
+    <h3>Worked example</h3>
+    <p>The script prints -0.5308 and 2021-07-20. Now change only the dates on line 1.</p><div class="scroll"><table><thead><tr><th>Window</th><th class=n>Worst fall</th><th>Peak and trough</th></tr></thead><tbody><tr><td>2020 to 2021</td><td class=n>−53.1%</td><td>$63,446 to $29,767, April to July 2021</td></tr><tr><td>2018 to 2025</td><td class=n>−81.4%</td><td>$17,104 to $3,185, January to December 2018</td></tr></tbody></table></div><p>The running peak restarts on the first day of the window. Bitcoin's high before the 2018 fall came in December 2017, outside the second window, so that window measures the fall from a lower starting point than the real top.</p>
+    <p class="mistake"><b>Common mistake.</b> Trusting a one-liner you cannot expand. If you cannot say what each intermediate column holds, you have not read the line.</p>
+    <p class="keep"><span>Keep this</span>Expand a one-liner into its columns before you believe it.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0).</p>
+    <label class="done" for="done-C1-15"><input type="checkbox" id="done-C1-15"> I have read this card</label>
+    <p class="nextday"><a href="../../../../classes/A-statistics-and-time-series/A02-probability-by-simulation/lessons/01-probability-as-counting.html">Next: Day 8 · A2 · Probability as counting</a></p>
+  </article>
+  </section>
+</main>
+<nav class="bar" aria-label="Card navigation">
+  <button class="nav" id="prev">Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next</button>
+</nav>
+<script>
+(function(){
+var deck=document.getElementById('deck'),slides=[].slice.call(deck.children),count=document.getElementById('count'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),KEY='path-cards-read',read={};
+try{read=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function cid(s){return s.querySelector('.card').id}
+function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+function paint(){
+  var i=idx(),n=slides.filter(function(s){return read[cid(s)]}).length;
+  count.textContent='Card '+(i+1)+' of '+slides.length+' \u00b7 '+n+' read';
+  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);d.classList.toggle('read',!!read[cid(slides[j])])});
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+}
+slides.forEach(function(s,i){
+  var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Go to card '+(i+1));d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  var box=s.querySelector('.done input');
+  if(box){box.checked=!!read[cid(s)];box.addEventListener('change',function(){read[cid(s)]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}paint()})}
+});
+deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint)});
+prev.addEventListener('click',function(){go(idx()-1)});
+next.addEventListener('click',function(){go(idx()+1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+window.addEventListener('resize',paint);
+var h=location.hash.slice(1),t=h&&document.getElementById(h);
+if(t){var k=slides.indexOf(t.closest('.slide'));if(k>0)deck.scrollTo({left:k*deck.clientWidth})}
+paint();
+})();
+</script>
+</body>
+</html>

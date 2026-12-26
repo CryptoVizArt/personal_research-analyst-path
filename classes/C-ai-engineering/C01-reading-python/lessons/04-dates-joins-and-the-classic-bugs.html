@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10 · C1 · Dates, joins and the classic bugs</title>
+<meta name="claude:search" content="Lesson cards on the bugs that most often hide in market data code: dates stored as text, joins that silently match nothing, resampling that changes the meaning of a price, off-by-one row counts and the wrong days-per-year constant, and a five-question checklist for any script, applied to a look-ahead bug in a trend rule on Bitcoin.">
+<meta name="path:lesson" content="C1-L4">
+<meta name="path:module" content="C1">
+<meta name="path:day" content="10">
+<meta name="path:title" content="Dates, joins and the classic bugs">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one card per screen, swiped sideways like a deck. Chart first, then the point, the example and one line to keep. */
+:root{--bg:#f1f4f1;--surface:#ffffff;--ink:#17211d;--muted:#56645e;--line:#d2dad5;--a:#1c6c88;--b:#a2540e;--c:#6a4c93;--ok:#2e7d4f;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.a{--k:var(--a)}.b{--k:var(--b)}.c{--k:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{display:flex;align-items:baseline;gap:12px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.top{flex-wrap:wrap}
+.top h1{font:600 16px/1.2 var(--display);margin:0;order:2;flex:1 1 100%;min-width:0}
+.count{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;order:1;margin-left:auto}
+.home{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;order:0}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:16px 14px 24px}
+.card{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:16px 18px}
+.where{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.where span{display:block}
+.course{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.module{font:600 16px/1.3 var(--display);margin-top:4px}
+.lesson{font-size:13.5px;color:var(--muted);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px!important}
+.concept{font:500 12.5px var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:999px;padding:2px 10px}
+.min{font:500 12px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.scroll{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right}
+.card ol{margin:4px 0 8px;padding-left:22px}
+.card li{margin-bottom:5px}
+.say{font:400 13.5px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0 10px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .mistake{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:8px 12px;margin:14px 0 0;font-size:15.5px}
+.card .src{font-size:13px;color:var(--muted);margin:12px 0 0}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+.predict{background:color-mix(in srgb,var(--k) 10%,var(--surface));border-left:3px solid var(--k);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 14px;font-size:15.5px}
+figure{margin:0 0 14px}
+figure svg{display:block;width:100%;height:auto;max-width:430px;margin:0 auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+h3{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.card p{margin:0 0 8px}
+code{font-family:var(--mono);font-size:.9em}
+.card .keep{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 17px/1.35 var(--display)}
+.keep span{display:block;font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.done{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14.5px;color:var(--muted);cursor:pointer}
+.done input{width:19px;height:19px;accent-color:var(--ok);margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.nav{appearance:none;font:500 15px var(--body);color:inherit;background:none;border:1px solid var(--ink);border-radius:8px;padding:9px 0;width:96px;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dot{appearance:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--muted);padding:0;background:none;cursor:pointer}
+.dot.read{border-color:var(--ok)}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+.dot.read.on{background:var(--ok);border-color:var(--ok)}
+/* chart parts: use these classes inside any inline SVG */
+svg text{font-family:var(--body)}
+.cell{fill:var(--line)}.hit{fill:var(--k)}
+.lab{fill:var(--ink);font-size:13.5px;font-weight:500}.sub{fill:var(--muted);font-size:12px}
+.val{fill:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:500}
+.track{fill:var(--line)}.fill{fill:var(--k)}.ghost{fill:var(--muted);opacity:.45}
+.ref{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1}.line{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:var(--k);opacity:.14}.pt{fill:var(--k)}.pt2{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.fill2{fill:var(--muted);opacity:.7}.line2{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:var(--muted);stroke-width:1}.dotp{fill:var(--k);opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}
+/* code figures: a pre block with line numbers, marked lines and an output line */
+.code{font:400 12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;overflow-x:auto;white-space:pre;text-align:left}
+.code .ln{color:var(--muted);user-select:none}.code .cm{color:var(--muted)}.code .out{color:var(--k);font-weight:500}
+.code mark{background:color-mix(in srgb,var(--k) 20%,transparent);color:inherit;border-radius:3px}
+figure .scroll{margin:0}figure table{font-size:12.5px}figure td,figure th{padding:6px 5px}
+.card .nextday{margin:14px 0 0}.nextday a{display:block;text-align:center;border:1px solid var(--ink);border-radius:8px;padding:10px;font:500 15px var(--body);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../../../../index.html">All lessons</a>
+  <h1>Day 10 · C1 · Dates, joins and the classic bugs</h1>
+  <span class="count" id="count">Card 1 of 5</span>
+</header>
+<main class="deck" id="deck" aria-label="Cards">
+  <section class="slide">
+  <article class="card c" id="C1-16" aria-labelledby="C1-16-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 4 · Dates, joins and the classic bugs</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: dates</span><span class="min">Card 16 · 9 min</span></p>
+    <h2 id="C1-16-t">A date is text until you parse it</h2>
+    <p class="predict"><b>Predict first.</b> These are 1 October, 1 February and 15 November 2021, written the American way. Which one ends up last after sorting?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  dates = ["10/1/2021", "2/1/2021",
+<span class="ln"> 2</span>           "11/15/2021"]
+<span class="ln"> 3</span>  print(sorted(dates))</pre>
+      <figcaption>Three dates stored as text, then sorted.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>The script prints ['10/1/2021', '11/15/2021', '2/1/2021']. February comes last. The values are text, and text is sorted character by character, so "1" sorts before "2" whatever the month. Until a column is parsed into real dates, sorting, slicing by year and resampling are all wrong or fail outright.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>Stored as</th><th>Sorted order</th><th>Correct</th></tr></thead><tbody><tr><td>Text, month/day/year</td><td>10/1/2021, 11/15/2021, 2/1/2021</td><td>no</td></tr><tr><td>Parsed dates</td><td>2/1/2021, 10/1/2021, 11/15/2021</td><td>yes</td></tr><tr><td>Text, year-month-day</td><td>2021-02-01, 2021-10-01, 2021-11-15</td><td>yes</td></tr></tbody></table></div><p>The year-month-day format sorts correctly even as text, which is why data vendors use it. Parsing is one argument: <code>pd.read_csv(file, parse_dates=["time"])</code>.</p>
+    <h3>Worked example</h3>
+    <p>The Coin Metrics file shows the difference in one line each.</p><div class="scroll"><table><thead><tr><th>Read with</th><th><code>time</code> is</th><th>Selecting 2021</th></tr></thead><tbody><tr><td><code>read_csv(file)</code></td><td>text</td><td>fails</td></tr><tr><td><code>parse_dates</code> added</td><td>dates</td><td>returns its 365 days</td></tr></tbody></table></div><p>Parsing settles the format and leaves one more question open: which clock. Coin Metrics days end at midnight UTC, which is 7 pm in New York in winter and 8 pm in summer. A "daily close" from a source that uses another clock is a different price on a volatile day.</p>
+    <p class="mistake"><b>Common mistake.</b> Reading 2/1/2021 without asking who wrote it. In the US it is 1 February. In most of Europe it is 2 January. Both parse without error.</p>
+    <p class="keep"><span>Keep this</span>Parse dates on the way in, and ask which clock the day ends on.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://pandas.pydata.org/docs/user_guide/timeseries.html">pandas guide, time series and date functionality</a>.</p>
+    <label class="done" for="done-C1-16"><input type="checkbox" id="done-C1-16"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-17" aria-labelledby="C1-17-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 4 · Dates, joins and the classic bugs</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: joins</span><span class="min">Card 17 · 10 min</span></p>
+    <h2 id="C1-17-t">A join matches labels exactly, or not at all</h2>
+    <p class="predict"><b>Predict first.</b> Both series cover the 144 months of 2014 to 2025. How many rows survive line 4?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  btc = px.resample("ME").last()
+<span class="ln"> 2</span>  sp = shiller["SP500"]
+<span class="ln"> 3</span>  both = pd.concat([btc, sp], axis=1)
+<span class="ln"> 4</span>  print(len(both.dropna()))</pre>
+      <figcaption>Monthly Bitcoin closes joined with Shiller's monthly S&P 500 prices.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>The script prints 0. pandas joins two tables by matching their row labels exactly. Bitcoin's month is stamped 2014-01-31 and the S&amp;P 500's is stamped 2014-01-01. No label matches, every row has one empty side, and <code>dropna()</code> removes all of them.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>Series</th><th>Label for January 2014</th></tr></thead><tbody><tr><td><code>btc</code>, month-end</td><td>2014-01-31</td></tr><tr><td><code>sp</code>, month-start</td><td>2014-01-01</td></tr></tbody></table></div><p>The fix is to give both the same kind of label before joining. <code>.to_period("M")</code> turns each date into its month.</p><div class="scroll"><table><thead><tr><th>Joined on</th><th class=n>Rows with both values</th></tr></thead><tbody><tr><td>exact dates</td><td class=n>0</td></tr><tr><td>month periods</td><td class=n>144</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>Daily data has a quieter version of the same problem. Bitcoin trades 365 days a year and stocks about 252. Join them by date and every weekend has a Bitcoin price and an empty stock cell. The next line decides what the result means.</p><div class="scroll"><table><thead><tr><th>Next line</th><th>Effect</th></tr></thead><tbody><tr><td><code>dropna()</code></td><td>deletes every weekend move from Bitcoin's history</td></tr><tr><td><code>ffill()</code></td><td>copies Friday's stock price forward, creating zero returns</td></tr><tr><td>nothing</td><td>correlations use only the days both have</td></tr></tbody></table></div><p>All three run without error and each gives a different correlation between the two assets.</p>
+    <p class="mistake"><b>Common mistake.</b> Not printing the row count after a join. A join that keeps 3 rows and a join that keeps 3,000 both return a table.</p>
+    <p class="keep"><span>Keep this</span>After every join, print the row count and look at the first and last labels.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://github.com/datasets/s-and-p-500">Robert Shiller's S&amp;P 500 data</a> (monthly averages). <a href="https://pandas.pydata.org/docs/user_guide/merging.html">pandas guide, merge, join and concatenate</a>.</p>
+    <label class="done" for="done-C1-17"><input type="checkbox" id="done-C1-17"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-18" aria-labelledby="C1-18-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 4 · Dates, joins and the classic bugs</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: resampling</span><span class="min">Card 18 · 9 min</span></p>
+    <h2 id="C1-18-t">Resampling picks which price stands for the period</h2>
+    <p class="predict"><b>Predict first.</b> Measure Bitcoin's volatility from monthly returns twice: once on month-end closes, once on monthly average prices. Which is lower?</p>
+    <figure>
+      <svg viewBox="0 0 340 92" role="img" aria-label="Bitcoin yearly volatility from monthly returns, measured on month-end prices and on monthly average prices, 2018 to 2025">
+        <text class="lab" x="0" y="16">From month-end closes</text>
+        <rect class="fill" x="0.0" y="24" width="197.3" height="16" rx="3"/>
+        <text class="val" x="204.3" y="37">66.9%</text>
+        <text class="lab" x="0" y="62">From monthly average prices</text>
+        <rect class="fill2" x="0.0" y="70" width="164.6" height="16" rx="3"/>
+        <text class="val" x="171.6" y="83">55.8%</text>
+      </svg>
+      <figcaption>Bitcoin, 2018 to 2025. The same daily prices, collapsed to months in two ways.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Turning daily data into monthly data means choosing one number to stand for each month. The word after <code>resample</code> makes that choice. Month-end closes give a volatility of 66.9%. Monthly averages give 55.8%, which is 17% lower, from the same prices.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>You see</th><th>Each month becomes</th></tr></thead><tbody><tr><td><code>px.resample("ME").last()</code></td><td>its final close</td></tr><tr><td><code>px.resample("ME").mean()</code></td><td>the average of its closes</td></tr><tr><td><code>px.resample("ME").first()</code></td><td>its first close</td></tr><tr><td><code>px.resample("ME").max()</code></td><td>its highest close</td></tr></tbody></table></div><p>An average smooths out the swings inside the month, so returns built from averages are calmer than the market was.</p>
+    <h3>Worked example</h3>
+    <p>January 2024, four ways.</p><div class="scroll"><table><thead><tr><th>Choice</th><th class=n>January 2024</th></tr></thead><tbody><tr><td>First close</td><td class=n>$44,049</td></tr><tr><td>Average close</td><td class=n>$42,912</td></tr><tr><td>Last close</td><td class=n>$42,589</td></tr><tr><td>Highest close</td><td class=n>$46,981</td></tr></tbody></table></div><p>The four differ by up to $4,392. This matters beyond Bitcoin. Shiller's S&amp;P 500 series and many economic series are published as monthly averages. The asset table in module B1 averages Bitcoin the same way so that its rows can be compared.</p>
+    <p class="mistake"><b>Common mistake.</b> Comparing a month-end series with a monthly-average series. The first will look more volatile for no reason other than how it was sampled.</p>
+    <p class="keep"><span>Keep this</span>Ask how each period was collapsed: last, mean, first or max.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://pandas.pydata.org/docs/user_guide/timeseries.html">pandas guide, time series and date functionality</a>.</p>
+    <label class="done" for="done-C1-18"><input type="checkbox" id="done-C1-18"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-19" aria-labelledby="C1-19-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 4 · Dates, joins and the classic bugs</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: counting rows and periods</span><span class="min">Card 19 · 9 min</span></p>
+    <h2 id="C1-19-t">Count the rows: 365 prices make 364 returns</h2>
+    <p class="predict"><b>Predict first.</b> Bitcoin's daily volatility is 3.46%. A script annualises it with √252, the convention for stocks. What does it report?</p>
+    <figure>
+      <svg viewBox="0 0 340 92" role="img" aria-label="Bitcoin yearly volatility from the same daily figure, annualised with 365 days and with 252 days">
+        <text class="lab" x="0" y="16">Annualised with 365 days</text>
+        <rect class="fill" x="0.0" y="24" width="194.8" height="16" rx="3"/>
+        <text class="val" x="201.8" y="37">66.0%</text>
+        <text class="lab" x="0" y="62">Annualised with 252 days</text>
+        <rect class="fill2" x="0.0" y="70" width="161.9" height="16" rx="3"/>
+        <text class="val" x="168.9" y="83">54.9%</text>
+      </svg>
+      <figcaption>One daily volatility, two answers. Bitcoin trades 365 days a year.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Two small counting errors travel with almost every returns script. The first return of any series is empty, so a window of n prices holds n − 1 returns. And the days-per-year constant belongs to the asset: 252 for stocks, 365 for Bitcoin. With 252 the script reports 54.9% where the answer is 66.0%.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>Data</th><th class=n>Periods a year</th></tr></thead><tbody><tr><td>Bitcoin, daily</td><td class=n>365</td></tr><tr><td>Stocks, daily</td><td class=n>252</td></tr><tr><td>Any asset, weekly</td><td class=n>52</td></tr><tr><td>Any asset, monthly</td><td class=n>12</td></tr></tbody></table></div><p class="say">yearly volatility = volatility per period × √(periods a year)</p>
+    <h3>Worked example</h3>
+    <p>First the row count, for 2023.</p><div class="scroll"><table><thead><tr><th>Order of steps</th><th class=n>Returns in 2023</th></tr></thead><tbody><tr><td>slice the year, then <code>pct_change()</code></td><td class=n>364</td></tr><tr><td><code>pct_change()</code>, then slice the year</td><td class=n>365</td></tr></tbody></table></div><p>Slicing first loses 1 January, because its return needs the close of 31 December 2022. One day in a year is small. The same slip in a seven-day window drops one return in seven.</p><p>Then the constant. 3.46% × √252 = 54.9% and 3.46% × √365 = 66.0%. A position sized to a volatility target from the lower figure would be 20% too large.</p>
+    <p class="mistake"><b>Common mistake.</b> Reusing a script written for stocks on an asset that trades every day. The constant 252 comes along and nothing flags it.</p>
+    <p class="keep"><span>Keep this</span>Check the row count and the days-per-year constant against the asset.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0).</p>
+    <label class="done" for="done-C1-19"><input type="checkbox" id="done-C1-19"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-20" aria-labelledby="C1-20-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 4 · Dates, joins and the classic bugs</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: reviewing a script</span><span class="min">Card 20 · 10 min</span></p>
+    <h2 id="C1-20-t">Five questions for any script you are handed</h2>
+    <p class="predict"><b>Predict first.</b> This trend rule holds Bitcoin when price is above its 200-day average. It reports 73% a year for 2018 to 2025, against 45% for buy and hold. Which line has the bug?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  px = df["PriceUSD"]
+<span class="ln"> 2</span>  ret = px.pct_change()
+<span class="ln"> 3</span>  ma = px.rolling(200).mean()
+<span class="ln"> 4</span>  sig = px &gt; ma
+<span class="ln"> 5</span>  strat = sig * ret
+<span class="ln"> 6</span>  print(strat.mean() * 365)</pre>
+      <figcaption>An agent-written backtest of a 200-day trend rule. One line is wrong.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>You do not need to write this script to review it. Five questions, asked in order, find most of the errors that matter in market code. Each one comes from a card in this module.</p>
+    <h3>How it works</h3>
+    <ol><li>What goes in: which data, which dates, which units?</li><li>What is the index, and how many rows are there after each step?</li><li>Is anything shifted, and in which direction?</li><li>Where can empty cells appear, and what happens to them?</li><li>What comes out, and does it match a number you already know?</li></ol>
+    <h3>Worked example</h3>
+    <p>Question 3 finds it. Line 4 builds the signal from today's close. Line 5 multiplies it by today's return, which is made from the same close. The rule knows the day's outcome before it decides to hold. The fix is <code>sig.shift(1) * ret</code> on line 5.</p><div class="scroll"><table><thead><tr><th>Version</th><th class=n>Return a year</th><th class=n>Sharpe ratio</th></tr></thead><tbody><tr><td>As written</td><td class=n>73.0%</td><td class=n>1.54</td></tr><tr><td>With <code>shift(1)</code></td><td class=n>31.6%</td><td class=n>0.67</td></tr><tr><td>Buy and hold</td><td class=n>44.6%</td><td class=n>0.68</td></tr></tbody></table></div><p>The corrected rule earned less than holding, with about the same Sharpe ratio. The bug acted on only 65 days of 2,922, the days on which price crossed its average, and that was enough to more than double the result. Question 4 finds a second, smaller issue: the first 199 rows have no average and are silently treated as "not held".</p>
+    <p class="mistake"><b>Common mistake.</b> Reviewing a script only when its result looks wrong. This one looked good, and good results are the ones nobody checks.</p>
+    <p class="keep"><span>Keep this</span>Ask the five questions hardest when you like the result.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0).</p>
+    <label class="done" for="done-C1-20"><input type="checkbox" id="done-C1-20"> I have read this card</label>
+    <p class="nextday"><a href="../../../../index.html">Back to all lessons</a></p>
+  </article>
+  </section>
+</main>
+<nav class="bar" aria-label="Card navigation">
+  <button class="nav" id="prev">Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next</button>
+</nav>
+<script>
+(function(){
+var deck=document.getElementById('deck'),slides=[].slice.call(deck.children),count=document.getElementById('count'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),KEY='path-cards-read',read={};
+try{read=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function cid(s){return s.querySelector('.card').id}
+function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+function paint(){
+  var i=idx(),n=slides.filter(function(s){return read[cid(s)]}).length;
+  count.textContent='Card '+(i+1)+' of '+slides.length+' \u00b7 '+n+' read';
+  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);d.classList.toggle('read',!!read[cid(slides[j])])});
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+}
+slides.forEach(function(s,i){
+  var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Go to card '+(i+1));d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  var box=s.querySelector('.done input');
+  if(box){box.checked=!!read[cid(s)];box.addEventListener('change',function(){read[cid(s)]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}paint()})}
+});
+deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint)});
+prev.addEventListener('click',function(){go(idx()-1)});
+next.addEventListener('click',function(){go(idx()+1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+window.addEventListener('resize',paint);
+var h=location.hash.slice(1),t=h&&document.getElementById(h);
+if(t){var k=slides.indexOf(t.closest('.slide'));if(k>0)deck.scrollTo({left:k*deck.clientWidth})}
+paint();
+})();
+</script>
+</body>
+</html>

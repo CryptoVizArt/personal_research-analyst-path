@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 · B1 · What each asset pays you for</title>
+<meta name="claude:search" content="Lesson cards on where returns come from in each asset class: income, growth and repricing for stocks since 1926, why a bond's starting yield sets its return, why gold and Bitcoin returns are all price change, with charts and worked examples from Shiller, gold and Bitcoin data.">
+<meta name="path:lesson" content="B1-L1">
+<meta name="path:module" content="B1">
+<meta name="path:day" content="3">
+<meta name="path:title" content="What each asset pays you for">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one card per screen, swiped sideways like a deck. Chart first, then the point, the example and one line to keep. */
+:root{--bg:#f1f4f1;--surface:#ffffff;--ink:#17211d;--muted:#56645e;--line:#d2dad5;--a:#1c6c88;--b:#a2540e;--c:#6a4c93;--ok:#2e7d4f;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.a{--k:var(--a)}.b{--k:var(--b)}.c{--k:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{display:flex;align-items:baseline;gap:12px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.top{flex-wrap:wrap}
+.top h1{font:600 16px/1.2 var(--display);margin:0;order:2;flex:1 1 100%;min-width:0}
+.count{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;order:1;margin-left:auto}
+.home{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;order:0}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:16px 14px 24px}
+.card{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:16px 18px}
+.where{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.where span{display:block}
+.course{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.module{font:600 16px/1.3 var(--display);margin-top:4px}
+.lesson{font-size:13.5px;color:var(--muted);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px!important}
+.concept{font:500 12.5px var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:999px;padding:2px 10px}
+.min{font:500 12px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.scroll{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right}
+.card ol{margin:4px 0 8px;padding-left:22px}
+.card li{margin-bottom:5px}
+.say{font:400 13.5px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0 10px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .mistake{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:8px 12px;margin:14px 0 0;font-size:15.5px}
+.card .src{font-size:13px;color:var(--muted);margin:12px 0 0}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+.predict{background:color-mix(in srgb,var(--k) 10%,var(--surface));border-left:3px solid var(--k);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 14px;font-size:15.5px}
+figure{margin:0 0 14px}
+figure svg{display:block;width:100%;height:auto;max-width:430px;margin:0 auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+h3{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.card p{margin:0 0 8px}
+code{font-family:var(--mono);font-size:.9em}
+.card .keep{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 17px/1.35 var(--display)}
+.keep span{display:block;font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.done{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14.5px;color:var(--muted);cursor:pointer}
+.done input{width:19px;height:19px;accent-color:var(--ok);margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.nav{appearance:none;font:500 15px var(--body);color:inherit;background:none;border:1px solid var(--ink);border-radius:8px;padding:9px 0;width:96px;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dot{appearance:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--muted);padding:0;background:none;cursor:pointer}
+.dot.read{border-color:var(--ok)}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+.dot.read.on{background:var(--ok);border-color:var(--ok)}
+/* chart parts: use these classes inside any inline SVG */
+svg text{font-family:var(--body)}
+.cell{fill:var(--line)}.hit{fill:var(--k)}
+.lab{fill:var(--ink);font-size:13.5px;font-weight:500}.sub{fill:var(--muted);font-size:12px}
+.val{fill:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:500}
+.track{fill:var(--line)}.fill{fill:var(--k)}.ghost{fill:var(--muted);opacity:.45}
+.ref{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1}.line{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:var(--k);opacity:.14}.pt{fill:var(--k)}.pt2{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.fill2{fill:var(--muted);opacity:.7}.line2{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:var(--muted);stroke-width:1}.dotp{fill:var(--k);opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}
+/* code figures: a pre block with line numbers, marked lines and an output line */
+.code{font:400 12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;overflow-x:auto;white-space:pre;text-align:left}
+.code .ln{color:var(--muted);user-select:none}.code .cm{color:var(--muted)}.code .out{color:var(--k);font-weight:500}
+.code mark{background:color-mix(in srgb,var(--k) 20%,transparent);color:inherit;border-radius:3px}
+figure .scroll{margin:0}figure table{font-size:12.5px}figure td,figure th{padding:6px 5px}
+.card .nextday{margin:14px 0 0}.nextday a{display:block;text-align:center;border:1px solid var(--ink);border-radius:8px;padding:10px;font:500 15px var(--body);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../../../../index.html">All lessons</a>
+  <h1>Day 3 · B1 · What each asset pays you for</h1>
+  <span class="count" id="count">Card 1 of 5</span>
+</header>
+<main class="deck" id="deck" aria-label="Cards">
+  <section class="slide">
+  <article class="card b" id="B1-01" aria-labelledby="B1-01-t">
+    <header class="where">
+      <span class="course">Class B · Markets, strategy, portfolio and risk</span>
+      <span class="module">B1 · Asset classes and return drivers</span>
+      <span class="lesson">Lesson 1 · What each asset pays you for</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: sources of return</span><span class="min">Card 1 · 10 min</span></p>
+    <h2 id="B1-01-t">A return has three sources: income, growth and repricing</h2>
+    <p class="predict"><b>Predict first.</b> US stocks returned 10.4% a year from 1926 to 2025. How much of that came from investors paying a higher multiple of earnings?</p>
+    <figure>
+      <svg viewBox="0 0 340 184" role="img" aria-label="US stocks 1926 to 2025: yearly return split into dividends, earnings growth and change in valuation">
+        <text class="lab" x="0" y="16">Dividends</text>
+        <rect class="fill" x="0.0" y="24" width="69.7" height="16" rx="3"/>
+        <text class="val" x="76.7" y="37">3.7%</text>
+        <text class="lab" x="0" y="62">Growth in earnings</text>
+        <rect class="fill" x="0.0" y="70" width="101.6" height="16" rx="3"/>
+        <text class="val" x="108.6" y="83">5.4%</text>
+        <text class="lab" x="0" y="108">Change in valuation</text>
+        <rect class="fill" x="0.0" y="116" width="20.3" height="16" rx="3"/>
+        <text class="val" x="27.3" y="129">1.1%</text>
+        <text class="lab" x="0" y="154">Total return per year</text>
+        <rect class="fill2" x="0.0" y="162" width="197.2" height="16" rx="3"/>
+        <text class="val" x="204.2" y="175">10.4%</text>
+      </svg>
+      <figcaption>US stocks, 1926 to 2025. The three sources compound to the total return in grey.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Every return is some mix of three things: cash the asset pays you, growth in that cash, and a change in the price the market puts on it. Income and growth come from the asset. Repricing comes from other investors, and it can reverse.</p>
+    <h3>How it works</h3>
+    <p class="say">return ≈ income + growth of the cash flow + change in valuation</p><div class="scroll"><table><thead><tr><th>Asset</th><th>Income and its growth</th><th>Repricing</th></tr></thead><tbody><tr><td>Stocks</td><td>dividends, growing with earnings</td><td>price ÷ earnings</td></tr><tr><td>Bonds</td><td>fixed coupons</td><td>yield moves</td></tr><tr><td>Gold, commodities</td><td>none</td><td>all of it</td></tr><tr><td>Currencies</td><td>interest rate gap</td><td>exchange rate</td></tr><tr><td>Bitcoin</td><td>none</td><td>all of it</td></tr></tbody></table></div><p>The rest of this lesson takes the rows one at a time.</p>
+    <h3>Worked example</h3>
+    <p>For US stocks over the 100 years to December 2025, the three sources are measured from Shiller's data.</p><div class="scroll"><table><thead><tr><th>Source</th><th class=n>Per year</th></tr></thead><tbody><tr><td>Dividends</td><td class=n>3.7%</td></tr><tr><td>Growth in earnings per share</td><td class=n>5.4%</td></tr><tr><td>Price ÷ earnings from 10 to 29</td><td class=n>1.1%</td></tr><tr><td>Total return</td><td class=n>10.4%</td></tr><tr><td>Inflation</td><td class=n>2.9%</td></tr><tr><td>Total return after inflation</td><td class=n>7.3%</td></tr></tbody></table></div><p>The multiple nearly tripled and still added only 1.1% a year, because it was spread over a century. Over a single decade the same repricing would dominate.</p>
+    <p class="mistake"><b>Common mistake.</b> Projecting a past return forward without asking which source produced it. A return that came from repricing needs the valuation to rise again to repeat.</p>
+    <p class="keep"><span>Keep this</span>For any return, ask which of the three sources paid it.</p>
+    <p class="src">Sources: <a href="https://github.com/datasets/s-and-p-500">Robert Shiller's S&amp;P 500 data</a> (monthly averages). Further reading: Ilmanen, <i>Investing Amid Low Expected Returns</i> (2022), chapter 4.</p>
+    <label class="done" for="done-B1-01"><input type="checkbox" id="done-B1-01"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card b" id="B1-02" aria-labelledby="B1-02-t">
+    <header class="where">
+      <span class="course">Class B · Markets, strategy, portfolio and risk</span>
+      <span class="module">B1 · Asset classes and return drivers</span>
+      <span class="lesson">Lesson 1 · What each asset pays you for</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: equity returns</span><span class="min">Card 2 · 9 min</span></p>
+    <h2 id="B1-02-t">Stocks pay you for owning profits</h2>
+    <p class="predict"><b>Predict first.</b> After inflation, $1 in US stocks at the end of 1925 grew 1,140× by the end of 2025 with dividends reinvested. How far did the price alone get?</p>
+    <figure>
+      <svg viewBox="0 0 340 92" role="img" aria-label="One dollar in US stocks from the end of 1925 to the end of 2025 after inflation: with dividends reinvested and price alone">
+        <text class="lab" x="0" y="16">Price with dividends reinvested</text>
+        <rect class="fill" x="0.0" y="24" width="192.2" height="16" rx="3"/>
+        <text class="val" x="199.2" y="37">1,140×</text>
+        <text class="lab" x="0" y="62">Price alone</text>
+        <rect class="fill2" x="0.0" y="70" width="5.1" height="16" rx="3"/>
+        <text class="val" x="12.1" y="83">30×</text>
+      </svg>
+      <figcaption>Growth of $1 in US stocks after inflation, end of 1925 to end of 2025.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>A share is a claim on a company's profits. Part comes back as dividends and the rest is reinvested to grow future profits. Over a century the dividends did most of the work: the price index grew 30× after inflation and the total return 1,140×.</p>
+    <h3>How it works</h3>
+    <p>The dividend yield is the yearly dividend divided by the price. Reinvesting it buys more shares, and those shares pay dividends too.</p><div class="scroll"><table><thead><tr><th>Dividend yield</th><th class=n></th></tr></thead><tbody><tr><td>End of 1925</td><td class=n>4.8%</td></tr><tr><td>Average since</td><td class=n>3.6%</td></tr><tr><td>End of 2025</td><td class=n>1.1%</td></tr></tbody></table></div><p>The yield is low today partly because companies now return cash through share buybacks, which this dividend series does not count.</p>
+    <h3>Worked example</h3>
+    <p>The same data shows what the return is a payment for.</p><div class="scroll"><table><thead><tr><th>Measure</th><th class=n>Value</th></tr></thead><tbody><tr><td>Return per year after inflation</td><td class=n>7.3%</td></tr><tr><td>Worst fall after inflation</td><td class=n>−76.8%</td></tr><tr><td>Low point of that fall</td><td class=n>June 1932</td></tr></tbody></table></div><p>An owner of stocks earned 7.3% a year above inflation and at one point stood three quarters below an earlier high. Card 7 of the next lesson calls that payment a risk premium.</p>
+    <p class="mistake"><b>Common mistake.</b> Reading an index level, such as the S&amp;P 500 at 7,000, as the return on stocks. The level leaves the dividends out, and so does any chart that compares it with Bitcoin.</p>
+    <p class="keep"><span>Keep this</span>Use total return for stocks. The index level leaves the dividends out.</p>
+    <p class="src">Sources: <a href="https://github.com/datasets/s-and-p-500">Robert Shiller's S&amp;P 500 data</a> (monthly averages).</p>
+    <label class="done" for="done-B1-02"><input type="checkbox" id="done-B1-02"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card b" id="B1-03" aria-labelledby="B1-03-t">
+    <header class="where">
+      <span class="course">Class B · Markets, strategy, portfolio and risk</span>
+      <span class="module">B1 · Asset classes and return drivers</span>
+      <span class="lesson">Lesson 1 · What each asset pays you for</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: bond returns</span><span class="min">Card 3 · 9 min</span></p>
+    <h2 id="B1-03-t">A bond's starting yield is most of its future return</h2>
+    <p class="predict"><b>Predict first.</b> In September 1981 the 10-year Treasury yielded 15.3%. What did a 10-year bond return per year over the next decade?</p>
+    <figure>
+      <svg viewBox="0 0 340 200" role="img" aria-label="Starting 10-year Treasury yield against the yearly return of a 10-year bond over the following decade, for each January from 1926 to 2015">
+        <line class="grid" x1="40" y1="178.0" x2="332" y2="178.0"/><text class="sub end" x="35" y="182.0">0</text>
+        <line class="grid" x1="40" y1="127.7" x2="332" y2="127.7"/><text class="sub end" x="35" y="131.7">5%</text>
+        <line class="grid" x1="40" y1="77.4" x2="332" y2="77.4"/><text class="sub end" x="35" y="81.4">10%</text>
+        <line class="grid" x1="40" y1="27.1" x2="332" y2="27.1"/><text class="sub end" x="35" y="31.1">15%</text>
+        <polyline class="line2" points="40.0,178.0 332.0,12.0"/>
+        <circle class="dotp" cx="105.1" cy="135.2" r="2.6"/>
+        <circle class="dotp" cx="99.1" cy="139.3" r="2.6"/>
+        <circle class="dotp" cx="98.9" cy="139.0" r="2.6"/>
+        <circle class="dotp" cx="103.7" cy="135.9" r="2.6"/>
+        <circle class="dotp" cx="98.2" cy="138.4" r="2.6"/>
+        <circle class="dotp" cx="99.1" cy="136.8" r="2.6"/>
+        <circle class="dotp" cx="105.1" cy="140.0" r="2.6"/>
+        <circle class="dotp" cx="98.6" cy="144.4" r="2.6"/>
+        <circle class="dotp" cx="95.2" cy="146.9" r="2.6"/>
+        <circle class="dotp" cx="89.4" cy="149.4" r="2.6"/>
+        <circle class="dotp" cx="86.9" cy="149.4" r="2.6"/>
+        <circle class="dotp" cx="87.4" cy="150.2" r="2.6"/>
+        <circle class="dotp" cx="85.3" cy="153.3" r="2.6"/>
+        <circle class="dotp" cx="81.8" cy="154.0" r="2.6"/>
+        <circle class="dotp" cx="79.1" cy="155.4" r="2.6"/>
+        <circle class="dotp" cx="74.5" cy="159.7" r="2.6"/>
+        <circle class="dotp" cx="83.5" cy="155.6" r="2.6"/>
+        <circle class="dotp" cx="83.7" cy="156.6" r="2.6"/>
+        <circle class="dotp" cx="83.9" cy="153.0" r="2.6"/>
+        <circle class="dotp" cx="81.9" cy="155.2" r="2.6"/>
+        <circle class="dotp" cx="78.8" cy="158.9" r="2.6"/>
+        <circle class="dotp" cx="79.8" cy="162.2" r="2.6"/>
+        <circle class="dotp" cx="83.2" cy="156.0" r="2.6"/>
+        <circle class="dotp" cx="80.9" cy="164.2" r="2.6"/>
+        <circle class="dotp" cx="81.1" cy="167.8" r="2.6"/>
+        <circle class="dotp" cx="85.5" cy="156.7" r="2.6"/>
+        <circle class="dotp" cx="87.4" cy="156.4" r="2.6"/>
+        <circle class="dotp" cx="90.1" cy="151.8" r="2.6"/>
+        <circle class="dotp" cx="83.9" cy="156.5" r="2.6"/>
+        <circle class="dotp" cx="86.2" cy="153.7" r="2.6"/>
+        <circle class="dotp" cx="91.3" cy="153.0" r="2.6"/>
+        <circle class="dotp" cx="101.2" cy="146.1" r="2.6"/>
+        <circle class="dotp" cx="94.7" cy="155.5" r="2.6"/>
+        <circle class="dotp" cx="111.1" cy="149.0" r="2.6"/>
+        <circle class="dotp" cx="123.5" cy="153.7" r="2.6"/>
+        <circle class="dotp" cx="108.0" cy="146.5" r="2.6"/>
+        <circle class="dotp" cx="112.2" cy="139.9" r="2.6"/>
+        <circle class="dotp" cx="107.8" cy="143.6" r="2.6"/>
+        <circle class="dotp" cx="113.8" cy="141.8" r="2.6"/>
+        <circle class="dotp" cx="114.2" cy="141.9" r="2.6"/>
+        <circle class="dotp" cx="121.6" cy="136.3" r="2.6"/>
+        <circle class="dotp" cx="121.1" cy="129.9" r="2.6"/>
+        <circle class="dotp" cx="137.9" cy="125.1" r="2.6"/>
+        <circle class="dotp" cx="146.9" cy="126.1" r="2.6"/>
+        <circle class="dotp" cx="177.9" cy="121.3" r="2.6"/>
+        <circle class="dotp" cx="150.4" cy="139.7" r="2.6"/>
+        <circle class="dotp" cx="145.3" cy="145.5" r="2.6"/>
+        <circle class="dotp" cx="154.3" cy="110.1" r="2.6"/>
+        <circle class="dotp" cx="163.7" cy="109.2" r="2.6"/>
+        <circle class="dotp" cx="172.7" cy="98.3" r="2.6"/>
+        <circle class="dotp" cx="177.0" cy="78.9" r="2.6"/>
+        <circle class="dotp" cx="167.6" cy="67.3" r="2.6"/>
+        <circle class="dotp" cx="180.9" cy="72.7" r="2.6"/>
+        <circle class="dotp" cx="201.0" cy="66.9" r="2.6"/>
+        <circle class="dotp" cx="231.1" cy="49.4" r="2.6"/>
+        <circle class="dotp" cx="262.5" cy="39.6" r="2.6"/>
+        <circle class="dotp" cx="298.2" cy="25.3" r="2.6"/>
+        <circle class="dotp" cx="225.1" cy="54.9" r="2.6"/>
+        <circle class="dotp" cx="246.5" cy="45.5" r="2.6"/>
+        <circle class="dotp" cx="241.4" cy="69.8" r="2.6"/>
+        <circle class="dotp" cx="202.6" cy="72.2" r="2.6"/>
+        <circle class="dotp" cx="165.3" cy="96.7" r="2.6"/>
+        <circle class="dotp" cx="193.4" cy="78.4" r="2.6"/>
+        <circle class="dotp" cx="200.9" cy="72.3" r="2.6"/>
+        <circle class="dotp" cx="185.3" cy="97.9" r="2.6"/>
+        <circle class="dotp" cx="183.2" cy="89.4" r="2.6"/>
+        <circle class="dotp" cx="164.4" cy="99.5" r="2.6"/>
+        <circle class="dotp" cx="156.8" cy="96.9" r="2.6"/>
+        <circle class="dotp" cx="141.8" cy="106.6" r="2.6"/>
+        <circle class="dotp" cx="177.7" cy="94.5" r="2.6"/>
+        <circle class="dotp" cx="140.0" cy="115.2" r="2.6"/>
+        <circle class="dotp" cx="156.4" cy="112.4" r="2.6"/>
+        <circle class="dotp" cx="138.0" cy="113.7" r="2.6"/>
+        <circle class="dotp" cx="123.5" cy="111.3" r="2.6"/>
+        <circle class="dotp" cx="157.9" cy="109.2" r="2.6"/>
+        <circle class="dotp" cx="131.3" cy="121.2" r="2.6"/>
+        <circle class="dotp" cx="129.2" cy="111.5" r="2.6"/>
+        <circle class="dotp" cx="111.7" cy="122.2" r="2.6"/>
+        <circle class="dotp" cx="113.4" cy="131.9" r="2.6"/>
+        <circle class="dotp" cx="114.7" cy="124.0" r="2.6"/>
+        <circle class="dotp" cx="118.2" cy="126.5" r="2.6"/>
+        <circle class="dotp" cx="124.2" cy="130.0" r="2.6"/>
+        <circle class="dotp" cx="106.2" cy="142.4" r="2.6"/>
+        <circle class="dotp" cx="84.6" cy="154.8" r="2.6"/>
+        <circle class="dotp" cx="106.0" cy="136.6" r="2.6"/>
+        <circle class="dotp" cx="100.0" cy="135.4" r="2.6"/>
+        <circle class="dotp" cx="74.9" cy="156.0" r="2.6"/>
+        <circle class="dotp" cx="73.8" cy="171.3" r="2.6"/>
+        <circle class="dotp" cx="90.6" cy="165.6" r="2.6"/>
+        <circle class="dotp" cx="73.3" cy="177.3" r="2.6"/>
+        <text class="sub mid" x="128.5" y="194">5%</text>
+        <text class="sub mid" x="217.0" y="194">10%</text>
+        <text class="sub mid" x="305.5" y="194">15%</text>
+      </svg>
+      <figcaption>Across: the 10-year Treasury yield at the start. Up: the yearly bond return over the next 10 years. One dot per January, 1926 to 2015.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>A bond pays fixed coupons and returns your money at the end. If you hold it for about its life, your return is close to the yield you bought at, whatever rates do in between. Across 1,080 starting months the two had a correlation of 0.96.</p>
+    <h3>How it works</h3>
+    <p>When rates rise the bond's price falls, and the coupons are then reinvested at the higher rate. Over a horizon close to the bond's life the two effects roughly cancel. The average gap between starting yield and the next decade's return was 0.8 percentage points.</p>
+    <h3>Worked example</h3>
+    <p>Three starting points.</p><div class="scroll"><table><thead><tr><th>Start</th><th class=n>Yield then</th><th>Return per year after</th></tr></thead><tbody><tr><td>September 1981</td><td class=n>15.3%</td><td>15.4% over 10 years</td></tr><tr><td>December 2015</td><td class=n>2.2%</td><td>1.0% over 10 years</td></tr><tr><td>July 2020</td><td class=n>0.6%</td><td>−2.7% to December 2025</td></tr></tbody></table></div><p>July 2020 was the lowest yield in the data, and the five years after it lost money as rates rose. At the end of 2025 the yield was 4.1%. That figure is the best single forecast of what a 10-year Treasury returns from here.</p>
+    <p class="mistake"><b>Common mistake.</b> Forecasting bond returns from past bond returns. The high returns of the 1980s came from yields falling out of the teens, which cannot happen from 4%.</p>
+    <p class="keep"><span>Keep this</span>For a bond, expect the yield you buy at.</p>
+    <p class="src">Sources: <a href="https://github.com/datasets/s-and-p-500">Robert Shiller's S&amp;P 500 data</a> (monthly averages), long interest rate. Bond returns are approximated from the yield with Shiller's formula.</p>
+    <label class="done" for="done-B1-03"><input type="checkbox" id="done-B1-03"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card b" id="B1-04" aria-labelledby="B1-04-t">
+    <header class="where">
+      <span class="course">Class B · Markets, strategy, portfolio and risk</span>
+      <span class="module">B1 · Asset classes and return drivers</span>
+      <span class="lesson">Lesson 1 · What each asset pays you for</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: commodity returns</span><span class="min">Card 4 · 9 min</span></p>
+    <h2 id="B1-04-t">Gold pays nothing, so its return is all price</h2>
+    <p class="predict"><b>Predict first.</b> Gold peaked at $675 in January 1980. In which year did it next reach that level after inflation?</p>
+    <figure>
+      <svg viewBox="0 0 340 200" role="img" aria-label="Gold price after inflation in December 2025 dollars, from 1971 to 2025">
+        <line class="grid" x1="40" y1="178.0" x2="332" y2="178.0"/><text class="sub end" x="35" y="182.0">0</text>
+        <line class="grid" x1="40" y1="142.7" x2="332" y2="142.7"/><text class="sub end" x="35" y="146.7">$1k</text>
+        <line class="grid" x1="40" y1="107.4" x2="332" y2="107.4"/><text class="sub end" x="35" y="111.4">$2k</text>
+        <line class="grid" x1="40" y1="72.0" x2="332" y2="72.0"/><text class="sub end" x="35" y="76.0">$3k</text>
+        <line class="grid" x1="40" y1="36.7" x2="332" y2="36.7"/><text class="sub end" x="35" y="40.7">$4k</text>
+        <polyline class="line2" points="87.6,78.7 329.4,78.7"/>
+        <polyline class="line" points="45.0,166.0 47.7,161.0 50.3,160.8 52.9,146.9 55.6,151.5 58.2,142.0 60.8,137.4 63.5,143.0 66.1,149.3 68.7,152.6 71.3,151.7 74.0,151.4 76.6,148.5 79.2,145.7 81.9,142.8 84.5,133.9 87.1,110.1 89.8,94.8 92.4,106.7 95.0,119.8 97.7,128.1 100.3,140.8 102.9,125.8 105.5,130.5 108.2,134.2 110.8,136.3 113.4,143.2 116.1,144.3 118.7,144.3 121.3,142.2 124.0,137.5 126.6,132.6 129.2,129.8 131.9,134.2 134.5,138.2 137.1,144.1 139.7,140.9 142.4,147.0 145.0,145.8 147.6,147.1 150.3,147.9 152.9,150.2 155.5,151.0 158.2,148.5 160.8,147.9 163.4,148.2 166.1,149.0 168.7,148.9 171.3,149.1 173.9,149.9 176.6,151.4 179.2,153.7 181.8,157.5 184.5,157.5 187.1,157.6 189.7,160.0 192.4,158.8 195.0,159.0 197.6,160.2 200.2,160.6 202.9,160.1 205.5,157.6 208.1,157.0 210.8,155.8 213.4,152.7 216.0,154.3 218.7,151.4 221.3,152.6 223.9,148.3 226.6,144.4 229.2,142.3 231.8,142.0 234.4,134.2 237.1,131.5 239.7,133.6 242.3,127.8 245.0,117.9 247.6,113.3 250.2,105.3 252.9,100.5 255.5,94.8 258.1,98.2 260.8,94.0 263.4,112.2 266.0,118.0 268.6,116.6 271.3,119.5 273.9,121.3 276.5,125.9 279.2,117.4 281.8,123.1 284.4,119.1 287.1,119.3 289.7,119.8 292.3,121.1 295.0,117.3 297.6,112.1 300.2,101.1 302.8,96.3 305.5,100.7 308.1,104.5 310.7,107.0 313.4,108.7 316.0,105.1 318.6,102.4 321.3,93.3 323.9,82.0 326.5,59.0 329.2,25.8"/>
+        <circle class="pt" cx="87.6" cy="78.7" r="4"/>
+        <text class="sub mid" x="87.4" y="194">1980</text>
+        <text class="sub mid" x="166.3" y="194">1995</text>
+        <text class="sub mid" x="245.2" y="194">2010</text>
+        <text class="sub mid" x="324.1" y="194">2025</text>
+        <text class="sub" x="95.6" y="71.7">January 1980: $2,811 in today's dollars</text>
+      </svg>
+      <figcaption>Gold in December 2025 dollars, 1971 to 2025. The dashed line marks the January 1980 peak.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Gold has no coupon and no earnings. Its whole return is the change in what the next buyer pays. That price can drift for decades, and an asset with no cash flow gives you nothing to wait on while it does.</p>
+    <h3>How it works</h3>
+    <p>Since the US ended the dollar's link to gold in August 1971, the price went from $43 to $4,309 in December 2025.</p><div class="scroll"><table><thead><tr><th>Gold, 1971 to 2025</th><th class=n>Per year</th></tr></thead><tbody><tr><td>Return in dollars</td><td class=n>8.8%</td></tr><tr><td>Return after inflation</td><td class=n>4.8%</td></tr></tbody></table></div><p>The average is respectable. The path explains why few investors earned it.</p>
+    <h3>Worked example</h3>
+    <div class="scroll"><table><thead><tr><th>Date</th><th>Price</th><th>What happened</th></tr></thead><tbody><tr><td>January 1980</td><td>$675</td><td>the peak</td></tr><tr><td>July 1999</td><td>$256</td><td>−62.1% in dollars</td></tr><tr><td>February 2025</td><td>above the peak</td><td>after inflation, for the first time</td></tr></tbody></table></div><p>After inflation, gold lost 83% of its value from the 1980 peak to its low and needed 45 years to get back.</p>
+    <p class="mistake"><b>Common mistake.</b> Calling gold an inflation hedge for a holding period of 10 or 20 years. It kept up with prices over half a century and fell far behind them for most of that time.</p>
+    <p class="keep"><span>Keep this</span>With no cash flow, the return is whatever the next buyer pays.</p>
+    <p class="src">Sources: <a href="https://github.com/datasets/gold-prices">monthly gold prices</a>, deflated with the consumer price index in <a href="https://github.com/datasets/s-and-p-500">Robert Shiller's S&amp;P 500 data</a> (monthly averages).</p>
+    <label class="done" for="done-B1-04"><input type="checkbox" id="done-B1-04"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card b" id="B1-05" aria-labelledby="B1-05-t">
+    <header class="where">
+      <span class="course">Class B · Markets, strategy, portfolio and risk</span>
+      <span class="module">B1 · Asset classes and return drivers</span>
+      <span class="lesson">Lesson 1 · What each asset pays you for</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: digital asset returns</span><span class="min">Card 5 · 10 min</span></p>
+    <h2 id="B1-05-t">Bitcoin's return is repricing, less new supply</h2>
+    <p class="predict"><b>Predict first.</b> Bitcoin's market value grew 7.5× from the end of 2017 to the end of 2025. Did its price grow more or less than that?</p>
+    <figure>
+      <svg viewBox="0 0 340 246" role="img" aria-label="End of 2017 to end of 2025: Bitcoin market value, supply and price, next to S&P 500 earnings, valuation and price">
+        <text class="lab" x="0" y="16">Bitcoin · market value</text>
+        <rect class="fill2" x="0.0" y="24" width="196.1" height="16" rx="3"/>
+        <text class="val" x="203.1" y="37">7.48×</text>
+        <text class="lab" x="0" y="57">Bitcoin · number of coins</text>
+        <rect class="fill2" x="0.0" y="65" width="31.2" height="16" rx="3"/>
+        <text class="val" x="38.2" y="78">1.19×</text>
+        <text class="lab" x="0" y="98">Bitcoin · price</text>
+        <rect class="fill" x="0.0" y="106" width="164.9" height="16" rx="3"/>
+        <text class="val" x="171.9" y="119">6.29×</text>
+        <text class="lab" x="0" y="139">S&amp;P 500 · earnings</text>
+        <rect class="fill2" x="0.0" y="147" width="56.4" height="16" rx="3"/>
+        <text class="val" x="63.4" y="160">2.15×</text>
+        <text class="lab" x="0" y="180">S&amp;P 500 · price ÷ earnings</text>
+        <rect class="fill2" x="0.0" y="188" width="31.5" height="16" rx="3"/>
+        <text class="val" x="38.5" y="201">1.20×</text>
+        <text class="lab" x="0" y="221">S&amp;P 500 · price</text>
+        <rect class="fill" x="0.0" y="229" width="67.4" height="16" rx="3"/>
+        <text class="val" x="74.4" y="242">2.57×</text>
+      </svg>
+      <figcaption>Growth from the end of 2017 to the end of 2025. Grey bars are the parts, coloured bars are the price they produce.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Bitcoin pays no coupon, dividend or earnings. Its return is the change in what the market will pay for the network, divided among a growing number of coins. On the map from card 1 it sits with gold and currencies.</p>
+    <h3>How it works</h3>
+    <p class="say">price = market value ÷ number of coins</p><p>Market value grew 7.48× while the supply grew from 16.77 million to 19.97 million coins, a factor of 1.19. So the price grew 7.48 ÷ 1.19 = 6.29×, from $13,921 to $87,517.</p>
+    <h3>Worked example</h3>
+    <p>Set the same eight years of the S&amp;P 500 next to it.</p><div class="scroll"><table><thead><tr><th></th><th class=n>Bitcoin</th><th class=n>S&amp;P 500</th></tr></thead><tbody><tr><td>Price</td><td class=n>6.29×</td><td class=n>2.57×</td></tr><tr><td>From growth in cash flow</td><td class=n>none</td><td class=n>2.15× earnings</td></tr><tr><td>From repricing</td><td class=n>7.48× value</td><td class=n>1.20× multiple</td></tr><tr><td>From new supply</td><td class=n>÷ 1.19</td><td class=n>not counted</td></tr></tbody></table></div><p>About 81% of the stock index's price gain traces to earnings growth. For Bitcoin that share is zero by construction. Its return was larger, and all of it came from the source that can reverse.</p>
+    <p class="mistake"><b>Common mistake.</b> Borrowing equity language such as "cheap" or "expensive" without a cash flow behind it. On-chain ratios such as MVRV compare price with what holders paid, which module B6 tests as a signal. They do not measure income.</p>
+    <p class="keep"><span>Keep this</span>With no cash flow, every return is a change in valuation.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0), market value and supply. <a href="https://github.com/datasets/s-and-p-500">Robert Shiller's S&amp;P 500 data</a> (monthly averages).</p>
+    <label class="done" for="done-B1-05"><input type="checkbox" id="done-B1-05"> I have read this card</label>
+    <p class="nextday"><a href="../../../../classes/C-ai-engineering/C01-reading-python/lessons/02-reading-tables-in-pandas.html">Next: Day 4 · C1 · Reading tables in pandas</a></p>
+  </article>
+  </section>
+</main>
+<nav class="bar" aria-label="Card navigation">
+  <button class="nav" id="prev">Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next</button>
+</nav>
+<script>
+(function(){
+var deck=document.getElementById('deck'),slides=[].slice.call(deck.children),count=document.getElementById('count'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),KEY='path-cards-read',read={};
+try{read=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function cid(s){return s.querySelector('.card').id}
+function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+function paint(){
+  var i=idx(),n=slides.filter(function(s){return read[cid(s)]}).length;
+  count.textContent='Card '+(i+1)+' of '+slides.length+' \u00b7 '+n+' read';
+  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);d.classList.toggle('read',!!read[cid(slides[j])])});
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+}
+slides.forEach(function(s,i){
+  var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Go to card '+(i+1));d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  var box=s.querySelector('.done input');
+  if(box){box.checked=!!read[cid(s)];box.addEventListener('change',function(){read[cid(s)]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}paint()})}
+});
+deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint)});
+prev.addEventListener('click',function(){go(idx()-1)});
+next.addEventListener('click',function(){go(idx()+1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+window.addEventListener('resize',paint);
+var h=location.hash.slice(1),t=h&&document.getElementById(h);
+if(t){var k=slides.indexOf(t.closest('.slide'));if(k>0)deck.scrollTo({left:k*deck.clientWidth})}
+paint();
+})();
+</script>
+</body>
+</html>

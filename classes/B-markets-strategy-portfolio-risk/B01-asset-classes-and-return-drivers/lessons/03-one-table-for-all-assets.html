@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9 · B1 · One table for all assets</title>
+<meta name="claude:search" content="Lesson cards that put US stocks, Treasuries, gold and Bitcoin on one table for 2014 to 2025: return, volatility and drawdown, return per unit of risk, correlations, how Bitcoin's correlation with stocks has changed, and why the start date decides the answer.">
+<meta name="path:lesson" content="B1-L3">
+<meta name="path:module" content="B1">
+<meta name="path:day" content="9">
+<meta name="path:title" content="One table for all assets">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one card per screen, swiped sideways like a deck. Chart first, then the point, the example and one line to keep. */
+:root{--bg:#f1f4f1;--surface:#ffffff;--ink:#17211d;--muted:#56645e;--line:#d2dad5;--a:#1c6c88;--b:#a2540e;--c:#6a4c93;--ok:#2e7d4f;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.a{--k:var(--a)}.b{--k:var(--b)}.c{--k:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{display:flex;align-items:baseline;gap:12px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.top{flex-wrap:wrap}
+.top h1{font:600 16px/1.2 var(--display);margin:0;order:2;flex:1 1 100%;min-width:0}
+.count{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;order:1;margin-left:auto}
+.home{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;order:0}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:16px 14px 24px}
+.card{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:16px 18px}
+.where{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.where span{display:block}
+.course{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.module{font:600 16px/1.3 var(--display);margin-top:4px}
+.lesson{font-size:13.5px;color:var(--muted);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px!important}
+.concept{font:500 12.5px var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:999px;padding:2px 10px}
+.min{font:500 12px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.scroll{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right}
+.card ol{margin:4px 0 8px;padding-left:22px}
+.card li{margin-bottom:5px}
+.say{font:400 13.5px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0 10px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .mistake{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:8px 12px;margin:14px 0 0;font-size:15.5px}
+.card .src{font-size:13px;color:var(--muted);margin:12px 0 0}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+.predict{background:color-mix(in srgb,var(--k) 10%,var(--surface));border-left:3px solid var(--k);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 14px;font-size:15.5px}
+figure{margin:0 0 14px}
+figure svg{display:block;width:100%;height:auto;max-width:430px;margin:0 auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+h3{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.card p{margin:0 0 8px}
+code{font-family:var(--mono);font-size:.9em}
+.card .keep{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 17px/1.35 var(--display)}
+.keep span{display:block;font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.done{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14.5px;color:var(--muted);cursor:pointer}
+.done input{width:19px;height:19px;accent-color:var(--ok);margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.nav{appearance:none;font:500 15px var(--body);color:inherit;background:none;border:1px solid var(--ink);border-radius:8px;padding:9px 0;width:96px;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dot{appearance:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--muted);padding:0;background:none;cursor:pointer}
+.dot.read{border-color:var(--ok)}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+.dot.read.on{background:var(--ok);border-color:var(--ok)}
+/* chart parts: use these classes inside any inline SVG */
+svg text{font-family:var(--body)}
+.cell{fill:var(--line)}.hit{fill:var(--k)}
+.lab{fill:var(--ink);font-size:13.5px;font-weight:500}.sub{fill:var(--muted);font-size:12px}
+.val{fill:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:500}
+.track{fill:var(--line)}.fill{fill:var(--k)}.ghost{fill:var(--muted);opacity:.45}
+.ref{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1}.line{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:var(--k);opacity:.14}.pt{fill:var(--k)}.pt2{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.fill2{fill:var(--muted);opacity:.7}.line2{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:var(--muted);stroke-width:1}.dotp{fill:var(--k);opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}
+/* code figures: a pre block with line numbers, marked lines and an output line */
+.code{font:400 12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;overflow-x:auto;white-space:pre;text-align:left}
+.code .ln{color:var(--muted);user-select:none}.code .cm{color:var(--muted)}.code .out{color:var(--k);font-weight:500}
+.code mark{background:color-mix(in srgb,var(--k) 20%,transparent);color:inherit;border-radius:3px}
+figure .scroll{margin:0}figure table{font-size:12.5px}figure td,figure th{padding:6px 5px}
+.card .nextday{margin:14px 0 0}.nextday a{display:block;text-align:center;border:1px solid var(--ink);border-radius:8px;padding:10px;font:500 15px var(--body);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../../../../index.html">All lessons</a>
+  <h1>Day 9 · B1 · One table for all assets</h1>
+  <span class="count" id="count">Card 1 of 5</span>
+</header>
+<main class="deck" id="deck" aria-label="Cards">
+  <section class="slide">
+  <article class="card b" id="B1-11" aria-labelledby="B1-11-t">
+    <header class="where">
+      <span class="course">Class B · Markets, strategy, portfolio and risk</span>
+      <span class="module">B1 · Asset classes and return drivers</span>
+      <span class="lesson">Lesson 3 · One table for all assets</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: return, volatility and drawdown</span><span class="min">Card 11 · 10 min</span></p>
+    <h2 id="B1-11-t">Put every asset on the same three numbers</h2>
+    <p class="predict"><b>Predict first.</b> From 2014 to 2025 Bitcoin returned 48% a year. About how many times more volatile than US stocks was it?</p>
+    <figure>
+      <svg viewBox="0 0 340 200" role="img" aria-label="Return against volatility for US stocks, Treasuries, gold and Bitcoin, 2014 to 2025">
+        <line class="grid" x1="40" y1="178.0" x2="332" y2="178.0"/><text class="sub end" x="35" y="182.0">0</text>
+        <line class="grid" x1="40" y1="118.7" x2="332" y2="118.7"/><text class="sub end" x="35" y="122.7">20%</text>
+        <line class="grid" x1="40" y1="59.4" x2="332" y2="59.4"/><text class="sub end" x="35" y="63.4">40%</text>
+        <circle class="pt" cx="89.5" cy="137.4" r="4.5"/>
+        <circle class="pt" cx="64.3" cy="173.0" r="4.5"/>
+        <circle class="pt" cx="86.7" cy="145.2" r="4.5"/>
+        <circle class="pt" cx="290.5" cy="35.0" r="4.5"/>
+        <text class="sub mid" x="123.4" y="194">20%</text>
+        <text class="sub mid" x="206.9" y="194">40%</text>
+        <text class="sub mid" x="290.3" y="194">60%</text>
+        <text class="sub" x="96.5" y="132.4">Stocks</text>
+        <text class="sub" x="71.3" y="177.0">Bonds</text>
+        <text class="sub" x="93.7" y="157.2">Gold</text>
+        <text class="sub end" x="282.5" y="39.0">Bitcoin</text>
+      </svg>
+      <figcaption>Across: yearly volatility. Up: compound return per year. Four assets, 2014 to 2025.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Asset classes become comparable once each is reduced to the same three numbers, measured on the same dates with the same sampling: compound return, volatility and the worst drawdown. This table is the first version of the module's lab.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>2014 to 2025</th><th class=n>Return</th><th class=n>Volatility</th><th class=n>Worst fall</th></tr></thead><tbody><tr><td>Stocks</td><td class=n>13.7%</td><td class=n>11.9%</td><td class=n>−19.3%</td></tr><tr><td>10-year Treasuries</td><td class=n>1.7%</td><td class=n>5.8%</td><td class=n>−25.2%</td></tr><tr><td>Gold</td><td class=n>11.1%</td><td class=n>11.2%</td><td class=n>−19.5%</td></tr><tr><td>Bitcoin</td><td class=n>48.2%</td><td class=n>60.1%</td><td class=n>−75.9%</td></tr></tbody></table></div><p>Bitcoin's return was 3.5 times that of stocks and its volatility 5.1 times. Treasuries had the lowest volatility and a deeper fall than stocks, because yields rose from under 1% to over 4%.</p>
+    <h3>Worked example</h3>
+    <p>The sampling changes the risk numbers. Shiller's stock prices are monthly averages, so every row above uses monthly averages. Here is Bitcoin measured three ways over the same years.</p><div class="scroll"><table><thead><tr><th>Bitcoin sampled as</th><th class=n>Volatility</th><th class=n>Worst fall</th></tr></thead><tbody><tr><td>Monthly average</td><td class=n>60.1%</td><td class=n>−75.9%</td></tr><tr><td>Month-end close</td><td class=n>68.8%</td><td class=n>−75.5%</td></tr><tr><td>Daily close</td><td class=n>68.5%</td><td class=n>−83.8%</td></tr></tbody></table></div><p>Averaging smooths the series and hides the extremes. The table is fair because all four rows are smoothed the same way, and the risk in every row is understated.</p>
+    <p class="mistake"><b>Common mistake.</b> Building the table from mixed sources, with Bitcoin on daily closes and stocks on monthly averages. The comparison then measures the sampling.</p>
+    <p class="keep"><span>Keep this</span>Same dates, same sampling, same three numbers for every row.</p>
+    <p class="src">Sources: <a href="https://github.com/datasets/s-and-p-500">Robert Shiller's S&amp;P 500 data</a> (monthly averages) for stocks and yields, <a href="https://github.com/datasets/gold-prices">monthly gold prices</a>, <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). All four series are monthly averages.</p>
+    <label class="done" for="done-B1-11"><input type="checkbox" id="done-B1-11"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card b" id="B1-12" aria-labelledby="B1-12-t">
+    <header class="where">
+      <span class="course">Class B · Markets, strategy, portfolio and risk</span>
+      <span class="module">B1 · Asset classes and return drivers</span>
+      <span class="lesson">Lesson 3 · One table for all assets</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: return per unit of risk</span><span class="min">Card 12 · 9 min</span></p>
+    <h2 id="B1-12-t">Rank by return per unit of risk and the order changes</h2>
+    <p class="predict"><b>Predict first.</b> Rank stocks, Treasuries, gold and Bitcoin by return divided by volatility for 2014 to 2025. Where does Bitcoin land?</p>
+    <figure>
+      <svg viewBox="0 0 340 184" role="img" aria-label="Return divided by volatility for US stocks, gold, Bitcoin and Treasuries, 2014 to 2025">
+        <text class="lab" x="0" y="16">Stocks</text>
+        <rect class="fill2" x="0.0" y="24" width="193.9" height="16" rx="3"/>
+        <text class="val" x="200.9" y="37">1.15</text>
+        <text class="lab" x="0" y="62">Gold</text>
+        <rect class="fill2" x="0.0" y="70" width="166.9" height="16" rx="3"/>
+        <text class="val" x="173.9" y="83">0.99</text>
+        <text class="lab" x="0" y="108">Bitcoin</text>
+        <rect class="fill" x="0.0" y="116" width="134.9" height="16" rx="3"/>
+        <text class="val" x="141.9" y="129">0.80</text>
+        <text class="lab" x="0" y="154">10-year Treasuries</text>
+        <rect class="fill2" x="0.0" y="162" width="48.9" height="16" rx="3"/>
+        <text class="val" x="55.9" y="175">0.29</text>
+      </svg>
+      <figcaption>Compound return divided by volatility, 2014 to 2025.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Bitcoin had by far the highest return and came third of four on return per unit of risk. Raw return rewards whoever took the most risk. The ratio asks what each unit of risk paid.</p>
+    <h3>How it works</h3>
+    <p class="say">ratio = compound return ÷ volatility</p><div class="scroll"><table><thead><tr><th>2014 to 2025</th><th class=n>Return</th><th class=n>Volatility</th><th class=n>Ratio</th></tr></thead><tbody><tr><td>Stocks</td><td class=n>13.7%</td><td class=n>11.9%</td><td class=n>1.15</td></tr><tr><td>Gold</td><td class=n>11.1%</td><td class=n>11.2%</td><td class=n>0.99</td></tr><tr><td>Bitcoin</td><td class=n>48.2%</td><td class=n>60.1%</td><td class=n>0.80</td></tr><tr><td>10-year Treasuries</td><td class=n>1.7%</td><td class=n>5.8%</td><td class=n>0.29</td></tr></tbody></table></div><p>This is a stripped-down Sharpe ratio. Module B2 adds the safe rate and shows where the ratio misleads for fat-tailed returns.</p>
+    <h3>Worked example</h3>
+    <p>The ratio matters because risk can be dialled with position size. Hold 20% in Bitcoin and the rest in cash.</p><ol><li>Volatility: 20% × 60.1% = 12.0%, about the same as stocks at 11.9%.</li><li>Return from the Bitcoin part: 20% × 48.2% = 9.6%, against 13.7% for stocks.</li><li>To close the gap, the cash would have had to earn 5.1% a year. The 10-year Treasury yield never ended a year above 4.4% in this period.</li></ol><p>At equal risk, stocks paid more. The simple scaling in step 2 ignores rebalancing, so treat it as an approximation.</p>
+    <p class="mistake"><b>Common mistake.</b> Ranking assets or strategies by raw return. Position size moves return and risk together, so the ranking mostly shows who was most exposed.</p>
+    <p class="keep"><span>Keep this</span>Size changes risk and return together. The ratio is what is left.</p>
+    <p class="src">Sources: <a href="https://github.com/datasets/s-and-p-500">Robert Shiller's S&amp;P 500 data</a> (monthly averages) for stocks and yields, <a href="https://github.com/datasets/gold-prices">monthly gold prices</a>, <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). All four series are monthly averages.</p>
+    <label class="done" for="done-B1-12"><input type="checkbox" id="done-B1-12"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card b" id="B1-13" aria-labelledby="B1-13-t">
+    <header class="where">
+      <span class="course">Class B · Markets, strategy, portfolio and risk</span>
+      <span class="module">B1 · Asset classes and return drivers</span>
+      <span class="lesson">Lesson 3 · One table for all assets</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: correlation</span><span class="min">Card 13 · 9 min</span></p>
+    <h2 id="B1-13-t">Correlation tells you whether assets fall together</h2>
+    <p class="predict"><b>Predict first.</b> Which pair moved together more from 2014 to 2025: Bitcoin and stocks, or Bitcoin and gold?</p>
+    <figure>
+      <svg viewBox="0 0 306 270" role="img" aria-label="Correlation of monthly returns between US stocks, Treasuries, gold and Bitcoin, 2014 to 2025">
+        <text class="sub mid" x="87" y="14">Stocks</text>
+        <text class="sub" x="0" y="55">Stocks</text>
+        <text class="sub mid" x="149" y="14">Bonds</text>
+        <text class="sub" x="0" y="117">Bonds</text>
+        <text class="sub mid" x="211" y="14">Gold</text>
+        <text class="sub" x="0" y="179">Gold</text>
+        <text class="sub mid" x="273" y="14">Bitcoin</text>
+        <text class="sub" x="0" y="241">Bitcoin</text>
+        <rect class="cell" x="58" y="22" width="58" height="58" rx="4"/><rect class="fill" style="opacity:0.85" x="58" y="22" width="58" height="58" rx="4"/>
+        <text class="val mid" x="87" y="56">1.00</text>
+        <rect class="cell" x="120" y="22" width="58" height="58" rx="4"/><rect class="fill2" style="opacity:0.06" x="120" y="22" width="58" height="58" rx="4"/>
+        <text class="val mid" x="149" y="56">−0.07</text>
+        <rect class="cell" x="182" y="22" width="58" height="58" rx="4"/><rect class="fill" style="opacity:0.08" x="182" y="22" width="58" height="58" rx="4"/>
+        <text class="val mid" x="211" y="56">0.09</text>
+        <rect class="cell" x="244" y="22" width="58" height="58" rx="4"/><rect class="fill" style="opacity:0.35" x="244" y="22" width="58" height="58" rx="4"/>
+        <text class="val mid" x="273" y="56">0.41</text>
+        <rect class="cell" x="58" y="84" width="58" height="58" rx="4"/><rect class="fill2" style="opacity:0.06" x="58" y="84" width="58" height="58" rx="4"/>
+        <text class="val mid" x="87" y="118">−0.07</text>
+        <rect class="cell" x="120" y="84" width="58" height="58" rx="4"/><rect class="fill" style="opacity:0.85" x="120" y="84" width="58" height="58" rx="4"/>
+        <text class="val mid" x="149" y="118">1.00</text>
+        <rect class="cell" x="182" y="84" width="58" height="58" rx="4"/><rect class="fill" style="opacity:0.31" x="182" y="84" width="58" height="58" rx="4"/>
+        <text class="val mid" x="211" y="118">0.37</text>
+        <rect class="cell" x="244" y="84" width="58" height="58" rx="4"/><rect class="fill2" style="opacity:0.08" x="244" y="84" width="58" height="58" rx="4"/>
+        <text class="val mid" x="273" y="118">−0.09</text>
+        <rect class="cell" x="58" y="146" width="58" height="58" rx="4"/><rect class="fill" style="opacity:0.08" x="58" y="146" width="58" height="58" rx="4"/>
+        <text class="val mid" x="87" y="180">0.09</text>
+        <rect class="cell" x="120" y="146" width="58" height="58" rx="4"/><rect class="fill" style="opacity:0.31" x="120" y="146" width="58" height="58" rx="4"/>
+        <text class="val mid" x="149" y="180">0.37</text>
+        <rect class="cell" x="182" y="146" width="58" height="58" rx="4"/><rect class="fill" style="opacity:0.85" x="182" y="146" width="58" height="58" rx="4"/>
+        <text class="val mid" x="211" y="180">1.00</text>
+        <rect class="cell" x="244" y="146" width="58" height="58" rx="4"/><rect class="fill2" style="opacity:0.03" x="244" y="146" width="58" height="58" rx="4"/>
+        <text class="val mid" x="273" y="180">−0.03</text>
+        <rect class="cell" x="58" y="208" width="58" height="58" rx="4"/><rect class="fill" style="opacity:0.35" x="58" y="208" width="58" height="58" rx="4"/>
+        <text class="val mid" x="87" y="242">0.41</text>
+        <rect class="cell" x="120" y="208" width="58" height="58" rx="4"/><rect class="fill2" style="opacity:0.08" x="120" y="208" width="58" height="58" rx="4"/>
+        <text class="val mid" x="149" y="242">−0.09</text>
+        <rect class="cell" x="182" y="208" width="58" height="58" rx="4"/><rect class="fill2" style="opacity:0.03" x="182" y="208" width="58" height="58" rx="4"/>
+        <text class="val mid" x="211" y="242">−0.03</text>
+        <rect class="cell" x="244" y="208" width="58" height="58" rx="4"/><rect class="fill" style="opacity:0.85" x="244" y="208" width="58" height="58" rx="4"/>
+        <text class="val mid" x="273" y="242">1.00</text>
+      </svg>
+      <figcaption>Correlation of monthly returns, 2014 to 2025. Darker means the pair moved together more.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Correlation runs from −1 to +1 and measures how closely two return series move together. Bitcoin's correlation with stocks was 0.41. With gold it was −0.03, which is no relationship at all. On monthly data the "digital gold" label does not show up.</p>
+    <h3>How it works</h3>
+    <p>Diversification comes from combining assets whose correlation is well below 1. The lower it is, the more their swings cancel.</p><div class="scroll"><table><thead><tr><th>Pair</th><th class=n>Correlation</th></tr></thead><tbody><tr><td>Bitcoin and stocks</td><td class=n>0.41</td></tr><tr><td>Bonds and gold</td><td class=n>0.37</td></tr><tr><td>Stocks and gold</td><td class=n>0.09</td></tr><tr><td>Bitcoin and gold</td><td class=n>−0.03</td></tr><tr><td>Stocks and bonds</td><td class=n>−0.07</td></tr><tr><td>Bitcoin and bonds</td><td class=n>−0.09</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>Take half stocks and half gold. Their volatilities were 11.9% and 11.2%, and their correlation 0.09.</p><p class="say">portfolio variance = w₁²σ₁² + w₂²σ₂² + 2·w₁·w₂·correlation·σ₁·σ₂</p><ol><li>Plain average of the two volatilities: 11.5%.</li><li>Volatility of the mix from the formula: 8.5%.</li><li>Risk removed by low correlation: 26% of it.</li></ol><p>Run the same sum with a correlation of 1 and nothing is removed.</p>
+    <p class="mistake"><b>Common mistake.</b> Taking a label for a correlation. "Safe haven", "digital gold" and "uncorrelated" are claims to measure on the dates you care about.</p>
+    <p class="keep"><span>Keep this</span>Diversification comes from low correlation, and correlation has to be measured.</p>
+    <p class="src">Sources: <a href="https://github.com/datasets/s-and-p-500">Robert Shiller's S&amp;P 500 data</a> (monthly averages) for stocks and yields, <a href="https://github.com/datasets/gold-prices">monthly gold prices</a>, <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). All four series are monthly averages.</p>
+    <label class="done" for="done-B1-13"><input type="checkbox" id="done-B1-13"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card b" id="B1-14" aria-labelledby="B1-14-t">
+    <header class="where">
+      <span class="course">Class B · Markets, strategy, portfolio and risk</span>
+      <span class="module">B1 · Asset classes and return drivers</span>
+      <span class="lesson">Lesson 3 · One table for all assets</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: changing correlation</span><span class="min">Card 14 · 9 min</span></p>
+    <h2 id="B1-14-t">Bitcoin's correlation with stocks has risen</h2>
+    <p class="predict"><b>Predict first.</b> Bitcoin's correlation with US stocks was 0.31 over 2014 to 2019. What was it over 2020 to 2025?</p>
+    <figure>
+      <svg viewBox="0 0 340 200" role="img" aria-label="Rolling 36-month correlation between Bitcoin and US stocks, from the end of 2016 to the end of 2025">
+        <line class="grid" x1="40" y1="178.0" x2="332" y2="178.0"/><text class="sub end" x="35" y="182.0">0</text>
+        <line class="grid" x1="40" y1="132.9" x2="332" y2="132.9"/><text class="sub end" x="35" y="136.9">0.2</text>
+        <line class="grid" x1="40" y1="87.7" x2="332" y2="87.7"/><text class="sub end" x="35" y="91.7">0.4</text>
+        <line class="grid" x1="40" y1="42.6" x2="332" y2="42.6"/><text class="sub end" x="35" y="46.6">0.6</text>
+        <polyline class="line" points="45.0,110.3 47.6,110.3 50.2,108.0 52.8,103.5 55.4,103.5 58.1,105.8 60.7,110.3 63.3,110.3 65.9,119.3 68.5,114.8 71.1,121.6 73.8,112.5 76.4,105.8 79.0,132.9 81.6,110.3 84.2,108.0 86.8,101.3 89.5,103.5 92.1,112.5 94.7,110.3 97.3,121.6 99.9,128.3 102.5,126.1 105.2,119.3 107.8,92.2 110.4,90.0 113.0,99.0 115.6,90.0 118.2,85.5 120.8,99.0 123.5,96.7 126.1,94.5 128.7,92.2 131.3,99.0 133.9,96.7 136.5,101.3 139.2,105.8 141.8,105.8 144.4,108.0 147.0,87.7 149.6,87.7 152.2,83.2 154.9,85.5 157.5,85.5 160.1,76.4 162.7,76.4 165.3,76.4 167.9,71.9 170.6,58.4 173.2,56.1 175.8,58.4 178.4,60.6 181.0,65.1 183.6,65.1 186.3,67.4 188.9,67.4 191.5,67.4 194.1,67.4 196.7,69.7 199.3,74.2 202.0,87.7 204.6,83.2 207.2,78.7 209.8,78.7 212.4,80.9 215.0,58.4 217.7,53.9 220.3,53.9 222.9,56.1 225.5,51.6 228.1,51.6 230.7,56.1 233.4,51.6 236.0,53.9 238.6,51.6 241.2,69.7 243.8,67.4 246.4,71.9 249.1,69.7 251.7,69.7 254.3,71.9 256.9,71.9 259.5,78.7 262.1,78.7 264.8,80.9 267.4,80.9 270.0,78.7 272.6,74.2 275.2,71.9 277.8,69.7 280.5,62.9 283.1,60.6 285.7,58.4 288.3,58.4 290.9,51.6 293.5,53.9 296.2,49.3 298.8,53.9 301.4,53.9 304.0,49.3 306.6,53.9 309.2,65.1 311.9,76.4 314.5,74.2 317.1,71.9 319.7,87.7 322.3,90.0 324.9,74.2 327.6,76.4"/>
+        <circle class="pt" cx="304.0" cy="49.3" r="4"/>
+        <circle class="pt2" cx="79.0" cy="132.9" r="3.5"/>
+        <text class="sub mid" x="77.7" y="194">2018</text>
+        <text class="sub mid" x="140.5" y="194">2020</text>
+        <text class="sub mid" x="203.3" y="194">2022</text>
+        <text class="sub mid" x="266.1" y="194">2024</text>
+        <text class="sub mid" x="304.0" y="41.3">0.57</text>
+        <text class="sub" x="87.0" y="140.9">0.20</text>
+      </svg>
+      <figcaption>Correlation between Bitcoin and US stocks over the previous 36 months, recalculated every month.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>A correlation belongs to the window it was measured on. Between Bitcoin and US stocks it was 0.31 in 2014 to 2019 and 0.53 in 2020 to 2025. A portfolio sized on the first number carried more equity-like risk than planned in the second period.</p>
+    <h3>How it works</h3>
+    <p>A rolling correlation uses only the most recent 36 months and moves forward one month at a time. Each point on the chart forgets what happened more than three years earlier.</p><div class="scroll"><table><thead><tr><th>Window ending</th><th class=n>Correlation</th></tr></thead><tbody><tr><td>December 2016</td><td class=n>0.30</td></tr><tr><td>January 2018, the low</td><td class=n>0.20</td></tr><tr><td>March 2025, the high</td><td class=n>0.57</td></tr><tr><td>December 2025</td><td class=n>0.45</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>Before reading a story into the line, check how precisely 36 months can measure a correlation. The standard error is roughly (1 − r²) ÷ √n.</p><ol><li>With r = 0.4 and n = 36: (1 − 0.16) ÷ 6 = 0.14.</li><li>For the gap between two such estimates: 0.14 × √2 = 0.20.</li><li>The gap between the low and the high: 0.57 − 0.20 = 0.37, or 1.9 standard errors.</li></ol><p>The rise is likely real and not beyond doubt. The smaller wiggles are well inside the noise. These cards do not test why it rose.</p>
+    <p class="mistake"><b>Common mistake.</b> Sizing a position today from a correlation averaged over a decade, or treating every turn in a rolling line as a regime change.</p>
+    <p class="keep"><span>Keep this</span>A correlation is an estimate for one window. Put a date on it.</p>
+    <p class="src">Sources: <a href="https://github.com/datasets/s-and-p-500">Robert Shiller's S&amp;P 500 data</a> (monthly averages) for stocks and yields, <a href="https://github.com/datasets/gold-prices">monthly gold prices</a>, <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). All four series are monthly averages.</p>
+    <label class="done" for="done-B1-14"><input type="checkbox" id="done-B1-14"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card b" id="B1-15" aria-labelledby="B1-15-t">
+    <header class="where">
+      <span class="course">Class B · Markets, strategy, portfolio and risk</span>
+      <span class="module">B1 · Asset classes and return drivers</span>
+      <span class="lesson">Lesson 3 · One table for all assets</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: period dependence</span><span class="min">Card 15 · 9 min</span></p>
+    <h2 id="B1-15-t">The start date decides the answer</h2>
+    <p class="predict"><b>Predict first.</b> To the end of 2025, Bitcoin's compound return was 48% a year from December 2013. What was it from November 2021?</p>
+    <figure>
+      <svg viewBox="0 0 340 200" role="img" aria-label="Compound yearly return to the end of 2025 for Bitcoin and US stocks from six different start dates">
+        <line class="grid" x1="40" y1="178.0" x2="332" y2="178.0"/><text class="sub end" x="35" y="182.0">0</text>
+        <line class="grid" x1="40" y1="126.1" x2="332" y2="126.1"/><text class="sub end" x="35" y="130.1">25%</text>
+        <line class="grid" x1="40" y1="74.2" x2="332" y2="74.2"/><text class="sub end" x="35" y="78.2">50%</text>
+        <line class="grid" x1="40" y1="22.4" x2="332" y2="22.4"/><text class="sub end" x="35" y="26.4">75%</text>
+        <rect class="fill" x="50.4" y="77.9" width="17.0" height="100.1"/>
+        <rect class="fill" x="97.5" y="31.4" width="17.0" height="146.6"/>
+        <rect class="fill" x="144.6" y="126.7" width="17.0" height="51.3"/>
+        <rect class="fill" x="191.7" y="58.3" width="17.0" height="119.7"/>
+        <rect class="fill" x="238.7" y="157.7" width="17.0" height="20.3"/>
+        <rect class="fill" x="285.8" y="24.9" width="17.0" height="153.1"/>
+        <rect class="fill2" x="69.2" y="149.6" width="17.0" height="28.4"/>
+        <rect class="fill2" x="116.3" y="147.4" width="17.0" height="30.6"/>
+        <rect class="fill2" x="163.4" y="148.2" width="17.0" height="29.8"/>
+        <rect class="fill2" x="210.5" y="143.0" width="17.0" height="35.0"/>
+        <rect class="fill2" x="257.6" y="154.2" width="17.0" height="23.8"/>
+        <rect class="fill2" x="304.7" y="131.8" width="17.0" height="46.2"/>
+        <text class="sub mid" x="68.3" y="194">2013</text>
+        <text class="sub mid" x="115.4" y="194">2015</text>
+        <text class="sub mid" x="162.5" y="194">2017</text>
+        <text class="sub mid" x="209.5" y="194">2018</text>
+        <text class="sub mid" x="256.6" y="194">2021</text>
+        <text class="sub mid" x="303.7" y="194">2022</text>
+      </svg>
+      <figcaption>Compound return per year to December 2025, by the year the count starts. Colour is Bitcoin, grey is US stocks.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>A compound return is fixed by two prices, the first and the last. Move the first and the answer moves with it. From November 2021 Bitcoin returned 9.8% a year, less than stocks at 11.5%. From December 2022 it returned 73.8%.</p>
+    <h3>How it works</h3>
+    <p class="say">compound return = (end price ÷ start price) ^ (1 ÷ years) − 1</p><p>Nothing between the two dates enters the formula. A start at a cycle low gives the highest figure available and a start at a cycle high gives the lowest.</p>
+    <h3>Worked example</h3>
+    <div class="scroll"><table><thead><tr><th>Start</th><th class=n>Bitcoin then</th><th class=n>Bitcoin a year</th><th class=n>Stocks a year</th></tr></thead><tbody><tr><td>December 2013</td><td class=n>$790</td><td class=n>48.2%</td><td class=n>13.7%</td></tr><tr><td>December 2015</td><td class=n>$424</td><td class=n>70.7%</td><td class=n>14.7%</td></tr><tr><td>December 2017</td><td class=n>$15,194</td><td class=n>24.7%</td><td class=n>14.3%</td></tr><tr><td>December 2018</td><td class=n>$3,666</td><td class=n>57.7%</td><td class=n>16.9%</td></tr><tr><td>November 2021</td><td class=n>$60,685</td><td class=n>9.8%</td><td class=n>11.5%</td></tr><tr><td>December 2022</td><td class=n>$16,937</td><td class=n>73.8%</td><td class=n>22.2%</td></tr></tbody></table></div><p>Bitcoin beat stocks from five of the six dates and trailed them from November 2021. Its figures range from 10% to 74% a year, while stocks stay between 11% and 22%. That spread is itself a risk measure.</p>
+    <p class="mistake"><b>Common mistake.</b> Charts that begin "since the 2022 low" or "since the 2021 high". Each one is true and each was chosen.</p>
+    <p class="keep"><span>Keep this</span>Show more than one start date, or say why you picked yours before you looked.</p>
+    <p class="src">Sources: <a href="https://github.com/datasets/s-and-p-500">Robert Shiller's S&amp;P 500 data</a> (monthly averages) for stocks and yields, <a href="https://github.com/datasets/gold-prices">monthly gold prices</a>, <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). All four series are monthly averages.</p>
+    <label class="done" for="done-B1-15"><input type="checkbox" id="done-B1-15"> I have read this card</label>
+    <p class="nextday"><a href="../../../../classes/C-ai-engineering/C01-reading-python/lessons/04-dates-joins-and-the-classic-bugs.html">Next: Day 10 · C1 · Dates, joins and the classic bugs</a></p>
+  </article>
+  </section>
+</main>
+<nav class="bar" aria-label="Card navigation">
+  <button class="nav" id="prev">Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next</button>
+</nav>
+<script>
+(function(){
+var deck=document.getElementById('deck'),slides=[].slice.call(deck.children),count=document.getElementById('count'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),KEY='path-cards-read',read={};
+try{read=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function cid(s){return s.querySelector('.card').id}
+function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+function paint(){
+  var i=idx(),n=slides.filter(function(s){return read[cid(s)]}).length;
+  count.textContent='Card '+(i+1)+' of '+slides.length+' \u00b7 '+n+' read';
+  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);d.classList.toggle('read',!!read[cid(slides[j])])});
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+}
+slides.forEach(function(s,i){
+  var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Go to card '+(i+1));d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  var box=s.querySelector('.done input');
+  if(box){box.checked=!!read[cid(s)];box.addEventListener('change',function(){read[cid(s)]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}paint()})}
+});
+deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint)});
+prev.addEventListener('click',function(){go(idx()-1)});
+next.addEventListener('click',function(){go(idx()+1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+window.addEventListener('resize',paint);
+var h=location.hash.slice(1),t=h&&document.getElementById(h);
+if(t){var k=slides.indexOf(t.closest('.slide'));if(k>0)deck.scrollTo({left:k*deck.clientWidth})}
+paint();
+})();
+</script>
+</body>
+</html>

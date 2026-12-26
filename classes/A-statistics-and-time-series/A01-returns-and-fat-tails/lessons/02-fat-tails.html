@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5 · A1 · Fat tails</title>
+<meta name="claude:search" content="Lesson cards on fat tails in Bitcoin returns: the histogram against a normal curve, how often 4-sigma days happen, how a few days carry most of the variance and most of the return, and how tails thin out over longer horizons. Each card has a chart and a worked example on Bitcoin daily prices from 2018 to 2025.">
+<meta name="path:lesson" content="A1-L2">
+<meta name="path:module" content="A1">
+<meta name="path:day" content="5">
+<meta name="path:title" content="Fat tails">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one card per screen, swiped sideways like a deck. Chart first, then the point, the example and one line to keep. */
+:root{--bg:#f1f4f1;--surface:#ffffff;--ink:#17211d;--muted:#56645e;--line:#d2dad5;--a:#1c6c88;--b:#a2540e;--c:#6a4c93;--ok:#2e7d4f;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.a{--k:var(--a)}.b{--k:var(--b)}.c{--k:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{display:flex;align-items:baseline;gap:12px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.top{flex-wrap:wrap}
+.top h1{font:600 16px/1.2 var(--display);margin:0;order:2;flex:1 1 100%;min-width:0}
+.count{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;order:1;margin-left:auto}
+.home{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;order:0}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:16px 14px 24px}
+.card{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:16px 18px}
+.where{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.where span{display:block}
+.course{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.module{font:600 16px/1.3 var(--display);margin-top:4px}
+.lesson{font-size:13.5px;color:var(--muted);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px!important}
+.concept{font:500 12.5px var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:999px;padding:2px 10px}
+.min{font:500 12px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.scroll{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right}
+.card ol{margin:4px 0 8px;padding-left:22px}
+.card li{margin-bottom:5px}
+.say{font:400 13.5px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0 10px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .mistake{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:8px 12px;margin:14px 0 0;font-size:15.5px}
+.card .src{font-size:13px;color:var(--muted);margin:12px 0 0}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+.predict{background:color-mix(in srgb,var(--k) 10%,var(--surface));border-left:3px solid var(--k);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 14px;font-size:15.5px}
+figure{margin:0 0 14px}
+figure svg{display:block;width:100%;height:auto;max-width:430px;margin:0 auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+h3{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.card p{margin:0 0 8px}
+code{font-family:var(--mono);font-size:.9em}
+.card .keep{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 17px/1.35 var(--display)}
+.keep span{display:block;font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.done{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14.5px;color:var(--muted);cursor:pointer}
+.done input{width:19px;height:19px;accent-color:var(--ok);margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.nav{appearance:none;font:500 15px var(--body);color:inherit;background:none;border:1px solid var(--ink);border-radius:8px;padding:9px 0;width:96px;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dot{appearance:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--muted);padding:0;background:none;cursor:pointer}
+.dot.read{border-color:var(--ok)}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+.dot.read.on{background:var(--ok);border-color:var(--ok)}
+/* chart parts: use these classes inside any inline SVG */
+svg text{font-family:var(--body)}
+.cell{fill:var(--line)}.hit{fill:var(--k)}
+.lab{fill:var(--ink);font-size:13.5px;font-weight:500}.sub{fill:var(--muted);font-size:12px}
+.val{fill:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:500}
+.track{fill:var(--line)}.fill{fill:var(--k)}.ghost{fill:var(--muted);opacity:.45}
+.ref{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1}.line{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:var(--k);opacity:.14}.pt{fill:var(--k)}.pt2{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.fill2{fill:var(--muted);opacity:.7}.line2{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:var(--muted);stroke-width:1}.dotp{fill:var(--k);opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}
+/* code figures: a pre block with line numbers, marked lines and an output line */
+.code{font:400 12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;overflow-x:auto;white-space:pre;text-align:left}
+.code .ln{color:var(--muted);user-select:none}.code .cm{color:var(--muted)}.code .out{color:var(--k);font-weight:500}
+.code mark{background:color-mix(in srgb,var(--k) 20%,transparent);color:inherit;border-radius:3px}
+figure .scroll{margin:0}figure table{font-size:12.5px}figure td,figure th{padding:6px 5px}
+.card .nextday{margin:14px 0 0}.nextday a{display:block;text-align:center;border:1px solid var(--ink);border-radius:8px;padding:10px;font:500 15px var(--body);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../../../../index.html">All lessons</a>
+  <h1>Day 5 · A1 · Fat tails</h1>
+  <span class="count" id="count">Card 1 of 5</span>
+</header>
+<main class="deck" id="deck" aria-label="Cards">
+  <section class="slide">
+  <article class="card a" id="A1-06" aria-labelledby="A1-06-t">
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A1 · Returns and fat tails</span>
+      <span class="lesson">Lesson 2 · Fat tails</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: the shape of returns</span><span class="min">Card 6 · 10 min</span></p>
+    <h2 id="A1-06-t">Most days are quiet and a few are enormous</h2>
+    <p class="predict"><b>Predict first.</b> A normal curve puts 68% of days within one standard deviation of the average. What share of Bitcoin's days fall there?</p>
+    <figure>
+      <svg viewBox="0 0 340 200" role="img" aria-label="Histogram of Bitcoin daily log returns from 2018 to 2025 in one percent bins, with a normal curve of the same mean and volatility">
+        <line class="grid" x1="40" y1="178.0" x2="332" y2="178.0"/><text class="sub end" x="35" y="182.0">0</text>
+        <line class="grid" x1="40" y1="124.5" x2="332" y2="124.5"/><text class="sub end" x="35" y="128.5">200</text>
+        <line class="grid" x1="40" y1="70.9" x2="332" y2="70.9"/><text class="sub end" x="35" y="74.9">400</text>
+        <line class="grid" x1="40" y1="17.4" x2="332" y2="17.4"/><text class="sub end" x="35" y="21.4">600</text>
+        <rect class="fill" x="40.8" y="177.2" width="8.2" height="0.8"/>
+        <rect class="fill" x="50.5" y="177.7" width="8.2" height="0.6"/>
+        <rect class="fill" x="60.2" y="177.7" width="8.2" height="0.6"/>
+        <rect class="fill" x="70.0" y="175.3" width="8.2" height="2.7"/>
+        <rect class="fill" x="79.7" y="174.3" width="8.2" height="3.7"/>
+        <rect class="fill" x="89.4" y="175.1" width="8.2" height="2.9"/>
+        <rect class="fill" x="99.2" y="174.5" width="8.2" height="3.5"/>
+        <rect class="fill" x="108.9" y="173.7" width="8.2" height="4.3"/>
+        <rect class="fill" x="118.6" y="167.6" width="8.2" height="10.4"/>
+        <rect class="fill" x="128.4" y="164.3" width="8.2" height="13.7"/>
+        <rect class="fill" x="138.1" y="156.6" width="8.2" height="21.4"/>
+        <rect class="fill" x="147.8" y="144.5" width="8.2" height="33.5"/>
+        <rect class="fill" x="157.6" y="129.5" width="8.2" height="48.5"/>
+        <rect class="fill" x="167.3" y="96.6" width="8.2" height="81.4"/>
+        <rect class="fill" x="177.0" y="30.7" width="8.2" height="147.3"/>
+        <rect class="fill" x="186.8" y="24.3" width="8.2" height="153.7"/>
+        <rect class="fill" x="196.5" y="85.4" width="8.2" height="92.6"/>
+        <rect class="fill" x="206.2" y="122.3" width="8.2" height="55.7"/>
+        <rect class="fill" x="216.0" y="142.7" width="8.2" height="35.3"/>
+        <rect class="fill" x="225.7" y="151.8" width="8.2" height="26.2"/>
+        <rect class="fill" x="235.4" y="167.3" width="8.2" height="10.7"/>
+        <rect class="fill" x="245.2" y="170.2" width="8.2" height="7.8"/>
+        <rect class="fill" x="254.9" y="169.4" width="8.2" height="8.6"/>
+        <rect class="fill" x="264.6" y="174.8" width="8.2" height="3.2"/>
+        <rect class="fill" x="274.4" y="172.6" width="8.2" height="5.4"/>
+        <rect class="fill" x="284.1" y="174.8" width="8.2" height="3.2"/>
+        <rect class="fill" x="293.8" y="177.2" width="8.2" height="0.8"/>
+        <rect class="fill" x="303.6" y="176.4" width="8.2" height="1.6"/>
+        <rect class="fill" x="313.3" y="177.7" width="8.2" height="0.6"/>
+        <rect class="fill" x="323.0" y="177.2" width="8.2" height="0.8"/>
+        <polyline class="line2" points="44.9,178.0 54.6,178.0 64.3,177.9 74.1,177.7 83.8,177.1 93.5,176.0 103.3,173.7 113.0,169.6 122.7,163.0 132.5,153.1 142.2,140.1 151.9,124.9 161.7,109.5 171.4,96.7 181.1,89.2 190.9,88.7 200.6,95.4 210.3,107.7 220.1,122.9 229.8,138.3 239.5,151.7 249.3,161.9 259.0,169.0 268.7,173.3 278.5,175.8 288.2,177.0 297.9,177.6 307.7,177.9 317.4,177.9 327.1,178.0"/>
+        <text class="sub mid" x="88.7" y="194">−10%</text>
+        <text class="sub mid" x="137.3" y="194">−5%</text>
+        <text class="sub mid" x="186.0" y="194">0</text>
+        <text class="sub mid" x="234.7" y="194">+5%</text>
+        <text class="sub mid" x="283.3" y="194">+10%</text>
+      </svg>
+      <figcaption>Bitcoin daily log returns, 2018 to 2025, in 1% bins. The dashed line is a normal curve with the same mean and volatility.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Set Bitcoin's daily returns against a normal curve with the same volatility. Bitcoin has more quiet days in the middle, fewer medium days on the shoulders and far more extreme days at the edges. That shape is what "fat tails" means.</p>
+    <h3>How it works</h3>
+    <p>One standard deviation is 3.46% a day. Count the days in each zone and compare with what the normal curve expects.</p><div class="scroll"><table><thead><tr><th>Zone</th><th class=n>Bitcoin</th><th class=n>Normal curve</th></tr></thead><tbody><tr><td>Within 1% of zero</td><td class=n>1,124 days</td><td class=n>665 days</td></tr><tr><td>Within 1 standard deviation</td><td class=n>78.5%</td><td class=n>68.3%</td></tr><tr><td>Beyond 3 standard deviations</td><td class=n>57 days</td><td class=n>8 days</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>The chart stops at 15% either side. Outside it sit 5 days below −15% and 2 days above +15%.</p><div class="scroll"><table><thead><tr><th></th><th>Date</th><th class=n>Return</th></tr></thead><tbody><tr><td>Worst day</td><td>12 March 2020</td><td class=n>−37.5%</td></tr><tr><td>Best day</td><td>2 April 2019</td><td class=n>+18.5%</td></tr></tbody></table></div><p>The worst day is twice the size of the best. Skewness measures that lean, and here it is −0.96. A symmetric curve scores 0, and a negative score means the left tail is the longer one.</p>
+    <p class="mistake"><b>Common mistake.</b> Describing Bitcoin by its volatility alone. Two return series can share one volatility and have very different tails.</p>
+    <p class="keep"><span>Keep this</span>One volatility number can hide very different shapes. Look at the histogram.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://seeing-theory.brown.edu/">Seeing Theory</a>, chapter 3, for the normal curve.</p>
+    <label class="done" for="done-A1-06"><input type="checkbox" id="done-A1-06"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card a" id="A1-07" aria-labelledby="A1-07-t">
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A1 · Returns and fat tails</span>
+      <span class="lesson">Lesson 2 · Fat tails</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: sigma events</span><span class="min">Card 7 · 10 min</span></p>
+    <h2 id="A1-07-t">The normal curve expects a 4-sigma day once in 43 years</h2>
+    <p class="predict"><b>Predict first.</b> Under a normal curve a daily move beyond 4 standard deviations comes about once in 43 years. How many did Bitcoin have in the 8 years from 2018 to 2025?</p>
+    <figure>
+      <svg viewBox="0 0 340 246" role="img" aria-label="Days beyond 2, 3 and 4 standard deviations: the normal curve against Bitcoin">
+        <text class="lab" x="0" y="16">Beyond 2 sd · normal curve expects</text>
+        <rect class="fill2" x="0.0" y="24" width="186.8" height="16" rx="3"/>
+        <text class="val" x="193.8" y="37">133 days</text>
+        <text class="lab" x="0" y="57">Beyond 2 sd · Bitcoin had</text>
+        <rect class="fill" x="0.0" y="65" width="236.0" height="16" rx="3"/>
+        <text class="val" x="243.0" y="78">168 days</text>
+        <text class="lab" x="0" y="98">Beyond 3 sd · normal curve expects</text>
+        <rect class="fill2" x="0.0" y="106" width="11.1" height="16" rx="3"/>
+        <text class="val" x="18.1" y="119">8 days</text>
+        <text class="lab" x="0" y="139">Beyond 3 sd · Bitcoin had</text>
+        <rect class="fill" x="0.0" y="147" width="80.1" height="16" rx="3"/>
+        <text class="val" x="87.1" y="160">57 days</text>
+        <text class="lab" x="0" y="180">Beyond 4 sd · normal curve expects</text>
+        <rect class="fill2" x="0.0" y="188" width="1.0" height="16" rx="3"/>
+        <text class="val" x="7.3" y="201">0.19 days</text>
+        <text class="lab" x="0" y="221">Beyond 4 sd · Bitcoin had</text>
+        <rect class="fill" x="0.0" y="229" width="18.3" height="16" rx="3"/>
+        <text class="val" x="25.3" y="242">13 days</text>
+      </svg>
+      <figcaption>Number of days beyond 2, 3 and 4 standard deviations (sd) in 2,922 days. Grey is the normal curve's forecast, colour is what happened.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Bitcoin had 13 days beyond 4 standard deviations where a normal curve expects 0.19. Any risk number built on the normal curve, such as a "99.9% worst case", understates what Bitcoin does more than once a year.</p>
+    <h3>How it works</h3>
+    <p class="say">sigmas = (return − average return) ÷ standard deviation</p><p>With a standard deviation of 3.46%, a 4-sigma day is a move of about 13.8%. The normal curve gives such a day a chance of 0.0063%. Multiply by 2,922 days and you expect 0.19 of them.</p>
+    <h3>Worked example</h3>
+    <p>The five largest, of which four were falls.</p><div class="scroll"><table><thead><tr><th>Date</th><th class=n>Return</th><th class=n>Sigmas</th></tr></thead><tbody><tr><td>12 March 2020</td><td class=n>−37.5%</td><td class=n>−13.6</td></tr><tr><td>5 February 2018</td><td class=n>−17.0%</td><td class=n>−5.4</td></tr><tr><td>13 June 2022</td><td class=n>−16.8%</td><td class=n>−5.3</td></tr><tr><td>16 January 2018</td><td class=n>−15.9%</td><td class=n>−5.0</td></tr><tr><td>2 April 2019</td><td class=n>+18.5%</td><td class=n>4.9</td></tr></tbody></table></div><p>Of the 13 days, 8 were down and 5 were up. Four of them went beyond 5 sigmas, which the normal curve expects once in about 4,779 years.</p>
+    <p class="mistake"><b>Common mistake.</b> Calling 12 March 2020 a "13.6-sigma event" as if that measured how rare it was. The number measures how badly the normal curve fits.</p>
+    <p class="keep"><span>Keep this</span>When a model calls a day impossible and the day happens, the model is wrong.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0).</p>
+    <label class="done" for="done-A1-07"><input type="checkbox" id="done-A1-07"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card a" id="A1-08" aria-labelledby="A1-08-t">
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A1 · Returns and fat tails</span>
+      <span class="lesson">Lesson 2 · Fat tails</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: kurtosis</span><span class="min">Card 8 · 9 min</span></p>
+    <h2 id="A1-08-t">One percent of the days make a fifth of the risk</h2>
+    <p class="predict"><b>Predict first.</b> The 29 largest days are 1% of all days from 2018 to 2025. What share of Bitcoin's total variance did they produce?</p>
+    <figure>
+      <svg viewBox="0 0 340 92" role="img" aria-label="Share of total variance produced by the largest one percent of days: normal curve against Bitcoin">
+        <text class="lab" x="0" y="16">Normal curve</text>
+        <rect class="fill2" x="0.0" y="24" width="66.5" height="16" rx="3"/>
+        <text class="val" x="73.5" y="37">8.4%</text>
+        <text class="lab" x="0" y="62">Bitcoin</text>
+        <rect class="fill" x="0.0" y="70" width="173.4" height="16" rx="3"/>
+        <text class="val" x="180.4" y="83">22.0%</text>
+      </svg>
+      <figcaption>Share of total variance that came from the largest 1% of days (29 of 2,922).</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Variance is built from squared returns, so large days count for much more than their number. In Bitcoin the largest 1% of days produced 22% of all the variance. Under a normal curve they would produce 8.4%.</p>
+    <h3>How it works</h3>
+    <p>Square every daily return, add them up, and ask how much of the total each day contributed. Kurtosis is the summary statistic for this: it averages the fourth power of returns, which weights the extremes even more heavily.</p><div class="scroll"><table><thead><tr><th></th><th class=n>Excess kurtosis</th></tr></thead><tbody><tr><td>Normal curve</td><td class=n>0</td></tr><tr><td>Bitcoin daily returns</td><td class=n>14.7</td></tr></tbody></table></div><p>"Excess" means the normal curve's own value of 3 has been subtracted, so anything above 0 has fatter tails than normal.</p>
+    <h3>Worked example</h3>
+    <p>Take the single worst day, 12 March 2020, with a log return of −47.1%.</p><div class="scroll"><table><thead><tr><th>Step</th><th class=n>Value</th></tr></thead><tbody><tr><td>Its squared return</td><td class=n>0.2214</td></tr><tr><td>Sum of all 2,922 squared returns</td><td class=n>3.490</td></tr><tr><td>Share from that one day</td><td class=n>6.3%</td></tr></tbody></table></div><p>One day in 2,922 carried 6.3% of eight years of variance. A volatility estimate from a window that contains such a day is mostly a record of that day.</p>
+    <p class="mistake"><b>Common mistake.</b> Reading a volatility figure as a steady property of the asset. Ask which few days are inside the window that produced it.</p>
+    <p class="keep"><span>Keep this</span>Volatility is set by the few largest days.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0).</p>
+    <label class="done" for="done-A1-08"><input type="checkbox" id="done-A1-08"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card a" id="A1-09" aria-labelledby="A1-09-t">
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A1 · Returns and fat tails</span>
+      <span class="lesson">Lesson 2 · Fat tails</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: concentration of returns</span><span class="min">Card 9 · 9 min</span></p>
+    <h2 id="A1-09-t">Ten days made most of eight years</h2>
+    <p class="predict"><b>Predict first.</b> Bitcoin grew 6.3× from 2018 to 2025. Take out its 10 best days. What is left?</p>
+    <figure>
+      <svg viewBox="0 0 340 184" role="img" aria-label="Growth of one dollar in Bitcoin from 2018 to 2025: held throughout, without the 10 best days, without the 10 worst days, and without both">
+        <text class="lab" x="0" y="16">Bought and held</text>
+        <rect class="fill" x="0.0" y="24" width="29.7" height="16" rx="3"/>
+        <text class="val" x="36.7" y="37">6.3×</text>
+        <text class="lab" x="0" y="62">Missed the 10 best days</text>
+        <rect class="fill2" x="0.0" y="70" width="7.3" height="16" rx="3"/>
+        <text class="val" x="14.3" y="83">1.5×</text>
+        <text class="lab" x="0" y="108">Missed the 10 worst days</text>
+        <rect class="fill2" x="0.0" y="116" width="193.7" height="16" rx="3"/>
+        <text class="val" x="200.7" y="129">41.0×</text>
+        <text class="lab" x="0" y="154">Missed both sets</text>
+        <rect class="fill2" x="0.0" y="162" width="47.5" height="16" rx="3"/>
+        <text class="val" x="54.5" y="175">10.1×</text>
+      </svg>
+      <figcaption>Growth of $1 in Bitcoin, 2018 to 2025, with and without its 10 best and 10 worst days out of 2,922.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Remove 10 days out of 2,922 and the eight-year result changes from 6.3× to 1.5×. Remove the 10 worst instead and it becomes 41×. The outcome of the whole period hangs on a third of one percent of the days.</p>
+    <h3>How it works</h3>
+    <p>Returns multiply. Taking out a +18% day divides the final value by 1.18, and the 10 best days together are worth a factor of 4.1.</p><div class="scroll"><table><thead><tr><th>Best days</th><th class=n>Return</th><th>Worst days</th><th class=n>Return</th></tr></thead><tbody><tr><td>2 April 2019</td><td class=n>+18.5%</td><td>12 March 2020</td><td class=n>−37.5%</td></tr><tr><td>8 February 2021</td><td class=n>+18.3%</td><td>5 February 2018</td><td class=n>−17.0%</td></tr><tr><td>25 October 2019</td><td class=n>+16.1%</td><td>13 June 2022</td><td class=n>−16.8%</td></tr></tbody></table></div><p>The best and worst days sit close together: 4 of the 10 best days came within 30 days of one of the 10 worst. A rule that steps aside in turmoil tends to miss both.</p>
+    <h3>Worked example</h3>
+    <p>Missing both sets leaves 10.1×, more than holding. The 10 worst days were larger than the 10 best, so avoiding turmoil altogether would have paid in this sample.</p><p>That is a statement about 20 days. A timing rule tested on this window is really being tested on whether it was in or out on those 20 days, which is far too few to tell skill from luck.</p>
+    <p class="mistake"><b>Common mistake.</b> Quoting "miss the 10 best days and you lose most of the gain" on its own. The same arithmetic on the 10 worst days points the other way, and nobody can pick either set in advance.</p>
+    <p class="keep"><span>Keep this</span>A handful of days decides the outcome. Check how much a result depends on them.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0).</p>
+    <label class="done" for="done-A1-09"><input type="checkbox" id="done-A1-09"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card a" id="A1-10" aria-labelledby="A1-10-t">
+    <header class="where">
+      <span class="course">Class A · Statistics and time series</span>
+      <span class="module">A1 · Returns and fat tails</span>
+      <span class="lesson">Lesson 2 · Fat tails</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: time aggregation</span><span class="min">Card 10 · 9 min</span></p>
+    <h2 id="A1-10-t">Tails thin out as the horizon grows</h2>
+    <p class="predict"><b>Predict first.</b> Daily Bitcoin returns have an excess kurtosis of 14.7, and a normal curve has 0. What is it for monthly returns?</p>
+    <figure>
+      <svg viewBox="0 0 340 184" role="img" aria-label="Excess kurtosis of Bitcoin returns at daily, weekly and monthly horizons, 2018 to 2025">
+        <text class="lab" x="0" y="16">Daily returns</text>
+        <rect class="fill" x="0.0" y="24" width="204.5" height="16" rx="3"/>
+        <text class="val" x="211.5" y="37">14.7</text>
+        <text class="lab" x="0" y="62">Weekly returns</text>
+        <rect class="fill" x="0.0" y="70" width="30.4" height="16" rx="3"/>
+        <text class="val" x="37.4" y="83">2.2</text>
+        <text class="lab" x="0" y="108">Monthly returns</text>
+        <rect class="fill" x="0.0" y="116" width="1.8" height="16" rx="3"/>
+        <text class="val" x="8.8" y="129">0.1</text>
+        <text class="lab" x="0" y="154">Normal curve</text>
+        <rect class="fill2" x="0.0" y="162" width="1.0" height="16" rx="3"/>
+        <text class="val" x="7.0" y="175">0</text>
+      </svg>
+      <figcaption>Excess kurtosis of Bitcoin log returns by horizon, 2018 to 2025. Zero is the normal curve.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Add up enough separate days and their extremes partly cancel. Weekly returns have thinner tails than daily ones, and monthly returns come close to a normal curve on this window. Module A3 explains why, under the name central limit theorem.</p>
+    <h3>How it works</h3>
+    <p>A monthly return is the sum of about 30 daily log returns. One wild day is a large share of a day and a small share of a month.</p><div class="scroll"><table><thead><tr><th>Horizon</th><th class=n>Returns</th><th class=n>Excess kurtosis</th><th class=n>Skewness</th></tr></thead><tbody><tr><td>Daily</td><td class=n>2,922</td><td class=n>14.73</td><td class=n>−0.96</td></tr><tr><td>Weekly</td><td class=n>417</td><td class=n>2.19</td><td class=n>−0.57</td></tr><tr><td>Monthly</td><td class=n>96</td><td class=n>0.13</td><td class=n>−0.15</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>Now look at the sample sizes. The monthly figure rests on 96 months. Start the window in 2013 instead of 2018 and the same statistic changes sharply.</p><div class="scroll"><table><thead><tr><th>Window</th><th class=n>Months</th><th class=n>Monthly excess kurtosis</th></tr></thead><tbody><tr><td>2018 to 2025</td><td class=n>96</td><td class=n>0.13</td></tr><tr><td>2013 to 2025</td><td class=n>156</td><td class=n>10.09</td></tr></tbody></table></div><p>Tail statistics need far more data than averages, and a longer horizon leaves you with fewer data points. Both effects are true at once.</p>
+    <p class="mistake"><b>Common mistake.</b> Declaring monthly Bitcoin returns "normal" on the strength of 96 months, or setting a monthly risk limit from daily tail statistics.</p>
+    <p class="keep"><span>Keep this</span>Longer horizons have thinner tails, and fewer data points to prove it.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0).</p>
+    <label class="done" for="done-A1-10"><input type="checkbox" id="done-A1-10"> I have read this card</label>
+    <p class="nextday"><a href="../../../../classes/B-markets-strategy-portfolio-risk/B01-asset-classes-and-return-drivers/lessons/02-rates-and-risk-premia.html">Next: Day 6 · B1 · Rates and risk premia</a></p>
+  </article>
+  </section>
+</main>
+<nav class="bar" aria-label="Card navigation">
+  <button class="nav" id="prev">Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next</button>
+</nav>
+<script>
+(function(){
+var deck=document.getElementById('deck'),slides=[].slice.call(deck.children),count=document.getElementById('count'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),KEY='path-cards-read',read={};
+try{read=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function cid(s){return s.querySelector('.card').id}
+function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+function paint(){
+  var i=idx(),n=slides.filter(function(s){return read[cid(s)]}).length;
+  count.textContent='Card '+(i+1)+' of '+slides.length+' \u00b7 '+n+' read';
+  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);d.classList.toggle('read',!!read[cid(slides[j])])});
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+}
+slides.forEach(function(s,i){
+  var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Go to card '+(i+1));d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  var box=s.querySelector('.done input');
+  if(box){box.checked=!!read[cid(s)];box.addEventListener('change',function(){read[cid(s)]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}paint()})}
+});
+deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint)});
+prev.addEventListener('click',function(){go(idx()-1)});
+next.addEventListener('click',function(){go(idx()+1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+window.addEventListener('resize',paint);
+var h=location.hash.slice(1),t=h&&document.getElementById(h);
+if(t){var k=slides.indexOf(t.closest('.slide'));if(k>0)deck.scrollTo({left:k*deck.clientWidth})}
+paint();
+})();
+</script>
+</body>
+</html>

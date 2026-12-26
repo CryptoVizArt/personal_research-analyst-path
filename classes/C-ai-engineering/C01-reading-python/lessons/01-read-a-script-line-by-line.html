@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 · C1 · Read a script line by line</title>
+<meta name="claude:search" content="Lesson cards on reading Python without writing it: tracing a script line by line, what the equals sign does, why types matter, how list positions and slices work, and how to read a method call. Every example runs on Bitcoin closing prices from the first week of January 2024.">
+<meta name="path:lesson" content="C1-L1">
+<meta name="path:module" content="C1">
+<meta name="path:day" content="1">
+<meta name="path:title" content="Read a script line by line">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one card per screen, swiped sideways like a deck. Chart first, then the point, the example and one line to keep. */
+:root{--bg:#f1f4f1;--surface:#ffffff;--ink:#17211d;--muted:#56645e;--line:#d2dad5;--a:#1c6c88;--b:#a2540e;--c:#6a4c93;--ok:#2e7d4f;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.a{--k:var(--a)}.b{--k:var(--b)}.c{--k:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{display:flex;align-items:baseline;gap:12px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.top{flex-wrap:wrap}
+.top h1{font:600 16px/1.2 var(--display);margin:0;order:2;flex:1 1 100%;min-width:0}
+.count{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;order:1;margin-left:auto}
+.home{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;order:0}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:16px 14px 24px}
+.card{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:16px 18px}
+.where{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.where span{display:block}
+.course{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.module{font:600 16px/1.3 var(--display);margin-top:4px}
+.lesson{font-size:13.5px;color:var(--muted);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px!important}
+.concept{font:500 12.5px var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:999px;padding:2px 10px}
+.min{font:500 12px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.scroll{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right}
+.card ol{margin:4px 0 8px;padding-left:22px}
+.card li{margin-bottom:5px}
+.say{font:400 13.5px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0 10px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .mistake{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:8px 12px;margin:14px 0 0;font-size:15.5px}
+.card .src{font-size:13px;color:var(--muted);margin:12px 0 0}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+.predict{background:color-mix(in srgb,var(--k) 10%,var(--surface));border-left:3px solid var(--k);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 14px;font-size:15.5px}
+figure{margin:0 0 14px}
+figure svg{display:block;width:100%;height:auto;max-width:430px;margin:0 auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+h3{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.card p{margin:0 0 8px}
+code{font-family:var(--mono);font-size:.9em}
+.card .keep{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 17px/1.35 var(--display)}
+.keep span{display:block;font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.done{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14.5px;color:var(--muted);cursor:pointer}
+.done input{width:19px;height:19px;accent-color:var(--ok);margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.nav{appearance:none;font:500 15px var(--body);color:inherit;background:none;border:1px solid var(--ink);border-radius:8px;padding:9px 0;width:96px;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dot{appearance:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--muted);padding:0;background:none;cursor:pointer}
+.dot.read{border-color:var(--ok)}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+.dot.read.on{background:var(--ok);border-color:var(--ok)}
+/* chart parts: use these classes inside any inline SVG */
+svg text{font-family:var(--body)}
+.cell{fill:var(--line)}.hit{fill:var(--k)}
+.lab{fill:var(--ink);font-size:13.5px;font-weight:500}.sub{fill:var(--muted);font-size:12px}
+.val{fill:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:500}
+.track{fill:var(--line)}.fill{fill:var(--k)}.ghost{fill:var(--muted);opacity:.45}
+.ref{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1}.line{fill:none;stroke:var(--k);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.band{fill:var(--k);opacity:.14}.pt{fill:var(--k)}.pt2{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.fill2{fill:var(--muted);opacity:.7}.line2{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 3}.axis{stroke:var(--muted);stroke-width:1}.dotp{fill:var(--k);opacity:.7}
+.mid{text-anchor:middle}.end{text-anchor:end}
+/* code figures: a pre block with line numbers, marked lines and an output line */
+.code{font:400 12.5px/1.65 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;overflow-x:auto;white-space:pre;text-align:left}
+.code .ln{color:var(--muted);user-select:none}.code .cm{color:var(--muted)}.code .out{color:var(--k);font-weight:500}
+.code mark{background:color-mix(in srgb,var(--k) 20%,transparent);color:inherit;border-radius:3px}
+figure .scroll{margin:0}figure table{font-size:12.5px}figure td,figure th{padding:6px 5px}
+.card .nextday{margin:14px 0 0}.nextday a{display:block;text-align:center;border:1px solid var(--ink);border-radius:8px;padding:10px;font:500 15px var(--body);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../../../../index.html">All lessons</a>
+  <h1>Day 1 · C1 · Read a script line by line</h1>
+  <span class="count" id="count">Card 1 of 5</span>
+</header>
+<main class="deck" id="deck" aria-label="Cards">
+  <section class="slide">
+  <article class="card c" id="C1-01" aria-labelledby="C1-01-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 1 · Read a script line by line</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: tracing</span><span class="min">Card 1 · 9 min</span></p>
+    <h2 id="C1-01-t">A script runs top to bottom, one line at a time</h2>
+    <p class="predict"><b>Predict first.</b> The list holds Bitcoin's closes on 1, 2 and 3 January 2024. What does this script print?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  closes = [44049, 44941, 42774]
+<span class="ln"> 2</span>  first = closes[0]
+<span class="ln"> 3</span>  last = closes[2]
+<span class="ln"> 4</span>  change = last / first - 1
+<span class="ln"> 5</span>  print(round(change, 4))</pre>
+      <figcaption>Five lines of Python. Each line finishes before the next one starts.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>You can read any script by tracing it: go down one line at a time and write what each name holds after that line. Code that looks dense turns into a short table of values. This is the skill the whole module trains.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>Line</th><th>What it does</th><th>After the line</th></tr></thead><tbody><tr><td>1</td><td>stores three closes in a list</td><td><code>closes</code> holds 3 numbers</td></tr><tr><td>2</td><td>takes item 0 of the list</td><td><code>first</code> is 44,049</td></tr><tr><td>3</td><td>takes item 2 of the list</td><td><code>last</code> is 42,774</td></tr><tr><td>4</td><td>divides, then subtracts 1</td><td><code>change</code> is −0.02895</td></tr><tr><td>5</td><td>rounds to 4 places and prints</td><td>−0.0289</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>The script prints −0.0289. In words: Bitcoin closed at $44,049 on 1 January 2024 and at $42,774 on 3 January, a fall of 2.9%.</p><p>Now change one character. If line 3 read <code>closes[1]</code>, <code>last</code> would be 44,941 and the script would print 0.0203, a gain of 2.0%. The output moved from a loss to a gain because of one index. A trace shows you where.</p>
+    <p class="mistake"><b>Common mistake.</b> Reading code the way you read prose, skimming for the gist. The gist of a script is the value of each name, and skimming does not give you that.</p>
+    <p class="keep"><span>Keep this</span>After each line, say what every name holds.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://docs.python.org/3/tutorial/introduction.html">Python tutorial, an informal introduction</a>.</p>
+    <label class="done" for="done-C1-01"><input type="checkbox" id="done-C1-01"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-02" aria-labelledby="C1-02-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 1 · Read a script line by line</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: assignment</span><span class="min">Card 2 · 9 min</span></p>
+    <h2 id="C1-02-t">A name is a label stuck on a value</h2>
+    <p class="predict"><b>Predict first.</b> What does line 4 print?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  price = 44049
+<span class="ln"> 2</span>  start = price
+<span class="ln"> 3</span>  price = 44941
+<span class="ln"> 4</span>  print(start, price)</pre>
+      <figcaption>Four lines. The name price is used twice.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>The <code>=</code> sign stores. Python works out the right-hand side first and then sticks the name on the left onto the result. Line 2 gives <code>start</code> the value 44,049. When line 3 moves <code>price</code> to a new value, <code>start</code> stays where it was, so line 4 prints 44049 44941.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>You see</th><th>It means</th></tr></thead><tbody><tr><td><code>price = 44049</code></td><td>store 44049 under the name price</td></tr><tr><td><code>price == 44049</code></td><td>ask whether price equals 44049, giving True or False</td></tr><tr><td><code>price = price * 1.02</code></td><td>work out the right side with the old value, then store the result</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>The same rule produces a common bug with units. Bitcoin returned +2.02% on 2 January 2024.</p><pre class="code"><span class="ln"> 1</span>  ret = 0.0202    <span class="cm">  # a fraction</span>
+<span class="ln"> 2</span>  ret = ret * 100 <span class="cm">  # percent now</span>
+<span class="ln"> 3</span>  <span class="cm"># ... forty lines later ...</span>
+<span class="ln"> 4</span>  print(f"{ret:.1%}")
+<span class="out">    202.0%</span></pre><p>The last line formats a fraction as a percentage. By then <code>ret</code> already holds 2.02, so a 2.0% day is reported as 202.0%. Every line is valid. The name changed meaning on line 2.</p>
+    <p class="mistake"><b>Common mistake.</b> Reading <code>=</code> as "equals", and assuming a name still means what it meant when you first saw it.</p>
+    <p class="keep"><span>Keep this</span>The = sign stores and == compares. Check where a name last changed.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://docs.python.org/3/tutorial/introduction.html">Python tutorial, an informal introduction</a>.</p>
+    <label class="done" for="done-C1-02"><input type="checkbox" id="done-C1-02"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-03" aria-labelledby="C1-03-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 1 · Read a script line by line</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: types</span><span class="min">Card 3 · 9 min</span></p>
+    <h2 id="C1-03-t">The type decides what an operation does</h2>
+    <p class="predict"><b>Predict first.</b> Line 1 stores a number and line 2 stores text. What does line 4 print?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  a = 44049.47
+<span class="ln"> 2</span>  b = "44049.47"
+<span class="ln"> 3</span>  print(a * 2)
+<span class="ln"> 4</span>  print(b * 2)</pre>
+      <figcaption>The same characters stored as a number and as text.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Every value has a type, and the type decides what <code>*</code>, <code>+</code> and <code>&lt;</code> do. Doubling the number gives 88098.94. Doubling the text repeats it: 44049.4744049.47. Python raises no error, because both are legal.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>Type</th><th>Example</th><th>In market code</th></tr></thead><tbody><tr><td><code>int</code></td><td>365</td><td>counts and positions</td></tr><tr><td><code>float</code></td><td>0.0202</td><td>prices and returns</td></tr><tr><td><code>str</code></td><td>"2024-01-02"</td><td>labels, and anything not yet parsed</td></tr><tr><td><code>bool</code></td><td>True</td><td>the result of a comparison</td></tr></tbody></table></div><p><code>type(b)</code> tells you which one you have. For a table, <code>df.dtypes</code> lists the type of every column.</p>
+    <h3>Worked example</h3>
+    <p>Prices exported with thousands separators arrive as text. Compare two of them.</p><pre class="code"><span class="ln"> 1</span>  prices = ["9800", "44049"]
+<span class="ln"> 2</span>  print(max(prices))
+<span class="out">    9800</span></pre><p>Text is compared character by character, and "9" comes after "4". So the "highest price" is 9800. A sort, a maximum or a filter on such a column gives wrong answers without any warning.</p><p>The Coin Metrics file has one such column: <code>time</code> loads as text. Card 16 shows what that breaks.</p>
+    <p class="mistake"><b>Common mistake.</b> Assuming a column that looks numeric is numeric. One stray comma or blank turns the whole column into text.</p>
+    <p class="keep"><span>Keep this</span>Check the type before you trust the arithmetic.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://docs.python.org/3/tutorial/introduction.html">Python tutorial, an informal introduction</a>.</p>
+    <label class="done" for="done-C1-03"><input type="checkbox" id="done-C1-03"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-04" aria-labelledby="C1-04-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 1 · Read a script line by line</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: positions and slices</span><span class="min">Card 4 · 9 min</span></p>
+    <h2 id="C1-04-t">A list keeps order, and counting starts at zero</h2>
+    <p class="predict"><b>Predict first.</b> <code>closes</code> holds the seven closes of 1 to 7 January 2024. How many values does <code>closes[1:3]</code> return?</p>
+    <figure>
+      <svg viewBox="0 0 322 76" role="img" aria-label="Seven boxes holding the daily closes of 1 to 7 January 2024, numbered 0 to 6 from the left and minus 7 to minus 1 from the right">
+        <rect class="cell" style="opacity:1" x="1" y="20" width="42" height="34" rx="4"/>
+        <text class="val mid" style="font-size:11.5px" x="22" y="42">44.0k</text>
+        <text class="sub mid" x="22" y="13">0</text>
+        <text class="sub mid" x="22" y="70">−7</text>
+        <rect class="hit" style="opacity:0.35" x="47" y="20" width="42" height="34" rx="4"/>
+        <text class="val mid" style="font-size:11.5px" x="68" y="42">44.9k</text>
+        <text class="sub mid" x="68" y="13">1</text>
+        <text class="sub mid" x="68" y="70">−6</text>
+        <rect class="hit" style="opacity:0.35" x="93" y="20" width="42" height="34" rx="4"/>
+        <text class="val mid" style="font-size:11.5px" x="114" y="42">42.8k</text>
+        <text class="sub mid" x="114" y="13">2</text>
+        <text class="sub mid" x="114" y="70">−5</text>
+        <rect class="cell" style="opacity:1" x="139" y="20" width="42" height="34" rx="4"/>
+        <text class="val mid" style="font-size:11.5px" x="160" y="42">44.3k</text>
+        <text class="sub mid" x="160" y="13">3</text>
+        <text class="sub mid" x="160" y="70">−4</text>
+        <rect class="cell" style="opacity:1" x="185" y="20" width="42" height="34" rx="4"/>
+        <text class="val mid" style="font-size:11.5px" x="206" y="42">44.1k</text>
+        <text class="sub mid" x="206" y="13">4</text>
+        <text class="sub mid" x="206" y="70">−3</text>
+        <rect class="cell" style="opacity:1" x="231" y="20" width="42" height="34" rx="4"/>
+        <text class="val mid" style="font-size:11.5px" x="252" y="42">43.9k</text>
+        <text class="sub mid" x="252" y="13">5</text>
+        <text class="sub mid" x="252" y="70">−2</text>
+        <rect class="cell" style="opacity:1" x="277" y="20" width="42" height="34" rx="4"/>
+        <text class="val mid" style="font-size:11.5px" x="298" y="42">43.8k</text>
+        <text class="sub mid" x="298" y="13">6</text>
+        <text class="sub mid" x="298" y="70">−1</text>
+      </svg>
+      <figcaption>The list closes, in thousands of dollars. Positions count from 0 on the left and from −1 on the right. The shaded boxes are closes[1:3].</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>A list is a row of values in a fixed order. The first sits at position 0. A slice <code>[start:stop]</code> runs from start up to stop and leaves stop out, so <code>closes[1:3]</code> returns two values.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>You see</th><th>It returns</th></tr></thead><tbody><tr><td><code>closes[0]</code></td><td>44,049, the first</td></tr><tr><td><code>closes[-1]</code></td><td>43,844, the last</td></tr><tr><td><code>closes[1:3]</code></td><td>[44941, 42774]</td></tr><tr><td><code>closes[:3]</code></td><td>the first three</td></tr><tr><td><code>closes[-3:]</code></td><td>the last three</td></tr><tr><td><code>len(closes)</code></td><td>7</td></tr></tbody></table></div>
+    <h3>Worked example</h3>
+    <p>Two scripts report the change over the week.</p><div class="scroll"><table><thead><tr><th>Code</th><th>Compares</th><th class=n>Result</th></tr></thead><tbody><tr><td><code>closes[-1] / closes[0] - 1</code></td><td>7 January with 1 January</td><td class=n>−0.47%</td></tr><tr><td><code>w = closes[0:6]</code><br><code>w[-1] / w[0] - 1</code></td><td>6 January with 1 January</td><td class=n>−0.30%</td></tr></tbody></table></div><p>The second script meant "days 0 to 6" and dropped the last day, because the stop is left out. Both results look reasonable. Only the count of values gives the slip away.</p>
+    <p class="mistake"><b>Common mistake.</b> Writing or reading <code>[0:6]</code> as seven items. It is six.</p>
+    <p class="keep"><span>Keep this</span>Positions start at zero, and a slice leaves the stop out.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://docs.python.org/3/tutorial/introduction.html">Python tutorial, an informal introduction</a>.</p>
+    <label class="done" for="done-C1-04"><input type="checkbox" id="done-C1-04"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C1-05" aria-labelledby="C1-05-t">
+    <header class="where">
+      <span class="course">Class C · AI engineering</span>
+      <span class="module">C1 · Reading Python</span>
+      <span class="lesson">Lesson 1 · Read a script line by line</span>
+    </header>
+    <p class="tags"><span class="concept">Concept: functions and methods</span><span class="min">Card 5 · 10 min</span></p>
+    <h2 id="C1-05-t">A dot calls a tool that belongs to the value</h2>
+    <p class="predict"><b>Predict first.</b> <code>returns</code> holds four values. What is the first one?</p>
+    <figure>
+      <pre class="code"><span class="ln"> 1</span>  import pandas as pd
+<span class="ln"> 2</span>  closes = pd.Series([44049, 44941,
+<span class="ln"> 3</span>                      42774, 44251])
+<span class="ln"> 4</span>  returns = closes.pct_change()
+<span class="ln"> 5</span>  print(returns.round(4).tolist())</pre>
+      <figcaption>Four closes go in. The dots on lines 4 and 5 each call a tool on the value to their left.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Most of a data script is calls. <code>len(closes)</code> hands a value to a function. <code>closes.pct_change()</code> asks the value to run one of its own tools, called a method. The parentheses make the call happen, and whatever comes back is used by the next step.</p>
+    <h3>How it works</h3>
+    <div class="scroll"><table><thead><tr><th>You see</th><th>Read it as</th></tr></thead><tbody><tr><td><code>import pandas as pd</code></td><td>load the pandas toolbox and call it pd</td></tr><tr><td><code>pd.Series([...])</code></td><td>build a labelled column from a list</td></tr><tr><td><code>closes.pct_change()</code></td><td>each value ÷ the one before, minus 1</td></tr><tr><td><code>.round(4)</code></td><td>round every value to 4 places</td></tr><tr><td><code>.tolist()</code></td><td>turn the column back into a plain list</td></tr></tbody></table></div><p>A chain is read left to right. Each step works on what the previous step returned.</p>
+    <h3>Worked example</h3>
+    <p>The script prints <code>[nan, 0.0203, -0.0482, 0.0345]</code>.</p><div class="scroll"><table><thead><tr><th>Position</th><th>Calculation</th><th class=n>Return</th></tr></thead><tbody><tr><td>0</td><td>no earlier close</td><td class=n>nan</td></tr><tr><td>1</td><td>44,941 ÷ 44,049 − 1</td><td class=n>+2.03%</td></tr><tr><td>2</td><td>42,774 ÷ 44,941 − 1</td><td class=n>−4.82%</td></tr><tr><td>3</td><td>44,251 ÷ 42,774 − 1</td><td class=n>+3.45%</td></tr></tbody></table></div><p>The first value is <code>nan</code>, pandas' mark for an empty cell, because the first close has nothing before it. Four prices make three returns.</p>
+    <p class="mistake"><b>Common mistake.</b> Missing the parentheses. <code>closes.mean</code> without them returns the tool itself, and the script carries on with something that is not a number.</p>
+    <p class="keep"><span>Keep this</span>Read a chain left to right, and know what each step hands on.</p>
+    <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a>.</p>
+    <label class="done" for="done-C1-05"><input type="checkbox" id="done-C1-05"> I have read this card</label>
+    <p class="nextday"><a href="../../../../classes/A-statistics-and-time-series/A01-returns-and-fat-tails/lessons/01-from-prices-to-returns.html">Next: Day 2 · A1 · From prices to returns</a></p>
+  </article>
+  </section>
+</main>
+<nav class="bar" aria-label="Card navigation">
+  <button class="nav" id="prev">Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next</button>
+</nav>
+<script>
+(function(){
+var deck=document.getElementById('deck'),slides=[].slice.call(deck.children),count=document.getElementById('count'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),KEY='path-cards-read',read={};
+try{read=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function cid(s){return s.querySelector('.card').id}
+function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+function paint(){
+  var i=idx(),n=slides.filter(function(s){return read[cid(s)]}).length;
+  count.textContent='Card '+(i+1)+' of '+slides.length+' \u00b7 '+n+' read';
+  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);d.classList.toggle('read',!!read[cid(slides[j])])});
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+}
+slides.forEach(function(s,i){
+  var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Go to card '+(i+1));d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  var box=s.querySelector('.done input');
+  if(box){box.checked=!!read[cid(s)];box.addEventListener('change',function(){read[cid(s)]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}paint()})}
+});
+deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint)});
+prev.addEventListener('click',function(){go(idx()-1)});
+next.addEventListener('click',function(){go(idx()+1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+window.addEventListener('resize',paint);
+var h=location.hash.slice(1),t=h&&document.getElementById(h);
+if(t){var k=slides.indexOf(t.closest('.slide'));if(k>0)deck.scrollTo({left:k*deck.clientWidth})}
+paint();
+})();
+</script>
+</body>
+</html>
