@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample lesson cards</title>
+<meta name="claude:search" content="A sample lesson of three short learning cards on multiple testing, sizing a Bitcoin position by risk, and working with AI coding agents. Swipe or use the Back and Next buttons to move between cards. Each card opens with a chart, states one point, gives one real example and ends with a line to keep. A flashcard-style lesson deck for a phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one card per screen, swiped sideways like a deck. Chart first, then the point, the example and one line to keep. */
+:root{--bg:#f1f4f1;--surface:#ffffff;--ink:#17211d;--muted:#56645e;--line:#d2dad5;--a:#1c6c88;--b:#a2540e;--c:#6a4c93;--ok:#2e7d4f;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--ok:#6cc48d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.a{--k:var(--a)}.b{--k:var(--b)}.c{--k:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top{display:flex;align-items:baseline;gap:12px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.top h1{font:600 16px/1.2 var(--display);margin:0;flex:1;min-width:0}
+.count{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:16px 14px 24px}
+.card{max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:16px 18px}
+.meta{display:flex;justify-content:space-between;gap:12px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--k);margin:0 0 8px}
+.meta .min{color:var(--muted)}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+.predict{background:color-mix(in srgb,var(--k) 10%,var(--surface));border-left:3px solid var(--k);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 14px;font-size:15.5px}
+figure{margin:0 0 14px}
+figure svg{display:block;width:100%;height:auto;max-width:430px;margin:0 auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+h3{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.card p{margin:0 0 8px}
+.card .keep{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 17px/1.35 var(--display)}
+.keep span{display:block;font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.done{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14.5px;color:var(--muted);cursor:pointer}
+.done input{width:19px;height:19px;accent-color:var(--ok);margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.nav{appearance:none;font:500 15px var(--body);color:inherit;background:none;border:1px solid var(--ink);border-radius:8px;padding:9px 0;width:96px;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dot{appearance:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--muted);padding:0;background:none;cursor:pointer}
+.dot.read{border-color:var(--ok)}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+.dot.read.on{background:var(--ok);border-color:var(--ok)}
+/* chart parts: use these classes inside any inline SVG */
+svg text{font-family:var(--body)}
+.cell{fill:var(--line)}.hit{fill:var(--k)}
+.lab{fill:var(--ink);font-size:13.5px;font-weight:500}.sub{fill:var(--muted);font-size:12px}
+.val{fill:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:500}
+.track{fill:var(--line)}.fill{fill:var(--k)}.ghost{fill:var(--muted);opacity:.45}
+.ref{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:4 3}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Sample lesson · one card from each class</h1>
+  <span class="count" id="count">Card 1 of 3</span>
+</header>
+<main class="deck" id="deck" aria-label="Cards">
+  <section class="slide">
+  <article class="card a" id="A4-03" aria-labelledby="A4-03-t">
+    <p class="meta"><span>A4 · card 3</span><span class="min">7 min</span></p>
+    <h2 id="A4-03-t">One hundred random signals give you about five winners</h2>
+    <p class="predict"><b>Predict first.</b> You test 100 signals that are pure noise. How many pass a 5% significance test?</p>
+    <figure>
+      <svg viewBox="0 0 316 316" role="img" aria-label="A grid of 100 squares with 5 highlighted">
+        <rect class="cell" x="0" y="0" width="28" height="28" rx="4"/><rect class="cell" x="32" y="0" width="28" height="28" rx="4"/><rect class="cell" x="64" y="0" width="28" height="28" rx="4"/><rect class="cell" x="96" y="0" width="28" height="28" rx="4"/><rect class="cell" x="128" y="0" width="28" height="28" rx="4"/><rect class="cell" x="160" y="0" width="28" height="28" rx="4"/><rect class="cell" x="192" y="0" width="28" height="28" rx="4"/><rect class="cell" x="224" y="0" width="28" height="28" rx="4"/><rect class="cell" x="256" y="0" width="28" height="28" rx="4"/><rect class="cell" x="288" y="0" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="32" width="28" height="28" rx="4"/><rect class="cell" x="32" y="32" width="28" height="28" rx="4"/><rect class="cell" x="64" y="32" width="28" height="28" rx="4"/><rect class="hit" x="96" y="32" width="28" height="28" rx="4"/><rect class="cell" x="128" y="32" width="28" height="28" rx="4"/><rect class="cell" x="160" y="32" width="28" height="28" rx="4"/><rect class="cell" x="192" y="32" width="28" height="28" rx="4"/><rect class="cell" x="224" y="32" width="28" height="28" rx="4"/><rect class="cell" x="256" y="32" width="28" height="28" rx="4"/><rect class="cell" x="288" y="32" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="64" width="28" height="28" rx="4"/><rect class="cell" x="32" y="64" width="28" height="28" rx="4"/><rect class="cell" x="64" y="64" width="28" height="28" rx="4"/><rect class="cell" x="96" y="64" width="28" height="28" rx="4"/><rect class="cell" x="128" y="64" width="28" height="28" rx="4"/><rect class="cell" x="160" y="64" width="28" height="28" rx="4"/><rect class="cell" x="192" y="64" width="28" height="28" rx="4"/><rect class="cell" x="224" y="64" width="28" height="28" rx="4"/><rect class="hit" x="256" y="64" width="28" height="28" rx="4"/><rect class="cell" x="288" y="64" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="96" width="28" height="28" rx="4"/><rect class="cell" x="32" y="96" width="28" height="28" rx="4"/><rect class="cell" x="64" y="96" width="28" height="28" rx="4"/><rect class="cell" x="96" y="96" width="28" height="28" rx="4"/><rect class="cell" x="128" y="96" width="28" height="28" rx="4"/><rect class="cell" x="160" y="96" width="28" height="28" rx="4"/><rect class="cell" x="192" y="96" width="28" height="28" rx="4"/><rect class="cell" x="224" y="96" width="28" height="28" rx="4"/><rect class="cell" x="256" y="96" width="28" height="28" rx="4"/><rect class="cell" x="288" y="96" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="128" width="28" height="28" rx="4"/><rect class="hit" x="32" y="128" width="28" height="28" rx="4"/><rect class="cell" x="64" y="128" width="28" height="28" rx="4"/><rect class="cell" x="96" y="128" width="28" height="28" rx="4"/><rect class="cell" x="128" y="128" width="28" height="28" rx="4"/><rect class="cell" x="160" y="128" width="28" height="28" rx="4"/><rect class="cell" x="192" y="128" width="28" height="28" rx="4"/><rect class="cell" x="224" y="128" width="28" height="28" rx="4"/><rect class="cell" x="256" y="128" width="28" height="28" rx="4"/><rect class="cell" x="288" y="128" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="160" width="28" height="28" rx="4"/><rect class="cell" x="32" y="160" width="28" height="28" rx="4"/><rect class="cell" x="64" y="160" width="28" height="28" rx="4"/><rect class="cell" x="96" y="160" width="28" height="28" rx="4"/><rect class="cell" x="128" y="160" width="28" height="28" rx="4"/><rect class="cell" x="160" y="160" width="28" height="28" rx="4"/><rect class="cell" x="192" y="160" width="28" height="28" rx="4"/><rect class="cell" x="224" y="160" width="28" height="28" rx="4"/><rect class="cell" x="256" y="160" width="28" height="28" rx="4"/><rect class="cell" x="288" y="160" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="192" width="28" height="28" rx="4"/><rect class="cell" x="32" y="192" width="28" height="28" rx="4"/><rect class="cell" x="64" y="192" width="28" height="28" rx="4"/><rect class="cell" x="96" y="192" width="28" height="28" rx="4"/><rect class="cell" x="128" y="192" width="28" height="28" rx="4"/><rect class="cell" x="160" y="192" width="28" height="28" rx="4"/><rect class="hit" x="192" y="192" width="28" height="28" rx="4"/><rect class="cell" x="224" y="192" width="28" height="28" rx="4"/><rect class="cell" x="256" y="192" width="28" height="28" rx="4"/><rect class="cell" x="288" y="192" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="224" width="28" height="28" rx="4"/><rect class="cell" x="32" y="224" width="28" height="28" rx="4"/><rect class="cell" x="64" y="224" width="28" height="28" rx="4"/><rect class="cell" x="96" y="224" width="28" height="28" rx="4"/><rect class="cell" x="128" y="224" width="28" height="28" rx="4"/><rect class="cell" x="160" y="224" width="28" height="28" rx="4"/><rect class="cell" x="192" y="224" width="28" height="28" rx="4"/><rect class="cell" x="224" y="224" width="28" height="28" rx="4"/><rect class="cell" x="256" y="224" width="28" height="28" rx="4"/><rect class="cell" x="288" y="224" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="256" width="28" height="28" rx="4"/><rect class="cell" x="32" y="256" width="28" height="28" rx="4"/><rect class="cell" x="64" y="256" width="28" height="28" rx="4"/><rect class="cell" x="96" y="256" width="28" height="28" rx="4"/><rect class="cell" x="128" y="256" width="28" height="28" rx="4"/><rect class="cell" x="160" y="256" width="28" height="28" rx="4"/><rect class="cell" x="192" y="256" width="28" height="28" rx="4"/><rect class="cell" x="224" y="256" width="28" height="28" rx="4"/><rect class="cell" x="256" y="256" width="28" height="28" rx="4"/><rect class="cell" x="288" y="256" width="28" height="28" rx="4"/>
+        <rect class="cell" x="0" y="288" width="28" height="28" rx="4"/><rect class="cell" x="32" y="288" width="28" height="28" rx="4"/><rect class="hit" x="64" y="288" width="28" height="28" rx="4"/><rect class="cell" x="96" y="288" width="28" height="28" rx="4"/><rect class="cell" x="128" y="288" width="28" height="28" rx="4"/><rect class="cell" x="160" y="288" width="28" height="28" rx="4"/><rect class="cell" x="192" y="288" width="28" height="28" rx="4"/><rect class="cell" x="224" y="288" width="28" height="28" rx="4"/><rect class="cell" x="256" y="288" width="28" height="28" rx="4"/><rect class="cell" x="288" y="288" width="28" height="28" rx="4"/>
+      </svg>
+      <figcaption>100 signals with no edge, each tested at the 5% level. The coloured ones look significant.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>A 5% test lets one useless signal in twenty through. Test 100 useless signals and about five will pass. Passing says little until you know how many were tried.</p>
+    <h3>Example</h3>
+    <p>A desk screens 100 on-chain metrics against next-week returns and reports the five that pass. If none had any edge, the report would look the same.</p>
+    <p class="keep"><span>Keep this</span>Ask how many were tested before you look at the ones that won.</p>
+    <label class="done" for="done-A4-03"><input type="checkbox" id="done-A4-03"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card b" id="B9-02" aria-labelledby="B9-02-t">
+    <p class="meta"><span>B9 · card 2</span><span class="min">6 min</span></p>
+    <h2 id="B9-02-t">A small Bitcoin sleeve takes a large share of the risk</h2>
+    <figure>
+      <svg viewBox="0 0 340 232" role="img" aria-label="Share of portfolio risk for a 1, 2 and 4 percent Bitcoin weight">
+        <text class="lab" x="0" y="18">1% in Bitcoin</text>
+        <rect class="ghost" x="0" y="26" width="16" height="7" rx="2"/><text class="sub" x="24" y="33">weight 1%</text>
+        <rect class="fill" x="0" y="38" width="31" height="16" rx="3"/><text class="val" x="39" y="51">2% of risk</text>
+        <text class="lab" x="0" y="80">2% in Bitcoin</text>
+        <rect class="ghost" x="0" y="88" width="31" height="7" rx="2"/><text class="sub" x="39" y="95">weight 2%</text>
+        <rect class="fill" x="0" y="100" width="78" height="16" rx="3"/><text class="val" x="86" y="113">5% of risk</text>
+        <text class="lab" x="0" y="142">4% in Bitcoin</text>
+        <rect class="ghost" x="0" y="150" width="62" height="7" rx="2"/><text class="sub" x="70" y="157">weight 4%</text>
+        <rect class="fill" x="0" y="162" width="217" height="16" rx="3"/><text class="val" x="225" y="175">14% of risk</text>
+        <text class="lab" x="0" y="204">For comparison: an average Magnificent Seven stock</text>
+        <rect class="ghost" x="0" y="212" width="62" height="16" rx="3"/><text class="val" x="70" y="225">4% of risk</text>
+      </svg>
+      <figcaption>A Bitcoin sleeve inside a 60/40 portfolio. Grey is its weight, colour is its share of the risk.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Size the sleeve by the risk it adds, not by the money it takes. A 2% position can carry more than twice its weight in risk.</p>
+    <h3>Example</h3>
+    <p>BlackRock measured this on weekly returns from May 2012 to July 2024. A 2% sleeve carried about 5% of the portfolio's risk, close to the 4% of an average Magnificent Seven stock. Source: <a href="https://www.blackrock.com/institutions/en-us/insights/thought-leadership/portfolio-design/sizing-bitcoin-in-portfolios">BlackRock, Sizing bitcoin in portfolios</a>.</p>
+    <p class="keep"><span>Keep this</span>Ask what share of the risk, never what share of the money.</p>
+    <label class="done" for="done-B9-02"><input type="checkbox" id="done-B9-02"> I have read this card</label>
+  </article>
+  </section>
+  <section class="slide">
+  <article class="card c" id="C2-04" aria-labelledby="C2-04-t">
+    <p class="meta"><span>C2 · card 4</span><span class="min">6 min</span></p>
+    <h2 id="C2-04-t">Ask the agent why, and you keep the skill</h2>
+    <figure>
+      <svg viewBox="0 0 340 168" role="img" aria-label="Comprehension scores: 67 percent by hand, 65 percent or more asking AI why, 50 percent delegating">
+        <text class="lab" x="0" y="16">Wrote the code by hand</text>
+        <rect class="track" x="0" y="24" width="215" height="16" rx="3"/><rect class="fill" x="0" y="24" width="144" height="16" rx="3"/><text class="val" x="223" y="37">67%</text>
+        <text class="lab" x="0" y="72">Used AI and asked it why</text>
+        <rect class="track" x="0" y="80" width="215" height="16" rx="3"/><rect class="fill" x="0" y="80" width="140" height="16" rx="3"/><text class="val" x="223" y="93">65% or more</text>
+        <text class="lab" x="0" y="128">Handed the work to AI</text>
+        <rect class="track" x="0" y="136" width="215" height="16" rx="3"/><rect class="fill" x="0" y="136" width="108" height="16" rx="3"/><text class="val" x="223" y="149">50%</text>
+      </svg>
+      <figcaption>Scores on a test of understanding after learning a new Python library.</figcaption>
+    </figure>
+    <h3>The point</h3>
+    <p>Handing the whole job to an agent costs you the understanding. Asking it to explain keeps nearly all of it. The gap is widest on debugging, the skill you need to check its work.</p>
+    <h3>Example</h3>
+    <p>In Anthropic's 2026 trial, 52 mostly junior developers learned a new library. The AI group averaged 50% against 67% for those who coded by hand, and people who used AI for explanations scored 65% or higher. Source: <a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic, AI assistance and coding skills</a>.</p>
+    <p class="keep"><span>Keep this</span>Let the agent write the code, and make it explain every line you will rely on.</p>
+    <label class="done" for="done-C2-04"><input type="checkbox" id="done-C2-04"> I have read this card</label>
+  </article>
+  </section>
+</main>
+<nav class="bar" aria-label="Card navigation">
+  <button class="nav" id="prev">Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next</button>
+</nav>
+<script>
+(function(){
+var deck=document.getElementById('deck'),slides=[].slice.call(deck.children),count=document.getElementById('count'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),KEY='path-cards-read',read={};
+try{read=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function cid(s){return s.querySelector('.card').id}
+function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+function paint(){
+  var i=idx(),n=slides.filter(function(s){return read[cid(s)]}).length;
+  count.textContent='Card '+(i+1)+' of '+slides.length+' \u00b7 '+n+' read';
+  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);d.classList.toggle('read',!!read[cid(slides[j])])});
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+}
+slides.forEach(function(s,i){
+  var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Go to card '+(i+1));d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  var box=s.querySelector('.done input');
+  if(box){box.checked=!!read[cid(s)];box.addEventListener('change',function(){read[cid(s)]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}paint()})}
+});
+deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint)});
+prev.addEventListener('click',function(){go(idx()-1)});
+next.addEventListener('click',function(){go(idx()+1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+window.addEventListener('resize',paint);
+var h=location.hash.slice(1),t=h&&document.getElementById(h);
+if(t){var k=slides.indexOf(t.closest('.slide'));if(k>0)deck.scrollTo({left:k*deck.clientWidth})}
+paint();
+})();
+</script>
+</body>
+</html>

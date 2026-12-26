@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research analyst learning map</title>
+<meta name="claude:search" content="A learning-path map from on-chain analyst to Bitcoin and digital asset research analyst, built from three parallel classes: statistics, a markets, strategy, portfolio and risk class, and AI engineering. Modules run down three tracks in four stages, lines show where one class unlocks a module in another, and dark capstone bars mark where all three meet. Select a module to see its lab, its artifact and what it needs first, and move the pace slider to see the timeline. A curriculum roadmap or skill tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: three vertical tracks like a transit map. Stages run downward. Capstones are full-width stations where the tracks meet. */
+:root{--bg:#f1f4f1;--surface:#ffffff;--ink:#17211d;--muted:#56645e;--line:#d2dad5;--a:#1c6c88;--b:#a2540e;--c:#6a4c93;--cap:#17211d;--cap-ink:#f1f4f1;--ok:#2e7d4f;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--cap:#e7ede9;--cap-ink:#0f1513;--ok:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--surface:#18211e;--ink:#e7ede9;--muted:#9aa9a2;--line:#2c3935;--a:#62b9d8;--b:#e6a35c;--c:#b9a0e3;--cap:#e7ede9;--cap-ink:#0f1513;--ok:#6cc48d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 64px}
+h1{font:700 clamp(28px,4vw,40px)/1.1 var(--display);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h2{font:600 22px/1.2 var(--display);margin:0 0 8px;text-wrap:balance}
+h3{font:600 18px/1.25 var(--display);margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.a{--k:var(--a)}.b{--k:var(--b)}.c{--k:var(--c)}.cap{--k:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.lede{max-width:65ch;color:var(--muted);font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 0;padding:0;list-style:none}
+.facts li{font-size:14px;color:var(--muted)}
+.facts b{font:500 20px var(--mono);color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+</style>
+<header>
+  <h1>From on-chain analyst to hireable Bitcoin and digital asset research analyst</h1>
+  <p class="lede">Three classes taken side by side: statistics, a class on markets, strategy, portfolio and risk management, and AI engineering. The quantitative skillset stops at intermediate on purpose. The target is a research seat at a digital-asset research group or a crypto fund, and quant researcher, high-frequency and option pricing roles are out of scope.</p>
+  <ul class="facts">
+    <li><b>36</b>modules</li>
+    <li><b>4</b>capstones</li>
+    <li><b>619</b>hours</li>
+    <li><b id="done">0</b>of 36 confirmed</li>
+  </ul>
+</header>
+
+<style>
+.pace{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:24px 0 8px}
+.pace label{font-weight:500}
+.pace input{accent-color:var(--ink);width:min(240px,60vw);vertical-align:middle}
+.pace output{font:500 18px var(--mono);font-variant-numeric:tabular-nums}
+.pace p{margin:0;color:var(--muted);font-size:14px;flex:1 1 260px}
+</style>
+<section class="pace" aria-label="Pace">
+  <div><label for="pace">Average hours a week</label><br><input type="range" id="pace" min="3" max="10" step="1" value="6"> <output id="paceout" for="pace">6</output></div>
+  <p>Weeks will swing between 3 and 10 hours. The slider sets the average, and each stage below shows the month it finishes at that pace.</p>
+</section>
+
+<style>
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start;margin-top:8px}
+.map{position:relative}
+.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.ln{fill:none;stroke:var(--k);stroke-width:1.75;opacity:.75}
+.dot{fill:var(--k)}
+.lanes,.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:34px}
+.lanes{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.lane-h{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font:600 15px var(--display)}
+.lane-h i{font:500 12px var(--mono);font-style:normal;color:var(--bg);background:var(--k);padding:1px 7px;border-radius:4px}
+.lane-h small{margin-left:auto;color:var(--muted);font:400 12px var(--mono)}
+.stage-h{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin:24px 0 10px;position:relative;z-index:1}
+.stage-h b{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.stage-h strong{font:600 17px var(--display)}
+.stage-h span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.cell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start;position:relative;z-index:1}
+.mod{position:relative;appearance:none;text-align:left;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-content:start;min-height:72px;padding:8px 10px 10px;border-radius:6px;border:1px solid color-mix(in srgb,var(--k) 38%,var(--line));border-left:4px solid var(--k);background:color-mix(in srgb,var(--k) 8%,var(--surface))}
+.mod:hover{background:color-mix(in srgb,var(--k) 16%,var(--surface))}
+.mod .id{font:500 12px var(--mono);color:var(--k)}
+.mod .hr{font:400 12px var(--mono);color:var(--muted);justify-self:end;white-space:nowrap}
+.mod .nm{grid-column:1/-1;font-size:13.5px;line-height:1.25;font-weight:500;overflow-wrap:anywhere}
+.st{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);margin-left:6px;vertical-align:baseline}
+[data-st="1"] .st{border-color:var(--k);background:linear-gradient(90deg,var(--k) 50%,transparent 50%)}
+[data-st="2"] .st{border-color:var(--ok);background:var(--ok)}
+.map .cap{grid-column:1/-1;position:relative;z-index:1;appearance:none;cursor:pointer;width:100%;text-align:left;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin-top:14px;padding:12px 14px;border:0;border-radius:6px;background:var(--cap);color:var(--cap-ink)}
+.map .cap b{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.map .cap .nm{font:600 16px var(--display)}
+.map .cap .hr{margin-left:auto;font:400 12px var(--mono);opacity:.85}
+.map .cap .st{border-color:var(--cap-ink)}
+.has-sel .mod:not(.sel):not(.need):not(.unlock),.has-sel .cap:not(.sel):not(.need):not(.unlock){opacity:.34}
+.sel{outline:2px solid var(--ink);outline-offset:2px}
+.mod.sel{background:color-mix(in srgb,var(--k) 24%,var(--surface))}
+.mod.need,.mod.unlock{padding-bottom:22px}
+.mod.need::after,.mod.unlock::after{position:absolute;right:8px;bottom:5px;font:500 10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--k)}
+.mod.need::after{content:"needed first"}
+.mod.unlock::after{content:"unlocked"}
+.mod.unlock{border-style:dashed;border-left-style:solid}
+.panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.panel ul{margin:0 0 12px;padding-left:18px}
+.panel li{margin-bottom:6px;font-size:14.5px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pid{font:500 13px var(--mono);color:var(--bg);background:var(--k);padding:2px 8px;border-radius:4px}
+.ph{font:400 13px var(--mono);color:var(--muted);margin-left:auto}
+.pclass{color:var(--muted);font-size:13.5px}
+.blk{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.blk h4{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.blk p{font-size:14.5px;margin:0}
+.blk .note{color:var(--muted);font-size:13px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{appearance:none;cursor:pointer;font-size:13px;line-height:1.2;padding:4px 8px;border-radius:4px;border:1px solid color-mix(in srgb,var(--k) 45%,var(--line));background:color-mix(in srgb,var(--k) 8%,var(--surface));text-align:left}
+.chip b{font:500 12px var(--mono);color:var(--k);margin-right:4px}
+.chip:hover{background:color-mix(in srgb,var(--k) 18%,var(--surface))}
+.clear{appearance:none;cursor:pointer;margin-top:14px;padding:7px 12px;border-radius:6px;border:1px solid var(--ink);background:none;font-size:14px;font-weight:500}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:0}
+.key span{white-space:nowrap}
+@media (max-width:1020px){.mapwrap{grid-template-columns:minmax(0,1fr)}.panel{top:auto;bottom:0;max-height:44vh;border-radius:10px 10px 0 0;box-shadow:0 -6px 20px rgb(0 0 0 / .14);z-index:4}}
+@media (max-width:760px){.lanes,.row{column-gap:16px}.cell{grid-template-columns:minmax(0,1fr)}.lane-h{flex-wrap:wrap;font-size:13.5px}.lane-h small{margin-left:0}}
+</style>
+<div class="mapwrap">
+<section class="map" id="map" aria-label="Map of modules by class and stage">
+  <svg class="links" id="links" aria-hidden="true"></svg>
+
+  <div class="lanes">
+    <div class="lane-h a"><i>A</i>Statistics and time series<small>160 h</small></div>
+    <div class="lane-h b"><i>B</i>Markets, strategy, portfolio and risk<small>181 h</small></div>
+    <div class="lane-h c"><i>C</i>AI engineering<small>178 h</small></div>
+  </div>
+
+  <div class="stage-h"><b>Stage 1</b><strong>Foundations</strong><span>141 h, done around month <span data-eta="0">5</span></span></div>
+  <div class="row">
+    <div class="cell">
+      <button class="mod a" id="m-A1" data-id="A1" data-st="0"><span class="id">A1</span><span class="hr">6 h<i class="st"></i></span><span class="nm">Returns and fat tails</span></button>
+      <button class="mod a" id="m-A2" data-id="A2" data-st="0"><span class="id">A2</span><span class="hr">8 h<i class="st"></i></span><span class="nm">Probability by simulation</span></button>
+      <button class="mod a" id="m-A3" data-id="A3" data-st="0"><span class="id">A3</span><span class="hr">6 h<i class="st"></i></span><span class="nm">Distributions and the CLT</span></button>
+      <button class="mod a" id="m-A4" data-id="A4" data-st="0"><span class="id">A4</span><span class="hr">20 h<i class="st"></i></span><span class="nm">Tests and multiple testing</span></button>
+    </div>
+    <div class="cell">
+      <button class="mod b" id="m-B1" data-id="B1" data-st="0"><span class="id">B1</span><span class="hr">12 h<i class="st"></i></span><span class="nm">Asset classes and return drivers</span></button>
+      <button class="mod b" id="m-B2" data-id="B2" data-st="0"><span class="id">B2</span><span class="hr">20 h<i class="st"></i></span><span class="nm">Risk and performance metrics</span></button>
+      <button class="mod b" id="m-B3" data-id="B3" data-st="0"><span class="id">B3</span><span class="hr">8 h<i class="st"></i></span><span class="nm">Research workflow</span></button>
+    </div>
+    <div class="cell">
+      <button class="mod c" id="m-C1" data-id="C1" data-st="0"><span class="id">C1</span><span class="hr">15 h<i class="st"></i></span><span class="nm">Reading Python</span></button>
+      <button class="mod c" id="m-C2" data-id="C2" data-st="0"><span class="id">C2</span><span class="hr">15 h<i class="st"></i></span><span class="nm">Directing coding agents</span></button>
+      <button class="mod c" id="m-C3" data-id="C3" data-st="0"><span class="id">C3</span><span class="hr">8 h<i class="st"></i></span><span class="nm">Data plumbing</span></button>
+      <button class="mod c" id="m-C4" data-id="C4" data-st="0"><span class="id">C4</span><span class="hr">8 h<i class="st"></i></span><span class="nm">LLMs and structured outputs</span></button>
+    </div>
+    <button class="cap" id="m-CP1" data-id="CP1" data-st="0"><b>Capstone 1</b><span class="nm">Hardened market note</span><span class="hr">15 h<i class="st"></i></span></button>
+  </div>
+
+  <div class="stage-h"><b>Stage 2</b><strong>Evidence</strong><span>157 h, done around month <span data-eta="1">11</span></span></div>
+  <div class="row">
+    <div class="cell">
+      <button class="mod a" id="m-A5" data-id="A5" data-st="0"><span class="id">A5</span><span class="hr">20 h<i class="st"></i></span><span class="nm">Regression</span></button>
+      <button class="mod a" id="m-A6" data-id="A6" data-st="0"><span class="id">A6</span><span class="hr">20 h<i class="st"></i></span><span class="nm">Random walks and stationarity</span></button>
+      <button class="mod a" id="m-A7" data-id="A7" data-st="0"><span class="id">A7</span><span class="hr">15 h<i class="st"></i></span><span class="nm">Autocorrelation and forecasting</span></button>
+    </div>
+    <div class="cell">
+      <button class="mod b" id="m-B4" data-id="B4" data-st="0"><span class="id">B4</span><span class="hr">25 h<i class="st"></i></span><span class="nm">Backtesting done properly</span></button>
+      <button class="mod b" id="m-B5" data-id="B5" data-st="0"><span class="id">B5</span><span class="hr">15 h<i class="st"></i></span><span class="nm">Strategy families</span></button>
+      <button class="mod b" id="m-B6" data-id="B6" data-st="0"><span class="id">B6</span><span class="hr">12 h<i class="st"></i></span><span class="nm">On-chain signals</span></button>
+    </div>
+    <div class="cell">
+      <button class="mod c" id="m-C5" data-id="C5" data-st="0"><span class="id">C5</span><span class="hr">20 h<i class="st"></i></span><span class="nm">Evals and testing</span></button>
+    </div>
+    <button class="cap" id="m-CP2" data-id="CP2" data-st="0"><b>Capstone 2</b><span class="nm">Pre-registered signal test: on-chain against trend</span><span class="hr">30 h<i class="st"></i></span></button>
+  </div>
+
+  <div class="stage-h"><b>Stage 3</b><strong>Portfolios</strong><span>162 h, done around month <span data-eta="2">18</span></span></div>
+  <div class="row">
+    <div class="cell">
+      <button class="mod a" id="m-A8" data-id="A8" data-st="0"><span class="id">A8</span><span class="hr">20 h<i class="st"></i></span><span class="nm">Volatility modelling</span></button>
+      <button class="mod a" id="m-A9" data-id="A9" data-st="0"><span class="id">A9</span><span class="hr">12 h<i class="st"></i></span><span class="nm">Regimes and structural breaks</span></button>
+      <button class="mod a" id="m-A10" data-id="A10" data-st="0"><span class="id">A10</span><span class="hr">8 h<i class="st"></i></span><span class="nm">Correlation and diversification</span></button>
+    </div>
+    <div class="cell">
+      <button class="mod b" id="m-B7" data-id="B7" data-st="0"><span class="id">B7</span><span class="hr">15 h<i class="st"></i></span><span class="nm">Macro and cross-asset</span></button>
+      <button class="mod b" id="m-B8" data-id="B8" data-st="0"><span class="id">B8</span><span class="hr">20 h<i class="st"></i></span><span class="nm">Sizing and portfolio construction</span></button>
+      <button class="mod b" id="m-B9" data-id="B9" data-st="0"><span class="id">B9</span><span class="hr">15 h<i class="st"></i></span><span class="nm">Asset allocation and Bitcoin's role</span></button>
+      <button class="mod b" id="m-B10" data-id="B10" data-st="0"><span class="id">B10</span><span class="hr">15 h<i class="st"></i></span><span class="nm">Risk management in practice</span></button>
+    </div>
+    <div class="cell">
+      <button class="mod c" id="m-C6" data-id="C6" data-st="0"><span class="id">C6</span><span class="hr">12 h<i class="st"></i></span><span class="nm">Tool use and MCP</span></button>
+      <button class="mod c" id="m-C7" data-id="C7" data-st="0"><span class="id">C7</span><span class="hr">20 h<i class="st"></i></span><span class="nm">Shipping to production</span></button>
+    </div>
+    <button class="cap" id="m-CP3" data-id="CP3" data-st="0"><b>Capstone 3</b><span class="nm">Bitcoin's place in a portfolio</span><span class="hr">25 h<i class="st"></i></span></button>
+  </div>
+
+  <div class="stage-h"><b>Stage 4</b><strong>Breadth</strong><span>159 h, done around month <span data-eta="3">24</span></span></div>
+  <div class="row">
+    <div class="cell">
+      <button class="mod a" id="m-A11" data-id="A11" data-st="0"><span class="id">A11</span><span class="hr">15 h<i class="st"></i></span><span class="nm">Lead-lag and cointegration</span></button>
+      <button class="mod a" id="m-A12" data-id="A12" data-st="0"><span class="id">A12</span><span class="hr">10 h<i class="st"></i></span><span class="nm">Monte Carlo and volatility drag</span></button>
+    </div>
+    <div class="cell">
+      <button class="mod b" id="m-B11" data-id="B11" data-st="0"><span class="id">B11</span><span class="hr">12 h<i class="st"></i></span><span class="nm">Derivatives and market structure</span></button>
+      <button class="mod b" id="m-B12" data-id="B12" data-st="0"><span class="id">B12</span><span class="hr">12 h<i class="st"></i></span><span class="nm">Hiring readiness</span></button>
+    </div>
+    <div class="cell">
+      <button class="mod c" id="m-C8" data-id="C8" data-st="0"><span class="id">C8</span><span class="hr">15 h<i class="st"></i></span><span class="nm">Retrieval</span></button>
+      <button class="mod c" id="m-C9" data-id="C9" data-st="0"><span class="id">C9</span><span class="hr">25 h<i class="st"></i></span><span class="nm">Agents and workflows</span></button>
+      <button class="mod c" id="m-C10" data-id="C10" data-st="0"><span class="id">C10</span><span class="hr">10 h<i class="st"></i></span><span class="nm">Security and guardrails</span></button>
+      <button class="mod c" id="m-C11" data-id="C11" data-st="0"><span class="id">C11</span><span class="hr">15 h<i class="st"></i></span><span class="nm">Machine learning literacy</span></button>
+      <button class="mod c" id="m-C12" data-id="C12" data-st="0"><span class="id">C12</span><span class="hr">15 h<i class="st"></i></span><span class="nm">Cost and monitoring</span></button>
+    </div>
+    <button class="cap" id="m-CP4" data-id="CP4" data-st="0"><b>Capstone 4</b><span class="nm">Research agent with evals</span><span class="hr">30 h<i class="st"></i></span></button>
+  </div>
+</section>
+
+<aside class="panel" id="panel" aria-live="polite">
+  <h3>How to read the map</h3>
+  <ul>
+    <li>Three tracks run downward, one per class. Stages are a default order. Any class can be picked up in any week.</li>
+    <li>A line shows where one class unlocks a module in another. The dot sits on the module being unlocked.</li>
+    <li>Dark bars are capstones. Each one needs modules from all three classes.</li>
+    <li>C1 and C2 power every lab in Classes A and B, so they come first.</li>
+    <li>Select a module to see its lab, its artifact, what it needs and what it unlocks.</li>
+  </ul>
+  <p class="key"><span><i class="st"></i> not started</span><span data-st="1" class="a"><i class="st"></i> in progress</span><span data-st="2"><i class="st"></i> confirmed</span></p>
+</aside>
+</div>
+
+<style>
+section.below{margin-top:44px}
+.sub{color:var(--muted);max-width:65ch}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td .chips{gap:5px}
+</style>
+<section class="below" id="crossings">
+  <h2>Where the classes cross</h2>
+  <p class="sub">These are the only links that restrict order across classes. Everything else can be taken whenever it suits the week.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Learn this first</th><th>It unlocks</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chips"><button class="chip c" data-go="C1"><b>C1</b>Reading Python</button><button class="chip c" data-go="C2"><b>C2</b>Directing coding agents</button></span></td><td>Every lab in Classes A and B</td><td>An agent writes each lab. You predict the result and check the code.</td></tr>
+      <tr><td><span class="chips"><button class="chip a" data-go="A4"><b>A4</b>Tests and multiple testing</button></span></td><td><span class="chips"><button class="chip b" data-go="B2"><b>B2</b>Risk metrics</button><button class="chip b" data-go="B4"><b>B4</b>Backtesting</button></span></td><td>Confidence intervals and trial counting come before any risk number or backtest.</td></tr>
+      <tr><td><span class="chips"><button class="chip a" data-go="A5"><b>A5</b>Regression</button><button class="chip a" data-go="A6"><b>A6</b>Random walks and stationarity</button></span></td><td><span class="chips"><button class="chip b" data-go="B6"><b>B6</b>On-chain signals</button><button class="chip b" data-go="B7"><b>B7</b>Macro and cross-asset</button></span></td><td>They stop overlap-inflated and spurious relationships from passing as signals.</td></tr>
+      <tr><td><span class="chips"><button class="chip a" data-go="A7"><b>A7</b>Autocorrelation and forecasting</button></span></td><td><span class="chips"><button class="chip b" data-go="B5"><b>B5</b>Strategy families</button></span></td><td>Trend and mean-reversion rules are bets on autocorrelation.</td></tr>
+      <tr><td><span class="chips"><button class="chip a" data-go="A8"><b>A8</b>Volatility modelling</button></span></td><td><span class="chips"><button class="chip b" data-go="B10"><b>B10</b>Risk management</button><button class="chip b" data-go="B11"><b>B11</b>Derivatives and market structure</button></span></td><td>Stress tests and implied volatility are both read against how volatility behaves.</td></tr>
+      <tr><td><span class="chips"><button class="chip a" data-go="A10"><b>A10</b>Correlation and diversification</button></span></td><td><span class="chips"><button class="chip b" data-go="B8"><b>B8</b>Sizing and portfolio construction</button></span></td><td>A portfolio weight is only as good as the correlation estimate behind it.</td></tr>
+      <tr><td><span class="chips"><button class="chip a" data-go="A5"><b>A5</b>Regression</button><button class="chip b" data-go="B4"><b>B4</b>Backtesting</button></span></td><td><span class="chips"><button class="chip c" data-go="C11"><b>C11</b>Machine learning literacy</button></span></td><td>A flexible model is judged against a simple baseline and an honest out-of-sample test.</td></tr>
+      <tr><td>Modules from all three classes</td><td><span class="chips"><button class="chip cap" data-go="CP1"><b>CP1</b></button><button class="chip cap" data-go="CP2"><b>CP2</b></button><button class="chip cap" data-go="CP3"><b>CP3</b></button><button class="chip cap" data-go="CP4"><b>CP4</b></button></span></td><td>Each capstone is one published piece that uses statistics, research method and engineering together.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{font-size:16px}
+.card p,.card li{font-size:14.5px}
+.card p:last-child{margin-bottom:0}
+.card .lab{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.rules{margin:14px 0 0;padding-left:20px;max-width:70ch}
+.rules li{margin-bottom:8px}
+</style>
+<section class="below" id="classa">
+  <h2>Class A: half of it is financial time series</h2>
+  <p class="sub">Five of the twelve modules, 82 of 160 hours, deal with series that move through time. Models such as ARIMA and GARCH are fitted by an agent, and you judge the forecast.</p>
+  <div class="cols">
+    <div class="card"><span class="lab">Foundations, 60 h</span><h3>Telling signal from noise</h3><p class="chips"><button class="chip a" data-go="A1"><b>A1</b>Returns and fat tails</button><button class="chip a" data-go="A2"><b>A2</b>Probability by simulation</button><button class="chip a" data-go="A3"><b>A3</b>Distributions and the CLT</button><button class="chip a" data-go="A4"><b>A4</b>Tests and multiple testing</button><button class="chip a" data-go="A5"><b>A5</b>Regression</button></p></div>
+    <div class="card"><span class="lab">Financial time series, 82 h</span><h3>Series that move through time</h3><p class="chips"><button class="chip a" data-go="A6"><b>A6</b>Random walks and stationarity</button><button class="chip a" data-go="A7"><b>A7</b>Autocorrelation and forecasting</button><button class="chip a" data-go="A8"><b>A8</b>Volatility modelling</button><button class="chip a" data-go="A9"><b>A9</b>Regimes and structural breaks</button><button class="chip a" data-go="A11"><b>A11</b>Lead-lag and cointegration</button></p></div>
+    <div class="card"><span class="lab">Portfolio statistics and simulation, 18 h</span><h3>Many assets, many paths</h3><p class="chips"><button class="chip a" data-go="A10"><b>A10</b>Correlation and diversification</button><button class="chip a" data-go="A12"><b>A12</b>Monte Carlo and volatility drag</button></p></div>
+  </div>
+</section>
+
+<section class="below" id="classb">
+  <h2>Class B in four strands</h2>
+  <p class="sub">Bitcoin is the worked example in most labs. Only two of the twelve modules are crypto-native: on-chain signals, and the crypto half of derivatives.</p>
+  <div class="cols">
+    <div class="card"><span class="lab">Markets, 39 h</span><h3>How assets earn returns</h3><p class="chips"><button class="chip b" data-go="B1"><b>B1</b>Asset classes and return drivers</button><button class="chip b" data-go="B7"><b>B7</b>Macro and cross-asset</button><button class="chip b" data-go="B11"><b>B11</b>Derivatives and market structure</button></p></div>
+    <div class="card"><span class="lab">Strategy, 60 h</span><h3>Finding and testing an edge</h3><p class="chips"><button class="chip b" data-go="B3"><b>B3</b>Research workflow</button><button class="chip b" data-go="B4"><b>B4</b>Backtesting done properly</button><button class="chip b" data-go="B5"><b>B5</b>Strategy families</button><button class="chip b" data-go="B6"><b>B6</b>On-chain signals</button></p></div>
+    <div class="card"><span class="lab">Portfolio, 35 h</span><h3>Deciding how much</h3><p class="chips"><button class="chip b" data-go="B8"><b>B8</b>Sizing and portfolio construction</button><button class="chip b" data-go="B9"><b>B9</b>Asset allocation and Bitcoin's role</button></p></div>
+    <div class="card"><span class="lab">Risk management, 35 h</span><h3>Surviving being wrong</h3><p class="chips"><button class="chip b" data-go="B2"><b>B2</b>Risk and performance metrics</button><button class="chip b" data-go="B10"><b>B10</b>Risk management in practice</button></p></div>
+  </div>
+</section>
+
+<section class="below" id="level">
+  <h2>Intermediate, by design</h2>
+  <p class="sub">Enough depth to design, question and defend a quantitative study, with an agent writing the code. No derivations.</p>
+  <div class="cols">
+    <div class="card"><span class="lab">Working level</span><h3>You do these yourself</h3><p>Inference and multiple testing. Regression. Time series on real data: stationarity, forecast scoring, volatility, regimes and lead-lag. Risk numbers with confidence intervals. Honest backtests with costs. Position sizing.</p></div>
+    <div class="card"><span class="lab">Reading level</span><h3>You can question these</h3><p>The insides of ARIMA and GARCH, cointegration tests, mean-variance optimization, factor regression and machine learning. You know what each does and what to ask when a result relies on one.</p></div>
+    <div class="card"><span class="lab">Parked</span><h3>Added only if a role asks</h3><p>Stochastic calculus, option pricing models, purged cross-validation, optimizer mathematics, C++ and low-latency work.</p></div>
+  </div>
+</section>
+
+<section class="below" id="units">
+  <h2>Every module is a lesson, a lab and an artifact</h2>
+  <p class="sub">Labs and artifacts are built when a module starts. The map already names what each one will be.</p>
+  <div class="cols">
+    <div class="card"><span class="lab">Part 1</span><h3>Lesson</h3><p>One or two 90-minute sessions. Each idea starts from a simulation or a Bitcoin chart, and a formula appears only when it carries intuition you will use.</p></div>
+    <div class="card"><span class="lab">Part 2</span><h3>Lab</h3><p>You write down the expected result. An agent writes the code. You reconcile the two and read every line behind a number you would publish.</p></div>
+    <div class="card"><span class="lab">Part 3</span><h3>Artifact</h3><p>An interactive page or tool built for that module, such as a simulator or a dashboard. It joins a library you keep and can show.</p></div>
+    <div class="card"><span class="lab">Then</span><h3>Confirm</h3><p>A module turns green only when you say it is learned, after two checks such as explaining it back or breaking the code on purpose.</p></div>
+  </div>
+</section>
+
+<section class="below" id="switching">
+  <h2>Switching between classes</h2>
+  <ol class="rules">
+    <li>Each module stands alone. It has its own lesson, lab and checks, and it does not assume last week's session is fresh.</li>
+    <li>Switch at the end of a module when you can. If you switch mid-module, leave a three-line note: where you stopped, the prediction still open, and the next step.</li>
+    <li>Every session opens with five minutes on that note.</li>
+    <li>Switch when a crossing blocks the next module, when work needs a topic now, or when a module has stalled for two sessions.</li>
+    <li>With no reason to switch, take the module that unblocks the next capstone.</li>
+    <li>A 3-hour week is two sessions in one class. A 10-hour week is six or seven sessions across all three.</li>
+  </ol>
+</section>
+
+<style>
+.jump{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.jump li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;font-size:14.5px}
+</style>
+<section class="below" id="jump">
+  <h2>When work asks for it</h2>
+  <p class="sub">A question from the desk is a good reason to jump. Select a module here to find it on the map.</p>
+  <ul class="jump">
+    <li>Is this signal real or luck?<span class="chips"><button class="chip a" data-go="A4"><b>A4</b></button><button class="chip b" data-go="B4"><b>B4</b></button></span></li>
+    <li>This metric tracks price.<span class="chips"><button class="chip a" data-go="A6"><b>A6</b></button></span></li>
+    <li>What happens to returns after this reading?<span class="chips"><button class="chip a" data-go="A5"><b>A5</b></button></span></li>
+    <li>Can this series be forecast at all?<span class="chips"><button class="chip a" data-go="A7"><b>A7</b></button></span></li>
+    <li>Does this series lead that one?<span class="chips"><button class="chip a" data-go="A11"><b>A11</b></button></span></li>
+    <li>Is this a new volatility regime?<span class="chips"><button class="chip a" data-go="A8"><b>A8</b></button><button class="chip a" data-go="A9"><b>A9</b></button></span></li>
+    <li>Is this trend, carry or value?<span class="chips"><button class="chip b" data-go="B5"><b>B5</b></button></span></li>
+    <li>What is macro doing to Bitcoin?<span class="chips"><button class="chip b" data-go="B7"><b>B7</b></button></span></li>
+    <li>How big should the position be?<span class="chips"><button class="chip b" data-go="B2"><b>B2</b></button><button class="chip b" data-go="B8"><b>B8</b></button></span></li>
+    <li>How much Bitcoin belongs in a portfolio?<span class="chips"><button class="chip a" data-go="A10"><b>A10</b></button><button class="chip b" data-go="B8"><b>B8</b></button><button class="chip b" data-go="B9"><b>B9</b></button></span></li>
+    <li>What happens to the book in a crash?<span class="chips"><button class="chip b" data-go="B10"><b>B10</b></button></span></li>
+    <li>Is the basis trade worth it?<span class="chips"><button class="chip b" data-go="B11"><b>B11</b></button></span></li>
+    <li>What is options skew saying?<span class="chips"><button class="chip b" data-go="B11"><b>B11</b></button></span></li>
+    <li>Someone claims a model predicts price.<span class="chips"><button class="chip c" data-go="C11"><b>C11</b></button></span></li>
+    <li>Can I publish this agent-written number?<span class="chips"><button class="chip c" data-go="C1"><b>C1</b></button><button class="chip c" data-go="C2"><b>C2</b></button></span></li>
+    <li>Can I trust this AI-written note?<span class="chips"><button class="chip c" data-go="C4"><b>C4</b></button><button class="chip c" data-go="C5"><b>C5</b></button></span></li>
+    <li>This pipeline has to run unattended.<span class="chips"><button class="chip c" data-go="C3"><b>C3</b></button><button class="chip c" data-go="C7"><b>C7</b></button><button class="chip c" data-go="C12"><b>C12</b></button></span></li>
+    <li>This agent is getting tool access.<span class="chips"><button class="chip c" data-go="C6"><b>C6</b></button><button class="chip c" data-go="C10"><b>C10</b></button></span></li>
+  </ul>
+</section>
+
+<section class="below" id="targets">
+  <h2>Where this leads</h2>
+  <div class="cols">
+    <div class="card"><span class="lab">Main target</span><h3>Digital-asset research groups</h3><p>Asset managers and ETF issuers with a digital-asset desk, such as Fidelity Digital Assets. Its <a href="https://www.career.com/job/fidelity-investments-careers/research-analyst-fidelity-digital-assets/6bfb56d4-653a-4d34-bf2b-e43e1c958548">research analyst posting</a> asks for on-chain fluency and clear writing, with statistics and some Python as an advantage.</p><p>Best evidence: <span class="chips"><button class="chip cap" data-go="CP2"><b>CP2</b>Signal test</button><button class="chip cap" data-go="CP3"><b>CP3</b>Bitcoin's place in a portfolio</button></span></p></div>
+    <div class="card"><span class="lab">Main target</span><h3>Crypto funds with a trading desk</h3><p>Funds like Avenir. The desk wants tested signals, risk numbers and sizing, delivered by systems it can trust to run without supervision.</p><p>Best evidence: <span class="chips"><button class="chip cap" data-go="CP1"><b>CP1</b>Hardened market note</button><button class="chip cap" data-go="CP4"><b>CP4</b>Research agent</button></span></p></div>
+    <div class="card"><span class="lab">Stretch</span><h3>Multi-asset wealth managers</h3><p>Firms like Wealthsimple. Its <a href="https://careers.inovia.vc/companies/wealthsimple/jobs/79876716-senior-analyst-quantitative-research">quantitative research posting</a> asks for linear algebra and optimization beyond this plan's level. The portfolio and risk strands of Class B narrow that gap, and the way in is digital-asset coverage for allocators.</p><p>Best evidence: <span class="chips"><button class="chip cap" data-go="CP3"><b>CP3</b>Bitcoin's place in a portfolio</button><button class="chip b" data-go="B9"><b>B9</b>Asset allocation</button><button class="chip b" data-go="B10"><b>B10</b>Risk management</button></span></p></div>
+  </div>
+  <p class="sub" style="margin-top:18px;font-size:13.5px">Plan dated 15 December 2026. Hours assume fast passes through A1 to A3 and through the parts of B11 you already know, so the timeline gets re-timed after Stage 1. Status rings change when a module is confirmed.</p>
+</section>
+
+</div>
+<script>
+(function(){
+var M={
+A1:{n:'Returns and fat tails',h:6,s:'Foundations',own:'Log versus simple returns, and why the average BTC day misleads.',lab:'Plot BTC daily returns against a normal curve and count the days beyond 4 standard deviations.',art:'Fat-tail explorer: a histogram you can stretch from daily to monthly returns.',needs:[]},
+A2:{n:'Probability by simulation',h:8,s:'Foundations',own:'Conditional probability and base rates.',lab:'Simulate a leveraged long and estimate liquidation odds at 2x, 5x and 10x.',art:'Liquidation odds simulator.',needs:[]},
+A3:{n:'Distributions and the CLT',h:6,s:'Foundations',own:'Why monthly returns look normal and daily returns do not.',lab:'Fit a normal and a Student-t to daily returns, then compare predicted with actual 10% down days.',art:'Central limit playground: watch averages of fat-tailed draws settle.',needs:[]},
+A4:{n:'Tests and multiple testing',h:20,s:'Foundations',own:'What a p-value is, and why 100 random signals produce about 5 that look significant.',lab:'Backtest 200 random signals, crown the best one, then show it is noise.',art:'False discovery machine: choose how many signals to try and see the best fake Sharpe.',needs:['A1','A2','A3']},
+A5:{n:'Regression',h:20,s:'Foundations',own:'How overlapping returns inflate significance, and what overfitting looks like.',lab:'Regress forward BTC returns on MVRV z-score at 1, 7 and 30 days, with and without overlap correction.',art:'Overlap inflation demo.',needs:['A4']},
+A6:{n:'Random walks and stationarity',h:20,s:'Financial time series',own:'The random walk as the baseline model, square-root-of-time scaling, and spurious regression between trending series.',lab:'Regress independent random walks on each other 1,000 times, then repeat with realized cap and price.',art:'Spurious correlation generator.',needs:['A5']},
+A7:{n:'Autocorrelation and forecasting',h:15,s:'Financial time series',own:'What autocorrelation shows, ARIMA at reading level, and the rule that a forecast must beat a naive baseline out of sample.',lab:'Forecast a BTC series with a naive rule and a fitted ARIMA, scored walk-forward.',art:'Forecast scoreboard.',needs:['A6']},
+A8:{n:'Volatility modelling',h:20,s:'Financial time series',own:'Volatility clusters while returns do not. EWMA, realized volatility, and GARCH known by what it does.',lab:'Score EWMA and GARCH one-day forecasts against realized volatility.',art:'Volatility forecast scorecard.',needs:['A7']},
+A9:{n:'Regimes and structural breaks',h:12,s:'Financial time series',own:'Regime models and change points. Regimes are labelled with hindsight, so real-time calls are weaker than the chart suggests.',lab:'Fit a two-state regime model on returns and funding, then compare its real-time calls with its hindsight labels.',art:'Regime timeline.',needs:['A8']},
+A10:{n:'Correlation and diversification',h:8,s:'Portfolio statistics and simulation',own:'What correlation and covariance say about a portfolio, and why optimized weights are fragile.',lab:'Rebuild a three-asset portfolio on resampled history and watch the best weights swing.',art:'Diversification explorer.',needs:['A4']},
+A11:{n:'Lead-lag and cointegration',h:15,s:'Financial time series',own:'Cross-correlation, Granger causality and what it does not prove, and cointegrated pairs and spreads.',lab:'Test whether price leads on-chain activity or the reverse, then test a spot and futures pair for cointegration.',art:'Lead-lag explorer.',needs:['A6','A7']},
+A12:{n:'Monte Carlo and volatility drag',h:10,s:'Portfolio statistics and simulation',own:'Simulating price paths, and why the median path lags the mean. This is where the class stops.',lab:'Simulate 10,000 price paths at BTC-like volatility and compare the mean path with the median.',art:'Volatility drag simulator with a leverage dial.',needs:['A6']},
+B1:{n:'Asset classes and return drivers',h:12,s:'Markets',own:'What equities, bonds, commodities, currencies and digital assets each pay for. Rates and risk premia.',lab:'Build one return-and-risk table across asset classes, with BTC as one row among them.',art:'Asset class scoreboard.',needs:[]},
+B2:{n:'Risk and performance metrics',h:20,s:'Risk management',own:'Why Sharpe flatters fat-tailed returns, how to read a drawdown, and why CVaR beats VaR.',lab:'Risk card for BTC, equities, bonds and a 60/40 portfolio, with bootstrapped intervals.',art:'Risk card dashboard.',needs:['A4']},
+B3:{n:'Research workflow',h:8,s:'Strategy',own:'The hypothesis and the number of variants are written down before any test runs.',lab:'Pre-register one research idea from your current work.',art:'Research log template.',needs:[]},
+B4:{n:'Backtesting done properly',h:25,s:'Strategy',own:'Lookahead, point-in-time data, costs, out-of-sample testing, and discounting a result for the number of tries.',lab:'Bug zoo: shift a signal one day forward and watch Sharpe jump, then add costs and watch it shrink.',art:'Backtest bug zoo you can switch on bug by bug.',needs:['A4','B3']},
+B5:{n:'Strategy families',h:15,s:'Strategy',own:'Trend, carry, value and mean reversion: what each one is paid for and when it fails.',lab:'Run a trend rule and a carry rule on BTC and on one traditional asset, with costs.',art:'Strategy family cards.',needs:['B4','A7']},
+B6:{n:'On-chain signals',h:12,s:'Strategy',own:'On-chain valuation metrics as a slow value-style signal. Levels versus changes, revised series, and what the evidence says.',lab:'Build MVRV, SOPR and exchange-flow signals three ways each and log every variant.',art:'Signal evidence table.',needs:['A5','A6','B4']},
+B7:{n:'Macro and cross-asset',h:15,s:'Markets',own:'Rates, the dollar and liquidity. Beta and correlation regimes. Factor regression at reading level.',lab:'Rolling BTC beta to the Nasdaq-100 and the dollar index, split by rate regime.',art:'Rolling beta dashboard.',needs:['A5','A6']},
+B8:{n:'Sizing and portfolio construction',h:20,s:'Portfolio',own:'Volatility targeting, fractional Kelly and risk budgeting. Mean-variance as an idea, and why it is unstable.',lab:'Compare buy-and-hold with a volatility-targeted sleeve, then build a risk-budgeted mix of stocks, bonds and BTC.',art:'Sizing explorer.',needs:['B2','A10']},
+B9:{n:"Asset allocation and Bitcoin's role",h:15,s:'Portfolio',own:'Strategic versus tactical allocation, rebalancing, and how an allocator sizes a BTC or ETF sleeve.',lab:'Add a 1% to 5% BTC sleeve to a 60/40 portfolio with rebalancing rules.',art:'Allocation rationale memo.',needs:['B1','B2']},
+B10:{n:'Risk management in practice',h:15,s:'Risk management',own:'Drawdown limits, stress tests and scenarios, leverage and liquidation, liquidity and counterparty risk.',lab:'Stress a portfolio through March 2020, May 2021 and November 2022, then set limits that would have held.',art:'Stress test dashboard.',needs:['B2','A8']},
+B11:{n:'Derivatives and market structure',h:12,s:'Markets',own:'Futures basis and carry as paid risk. Implied versus realized volatility and skew as information. ETF flows. No pricing models.',lab:'Backtest cash-and-carry with crash episodes, then chart implied against realized volatility.',art:'Derivatives reading guide.',needs:['B4','A8']},
+B12:{n:'Hiring readiness',h:12,own:'Presenting a study in five minutes and defending its validation.',lab:'Two timed take-home cases.',art:'Recorded five-minute presentation.',needs:['CP2']},
+C1:{n:'Reading Python',h:15,own:'Trace a function and predict its output. Spot date, index and shift errors. Reading, with a few hand-written drills.',lab:'Annotate an agent-written script line by line and find three planted bugs.',art:'Code-reading field guide.',needs:[]},
+C2:{n:'Directing coding agents',h:15,own:'Spec-first prompts, small diffs, and a known-answer test for every numeric function.',lab:'Have an agent write a returns-and-drawdown module after you write the expected numbers.',art:'Agent spec template.',needs:['C1']},
+C3:{n:'Data plumbing',h:8,own:'Repeatable pulls, and validation for missing days, duplicates and restated values. Reading SQL.',lab:'Scheduled pull of on-chain, funding and volatility data into DuckDB with validation checks.',art:'Data health page.',needs:['C2']},
+C4:{n:'LLMs and structured outputs',h:8,own:'Model outputs are probabilistic, so they need schemas and checks.',lab:'Turn a metrics table into a validated market-note object.',art:'Market-note schema.',needs:['C2']},
+C5:{n:'Evals and testing',h:20,own:'Golden datasets, judge-model biases and regression evals.',lab:'Write 40 eval cases: numbers must match the database and claims must cite a tool output.',art:'Eval scoreboard.',needs:['C2','C4']},
+C6:{n:'Tool use and MCP',h:12,own:'Which tools are read-only, and why.',lab:'Build an MCP server that exposes your tested statistics functions as read-only tools.',art:'Statistics MCP server.',needs:['C4']},
+C7:{n:'Shipping to production',h:20,own:'What containers, schedulers and CI each do. Secrets stay out of code and tests run before deploy.',lab:'Put a capstone page on a schedule with CI.',art:'Deployment runbook.',needs:['C3']},
+C8:{n:'Retrieval',h:15,own:'Measure retrieval quality before trusting answers.',lab:'Build a searchable index over your published notes with a 30-question test set.',art:'Retrieval test set.',needs:['C4']},
+C9:{n:'Agents and workflows',h:25,own:'When a fixed pipeline beats an agent, and how to bound loops and budgets.',lab:'First version of the Capstone 4 research agent.',art:'Agent loop diagram.',needs:['C5','C6']},
+C10:{n:'Security and guardrails',h:10,own:'Prompt injection and least-privilege tools.',lab:'Hide an instruction in a document the agent reads and see whether it obeys.',art:'Red-team report.',needs:['C9']},
+C11:{n:'Machine learning literacy',h:15,own:'Train, validation and test splits, and why a flexible model finds patterns in noise. Enough to question a machine-learning claim.',lab:'Have an agent fit a gradient-boosted model to forward returns and compare it with a plain regression, in and out of sample.',art:'Model comparison card.',needs:['A5','B4']},
+C12:{n:'Cost and monitoring',h:15,own:'Token budgets, data-freshness checks and drift alerts.',lab:'Add monitoring to the Capstone 4 agent.',art:'Monitoring dashboard.',needs:['C7']},
+CP1:{n:'Hardened market note',h:15,what:'An existing QFI Labs pipeline gains bootstrapped intervals, known-answer tests and a step that checks every number in the AI-written note against the data.',who:'Crypto funds with a trading desk',needs:['A1','A2','A3','A4','B2','C1','C2','C3','C4']},
+CP2:{n:'Pre-registered signal test: on-chain against trend',h:30,what:'Hypotheses are written before testing. An on-chain valuation signal is tested against trend and carry baselines, with overlap-corrected statistics, walk-forward testing and costs. The study reports how many variants were tried and publishes negative results too.',who:'Digital-asset research groups and crypto funds',needs:['A4','A5','A6','A7','B3','B4','B5','B6','C2','C5']},
+CP3:{n:"Bitcoin's place in a portfolio",h:25,what:'How large a BTC sleeve belongs in a 60/40 portfolio under volatility targeting and a simple risk budget, with correlation regimes, rebalancing, stress tests and risk limits. Shipped as a scheduled page.',who:'Allocator-facing research at asset managers, ETF issuers and wealth managers',needs:['A8','A9','A10','B2','B7','B8','B9','B10','C7']},
+CP4:{n:'Research agent with evals',h:30,what:'An agent takes a research question, pulls data through MCP tools, runs a pre-registered test and drafts a note with every number traced to a tool output. An eval suite and red-team tests score it.',who:'Crypto funds and research teams that build with AI',needs:['B4','C4','C5','C6','C9','C10']}
+};
+var CROSS=[['A4','B2'],['A4','B4'],['A5','B6'],['A6','B6'],['A5','B7'],['A6','B7'],['A7','B5'],['A10','B8'],['A8','B10'],['A8','B11'],['A5','C11'],['B4','C11']];
+var CLN={a:'Class A, Statistics and time series',b:'Class B, Markets, strategy, portfolio and risk',c:'Class C, AI engineering'};
+var STN=['Not started','In progress','Confirmed'];
+var STAGE=[141,298,460,619];
+var map=document.getElementById('map'),svg=document.getElementById('links'),panel=document.getElementById('panel'),rest=panel.innerHTML,sel=null;
+function cls(id){return id.indexOf('CP')===0?'cap':id.charAt(0).toLowerCase()}
+function el(id){return document.getElementById('m-'+id)}
+var unlocks={};
+Object.keys(M).forEach(function(id){M[id].needs.forEach(function(n){(unlocks[n]=unlocks[n]||[]).push(id)})});
+
+function box(e){var r=e.getBoundingClientRect(),m=map.getBoundingClientRect();return{l:r.left-m.left,r:r.right-m.left,t:r.top-m.top,b:r.bottom-m.top,cx:r.left-m.left+r.width/2,cy:r.top-m.top+r.height/2,h:r.height}}
+function curve(a,b){
+  var A=box(el(a)),B=box(el(b)),ca=cls(a),cb=cls(b),x1,y1,x2,y2,k,d;
+  if(ca==='cap'||cb==='cap'){
+    x1=x2=(ca==='cap'?B.cx:A.cx);
+    if(B.cy>A.cy){y1=A.b;y2=B.t}else{y1=A.t;y2=B.b}
+    d='M'+x1+' '+y1+'L'+x2+' '+y2;
+  }else if(ca===cb&&Math.abs(A.cy-B.cy)>A.h/2){
+    x1=A.cx;x2=B.cx;
+    if(B.cy>A.cy){y1=A.b;y2=B.t}else{y1=A.t;y2=B.b}
+    k=Math.max(14,Math.abs(y2-y1)/2)*(y2>y1?1:-1);
+    d='M'+x1+' '+y1+'C'+x1+' '+(y1+k)+','+x2+' '+(y2-k)+','+x2+' '+y2;
+  }else{
+    y1=A.cy;y2=B.cy;
+    if(B.cx>A.cx){x1=A.r;x2=B.l}else{x1=A.l;x2=B.r}
+    k=Math.max(14,Math.abs(x2-x1)/2)*(x2>x1?1:-1);
+    d='M'+x1+' '+y1+'C'+(x1+k)+' '+y1+','+(x2-k)+' '+y2+','+x2+' '+y2;
+  }
+  return{d:d,x:x2,y:y2};
+}
+function draw(){
+  var edges=[],s='';
+  if(sel){M[sel].needs.forEach(function(n){edges.push([n,sel])});(unlocks[sel]||[]).forEach(function(u){edges.push([sel,u])})}
+  else edges=CROSS;
+  edges.forEach(function(e){
+    if(!el(e[0])||!el(e[1]))return;
+    var c=curve(e[0],e[1]),k=cls(e[0])==='cap'||cls(e[1])==='cap'?'cap':cls(e[0]);
+    s+='<path class="ln '+k+'" d="'+c.d+'"/><circle class="dot '+k+'" cx="'+c.x+'" cy="'+c.y+'" r="3.5"/>';
+  });
+  svg.innerHTML=s;
+}
+function chip(id){return '<button class="chip '+cls(id)+'" data-go="'+id+'"><b>'+id+'</b>'+M[id].n+'</button>'}
+function blk(t,x){return '<div class="blk"><h4>'+t+'</h4><p>'+x+'</p></div>'}
+function render(id){
+  var o=M[id],c=cls(id),needs=o.needs,outs=unlocks[id]||[],st=+el(id).getAttribute('data-st')||0,power=(id==='C1'||id==='C2');
+  var h='<div class="phead"><span class="pid '+c+'">'+id+'</span><span class="ph">'+o.h+' h</span></div><h3>'+o.n+'</h3>';
+  if(c==='cap'){h+='<p class="pclass">Capstone, '+STN[st].toLowerCase()+'</p>'+blk('What gets built',o.what)+blk('Speaks to',o.who)}
+  else{h+='<p class="pclass">'+CLN[c]+(o.s?', '+o.s.toLowerCase()+' strand':'')+', '+STN[st].toLowerCase()+'</p>'+blk('You own',o.own)+blk('Lab',o.lab)+blk('Artifact',o.art)}
+  h+='<div class="blk"><h4>Needs first</h4>'+(needs.length?'<p class="chips">'+needs.map(chip).join('')+'</p>':'<p>Nothing. Start any time.</p>')+((c==='a'||c==='b')?'<p class="note">Plus C1 and C2, which power every lab.</p>':'')+'</div>';
+  h+='<div class="blk"><h4>Unlocks</h4>'+(outs.length?'<p class="chips">'+outs.map(chip).join('')+'</p>':(power?'':'<p>Nothing further.</p>'))+(power?'<p class="note">Every lab in Classes A and B.</p>':'')+'</div>';
+  h+='<button class="clear" data-clear="1">Show all crossings</button>';
+  panel.innerHTML=h;panel.scrollTop=0;
+}
+function select(id){
+  sel=(id&&id!==sel)?id:null;
+  map.classList.toggle('has-sel',!!sel);
+  [].forEach.call(map.querySelectorAll('.sel,.need,.unlock'),function(e){e.classList.remove('sel','need','unlock')});
+  if(!sel){panel.innerHTML=rest;draw();return}
+  var c=cls(sel);
+  el(sel).classList.add('sel');
+  M[sel].needs.forEach(function(n){el(n)&&el(n).classList.add('need')});
+  (unlocks[sel]||[]).forEach(function(n){el(n)&&el(n).classList.add('unlock')});
+  if(c==='a'||c==='b'){el('C1').classList.add('need');el('C2').classList.add('need')}
+  if(sel==='C1'||sel==='C2'){[].forEach.call(map.querySelectorAll('.mod.a,.mod.b'),function(e){e.classList.add('unlock')})}
+  render(sel);draw();
+}
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-id],[data-go],[data-clear]');
+  if(!t)return;
+  if(t.hasAttribute('data-clear')){sel&&select(sel);return}
+  if(t.hasAttribute('data-id')){select(t.getAttribute('data-id'));return}
+  var id=t.getAttribute('data-go');
+  if(sel!==id)select(id);
+  el(id).scrollIntoView({block:'center',behavior:'smooth'});
+});
+
+var pace=document.getElementById('pace'),out=document.getElementById('paceout');
+function eta(){
+  var h=+pace.value;out.textContent=h;
+  STAGE.forEach(function(s,i){[].forEach.call(document.querySelectorAll('[data-eta="'+i+'"]'),function(e){e.textContent=Math.round(s/h/4.33)})});
+  try{localStorage.setItem('lm-pace',h)}catch(e){}
+}
+try{var saved=+localStorage.getItem('lm-pace');if(saved>=3&&saved<=10)pace.value=saved}catch(e){}
+pace.addEventListener('input',eta);eta();
+
+document.getElementById('done').textContent=map.querySelectorAll('.mod[data-st="2"]').length;
+draw();
+if(window.ResizeObserver)new ResizeObserver(draw).observe(map);
+window.addEventListener('load',draw);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
