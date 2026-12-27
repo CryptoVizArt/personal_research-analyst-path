@@ -15,7 +15,7 @@ Each lesson is five cards. The lesson link opens it as a page on GitHub. The car
 | Day | Lesson | Cards |
 | --- | --- | --- |
 | 2 | [1. From prices to returns](lessons/01-from-prices-to-returns.md)<br>[card deck](lessons/01-from-prices-to-returns.html) | `A1-01` A price is a level. A return is what you can compare<br>`A1-02` Simple returns and log returns answer different questions<br>`A1-03` A 50% loss needs a 100% gain<br>`A1-04` The average day overstates what a holder earned<br>`A1-05` Returns grow with time, volatility with its square root |
-| 5 | [2. Fat tails](lessons/02-fat-tails.md)<br>[card deck](lessons/02-fat-tails.html) | `A1-06` Most days are quiet and a few are enormous<br>`A1-07` The normal curve expects a 4-sigma day once in 43 years<br>`A1-08` One percent of the days make a fifth of the risk<br>`A1-09` Ten days made most of eight years<br>`A1-10` Tails thin out as the horizon grows |
+| 5 | [2. Fat tails](lessons/02-fat-tails.md)<br>[card deck](lessons/02-fat-tails.html) | `A1-06` Most days are quiet and a few are enormous<br>`A1-07` The normal curve expects a 4-sigma day once in 43 years<br>`A1-08` One percent of the days make a fifth of the risk<br>`A1-09` Ten days made most of eight years<br>`A1-10` Tails usually thin out as the horizon grows |
 
 ## Numbers and charts
 

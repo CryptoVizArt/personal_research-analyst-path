@@ -32,11 +32,11 @@ return ≈ income + growth of the cash flow + change in valuation
 | --- | --- | --- |
 | Stocks | dividends, growing with earnings | price ÷ earnings |
 | Bonds | fixed coupons | yield moves |
-| Gold, commodities | none | all of it |
+| Gold and other spot commodities | none | all of it |
 | Currencies | interest rate gap | exchange rate |
 | Bitcoin | none | all of it |
 
-The rest of this lesson takes the rows one at a time.
+The rest of this lesson takes stocks, bonds, gold and Bitcoin in turn.
 
 ### Worked example
 
@@ -119,11 +119,11 @@ Concept: bond returns · Card 3 · 9 min
 
 ### The point
 
-A bond pays fixed coupons and returns your money at the end. If you hold it for about its life, your return is close to the yield you bought at, whatever rates do in between. Across 1,080 starting months the two had a correlation of 0.96.
+A bond pays fixed coupons and returns your money at the end. Hold bonds for about as long as they run and your return lands close to the yield you started with, even if rates move in between. Across 1,080 starting months the two had a correlation of 0.96.
 
 ### How it works
 
-When rates rise the bond's price falls, and the coupons are then reinvested at the higher rate. Over a horizon close to the bond's life the two effects roughly cancel. The average gap between starting yield and the next decade's return was 0.8 percentage points.
+Each dot follows an investor who keeps a 10-year bond by swapping into a new one every month. When rates rise the bond's price falls, and the coupons are then reinvested at the higher rate. Over a horizon close to the bond's life the two effects roughly cancel. The average gap between starting yield and the next decade's return was 0.8 percentage points.
 
 ### Worked example
 
@@ -135,7 +135,7 @@ Three starting points.
 | December 2015 | 2.2% | 1.0% over 10 years |
 | July 2020 | 0.6% | −2.7% to December 2025 |
 
-July 2020 was the lowest yield in the data, and the five years after it lost money as rates rose. At the end of 2025 the yield was 4.1%. That figure is the best single forecast of what a 10-year Treasury returns from here.
+July 2020 was the lowest yield in the data, and the five years after it lost money as rates rose. At the end of 2025 the yield was 4.1%. That is the simplest good forecast of what 10-year Treasuries return per year from here.
 
 > **Common mistake.** Forecasting bond returns from past bond returns. The high returns of the 1980s came from yields falling out of the teens, which cannot happen from 4%.
 
@@ -149,7 +149,7 @@ July 2020 was the lowest yield in the data, and the five years after it lost mon
 
 Concept: commodity returns · Card 4 · 9 min
 
-> **Predict first.** Gold peaked at \$675 in January 1980. In which year did it next reach that level after inflation?
+> **Predict first.** Gold averaged \$675 in January 1980, its peak month. In which year did it next reach that level after inflation?
 
 ![Gold price after inflation in December 2025 dollars, from 1971 to 2025](figures/B1-04.svg)
 
@@ -168,7 +168,7 @@ Since the US ended the dollar's link to gold in August 1971, the price went from
 | Return in dollars | 8.8% |
 | Return after inflation | 4.8% |
 
-The average is respectable. The path explains why few investors earned it.
+The average is respectable. The path shows how hard it was to earn.
 
 ### Worked example
 
@@ -180,7 +180,7 @@ The average is respectable. The path explains why few investors earned it.
 
 After inflation, gold lost 83% of its value from the 1980 peak to its low and needed 45 years to get back.
 
-> **Common mistake.** Calling gold an inflation hedge for a holding period of 10 or 20 years. It kept up with prices over half a century and fell far behind them for most of that time.
+> **Common mistake.** Calling gold an inflation hedge for a holding period of 10 or 20 years. Over half a century it beat inflation comfortably, and a buyer in January 1980 trailed inflation for 45 years.
 
 **Keep this:** With no cash flow, the return is whatever the next buyer pays.
 
@@ -200,7 +200,7 @@ Concept: digital asset returns · Card 5 · 10 min
 
 ### The point
 
-Bitcoin pays no coupon, dividend or earnings. Its return is the change in what the market will pay for the network, divided among a growing number of coins. On the map from card 1 it sits with gold and currencies.
+Bitcoin pays no coupon, dividend or earnings. Its return is the change in what the market will pay for the network, divided among a growing number of coins. In the table on card 1 it sits with gold.
 
 ### How it works
 
@@ -225,7 +225,7 @@ About 81% of the stock index's price gain traces to earnings growth. For Bitcoin
 
 > **Common mistake.** Borrowing equity language such as "cheap" or "expensive" without a cash flow behind it. On-chain ratios such as MVRV compare price with what holders paid, which module B6 tests as a signal. They do not measure income.
 
-**Keep this:** With no cash flow, every return is a change in valuation.
+**Keep this:** With no cash flow, the return is a change in valuation, less new supply.
 
 <sub>Sources: [Coin Metrics community data](https://github.com/coinmetrics/data), Bitcoin daily prices (CC BY-NC 4.0), market value and supply. [Robert Shiller's S&amp;P 500 data](https://github.com/datasets/s-and-p-500) (monthly averages).</sub>
 

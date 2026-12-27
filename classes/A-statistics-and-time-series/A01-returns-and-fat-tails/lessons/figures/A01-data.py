@@ -89,6 +89,8 @@ sq = (lr ** 2).sort_values(ascending=False)
 top = int(round(n * 0.01))
 zc = stats.norm.isf(0.005)
 out["tail_share"] = {"days": top, "btc": round(float(sq.iloc[:top].sum() / sq.sum()), 6), "normal": round(float(2 * (zc * stats.norm.pdf(zc) + stats.norm.sf(zc))), 6)}
+one, others = float(sq.iloc[0]), float(sq.iloc[1:].mean())
+out["crash_share_90d"] = round(one / (one + 89 * others), 6)      # the worst day inside 90 otherwise average days
 order = r.sort_values()
 worst10, best10 = order.index[:10], order.index[-10:]
 out["best_worst"] = {"hold": round(growth, 2), "no_best10": round(float((1 + r.drop(best10)).prod()), 2), "no_worst10": round(float((1 + r.drop(worst10)).prod()), 2),
@@ -101,6 +103,12 @@ for name, win in (("2018-2025", W), ("2013-2025", slice("2013-01-01", "2025-12-3
         s = s[win].dropna()
         rows.append([label, int(len(s)), round(float(stats.kurtosis(s)), 2), round(float(stats.skew(s)), 2)])
     out["kurt_" + name] = rows
+
+gaps = np.array([min(abs((d - w).days) for w in worst10) for d in r.index])
+out["near_worst_share"] = round(float((gaps <= 30).mean()), 6)       # share of all days within 30 days of a worst-10 day
+mo13 = np.log(resample(px, "ME")).diff()["2013-01-01":"2025-12-31"]
+topm = mo13.abs().idxmax()
+out["kurt_monthly_2013_without_top"] = [day(topm)[:7], round(float(np.exp(mo13[topm]) - 1), 6), round(float(stats.kurtosis(mo13.drop(topm))), 2)]
 
 for k, v in out.items():
     print(f"{k}: {v}")

@@ -43,7 +43,9 @@ Names created inside a function, such as `change`, exist only while it runs.
 
 ### Worked example
 
-The script prints 1.1201: Bitcoin returned +112.0% in 2024. Now swap the two arguments.
+The script prints 1.1201, a gain of 112.0% from the first close of 2024 to the last. The return for the calendar year is usually measured from the last close of 2023, \$42,217, which gives +121.2%. The function is the same and the inputs decide what it measures.
+
+Now swap the two arguments.
 
 | Call | Result |
 | --- | ---: |
@@ -70,7 +72,7 @@ Concept: indentation · Card 12 · 9 min
 ```text
  1  def worst_fall(prices):
  2      peak = prices[0]
- 3      worst = 0
+ 3      worst = 0.0
  4      for p in prices:
  5          peak = max(peak, p)
  6          dd = p / peak - 1
@@ -82,7 +84,7 @@ Concept: indentation · Card 12 · 9 min
 
 ### The point
 
-Python has no braces. The indentation of a line says which block it belongs to. Lines 5 to 8 are indented under `for`, so they repeat on every pass. Line 8 should not be among them: a `return` inside the loop ends the function on the first pass.
+Python does not mark blocks with braces. The indentation of a line says which block it belongs to. Lines 5 to 8 are indented under `for`, so they repeat on every pass. Line 8 should not be among them: a `return` inside the loop ends the function on the first pass.
 
 ### How it works
 
@@ -102,7 +104,7 @@ Call both versions on `[63446, 37643, 32395, 29767, 66062]`, five closes from Ap
 | As written | 0.0 | stops after the first price, which is its own peak |
 | Line 8 moved left | −0.5308 | sees all five prices |
 
-The correct answer is a fall of −53.1%. The broken version reports no drawdown at all, and inside a larger report a 0.0 in one cell is easy to pass over.
+The correct answer is a fall of 53.1%. The broken version reports no drawdown at all, and inside a larger report a 0.0 in one cell is easy to pass over.
 
 > **Common mistake.** Checking the logic and skipping the layout. In Python the layout is part of the logic.
 
@@ -156,7 +158,7 @@ The first keeps the highest price seen so far. The second measures how far the c
 
 On pass 5 the price sets a new peak and `dd` goes back to 0. `worst` is the smaller of −53.1% and 0, so it stays at −53.1%. The loop remembers the fall after the price has recovered.
 
-> **Common mistake.** Putting a starting value inside the loop. If `worst = 0` sat in the block, it would be wiped on every pass and only the last price would count.
+> **Common mistake.** Putting a starting value inside the loop. If `worst = 0.0` sat in the block, it would be wiped on every pass and only the last price would count.
 
 **Keep this:** Write one row per pass and the loop explains itself.
 
@@ -192,7 +194,7 @@ An `if` runs its block when the condition is True and the `else` block otherwise
 | `>` and `>=` | greater, or greater or equal |
 | `<` and `<=` | less, or less or equal |
 | `==` and `!=` | equal, or not equal |
-| any of them with NaN | never |
+| any of them with NaN | never, except `!=`, which is always True |
 
 ### Worked example
 

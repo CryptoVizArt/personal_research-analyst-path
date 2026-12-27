@@ -233,19 +233,19 @@ Concept: missing values · Card 10 · 10 min
 
 ### The point
 
-NaN, short for "not a number", is how pandas marks an empty cell. Any sum, ratio or comparison that touches a NaN gives NaN or False. The 200-day average has 199 of them at the start, and a table that joins a long column with a shorter one has them wherever the shorter one is missing.
+NaN, short for "not a number", is how pandas marks an empty cell. Arithmetic on a NaN gives NaN, and asking whether it is above, below or equal to something gives False. The 200-day average has 199 of them at the start, and a table that joins a long column with a shorter one has them wherever the shorter one is missing.
 
 ### How it works
 
 | You see | With empty cells it |
 | --- | --- |
 | `x.mean()` in pandas | skips them without saying so |
-| `np.mean(x)` in numpy | returns nan |
+| `np.mean(x.to_numpy())` | returns nan |
 | `len(x)` | counts every row |
 | `x.count()` | counts the filled rows only |
 | `x.dropna()` | removes every row with an empty cell |
 
-The same data can therefore give two different averages, depending on which library computes it.
+The same data can therefore give two different averages. A pandas column skips its empty cells. Turned into a plain numpy array, it does not.
 
 ### Worked example
 
@@ -259,7 +259,7 @@ Line 2 prints 199: the average is first available on 2 February 2011. Line 5 pri
 
 The exchange inflow series starts on 24 April 2011, so `dropna()` removed 280 rows of price history. Any statistic computed afterwards describes a shorter period than the price column suggests.
 
-For the first week of January 2024, the mean of the seven daily returns is nan in numpy and −0.04% in pandas, because the first return is empty.
+For the first week of January 2024, the mean of the seven daily returns is nan as a numpy array and −0.04% as a pandas column, because the first return is empty.
 
 > **Common mistake.** Not counting rows. A `dropna()` or a join can remove a year of data and the script still runs.
 

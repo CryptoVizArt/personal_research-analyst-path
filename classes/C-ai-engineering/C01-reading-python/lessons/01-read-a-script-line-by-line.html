@@ -181,10 +181,10 @@ figure .scroll{margin:0}figure table{font-size:12.5px}figure td,figure th{paddin
     <h3>How it works</h3>
     <div class="scroll"><table><thead><tr><th>Type</th><th>Example</th><th>In market code</th></tr></thead><tbody><tr><td><code>int</code></td><td>365</td><td>counts and positions</td></tr><tr><td><code>float</code></td><td>0.0202</td><td>prices and returns</td></tr><tr><td><code>str</code></td><td>"2024-01-02"</td><td>labels, and anything not yet parsed</td></tr><tr><td><code>bool</code></td><td>True</td><td>the result of a comparison</td></tr></tbody></table></div><p><code>type(b)</code> tells you which one you have. For a table, <code>df.dtypes</code> lists the type of every column.</p>
     <h3>Worked example</h3>
-    <p>Prices exported with thousands separators arrive as text. Compare two of them.</p><pre class="code"><span class="ln"> 1</span>  prices = ["9800", "44049"]
+    <p>Prices exported with thousands separators arrive as text. Ask for the higher of two.</p><pre class="code"><span class="ln"> 1</span>  prices = ["9,800", "44,049"]
 <span class="ln"> 2</span>  print(max(prices))
-<span class="out">    9800</span></pre><p>Text is compared character by character, and "9" comes after "4". So the "highest price" is 9800. A sort, a maximum or a filter on such a column gives wrong answers without any warning.</p><p>The Coin Metrics file has one such column: <code>time</code> loads as text. Card 16 shows what that breaks.</p>
-    <p class="mistake"><b>Common mistake.</b> Assuming a column that looks numeric is numeric. One stray comma or blank turns the whole column into text.</p>
+<span class="out">    9,800</span></pre><p>Text is compared character by character, and "9" comes after "4". So the "highest price" is 9,800. A sort, a maximum or a filter on such a column gives wrong answers without any warning.</p><p>The Coin Metrics file has one such column: <code>time</code> loads as text. Card 16 shows what that breaks.</p>
+    <p class="mistake"><b>Common mistake.</b> Assuming a column that looks numeric is numeric. One price written as 44,941, or one <code>n.a.</code>, turns the whole column into text. A truly empty cell does not: it becomes <code>nan</code> and the column stays numeric.</p>
     <p class="keep"><span>Keep this</span>Check the type before you trust the arithmetic.</p>
     <p class="src">Sources: <a href="https://github.com/coinmetrics/data">Coin Metrics community data</a>, Bitcoin daily prices (CC BY-NC 4.0). <a href="https://docs.python.org/3/tutorial/introduction.html">Python tutorial, an informal introduction</a>.</p>
     <label class="done" for="done-C1-03"><input type="checkbox" id="done-C1-03"> I have read this card</label>

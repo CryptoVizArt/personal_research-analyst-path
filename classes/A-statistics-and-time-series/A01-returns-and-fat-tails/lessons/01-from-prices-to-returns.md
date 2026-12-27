@@ -143,9 +143,9 @@ The last cycle, in three dates.
 | --- | --- | --- |
 | 8 November 2021 | \$67,542 | the high |
 | 9 November 2022 | \$15,758 | −76.7% in 366 days |
-| 4 March 2024 | above the high | +328.6% in 481 days |
+| 4 March 2024 | above the high | more than +328.6% in 481 days |
 
-In log returns the fall and the recovery are the same size: ln(15,758 ÷ 67,542) = -1.455 on the way down and +1.455 on the way back. That symmetry is why long price charts are drawn on a log scale.
+In log returns the fall and the recovery are the same size: ln(15,758 ÷ 67,542) = −1.455 on the way down and +1.455 on the way back. That symmetry is why long price charts are drawn on a log scale.
 
 > **Common mistake.** Averaging −50% and +50% to zero. A fall of 50% followed by a gain of 50% leaves 75 cents of every dollar.
 
@@ -167,15 +167,17 @@ Concept: arithmetic and geometric mean · Card 4 · 10 min
 
 ### The point
 
-The arithmetic mean describes a typical day. The compound rate, also called the geometric mean, describes what the money did. Volatility pulls the second below the first, and for Bitcoin the gap is large.
+The arithmetic mean describes the average day. The compound rate, also called the geometric mean, describes what the money did. Volatility pulls the second below the first, and for Bitcoin the gap is large.
 
 ### How it works
 
 ```text
-compound growth ≈ average return − variance ÷ 2
+growth in log terms ≈ average return − variance ÷ 2
 ```
 
-A gain of 10% followed by a loss of 10% averages zero and leaves you 1% down. Every swing costs a little, and the cost grows with the square of the swing. Bitcoin's daily volatility of 3.46% works out to a drag of about 22% a year.
+A gain of 10% followed by a loss of 10% averages zero and leaves you 1% down. Every swing costs a little, and the cost grows with the square of the swing. Bitcoin's daily volatility of 3.46% works out to a drag of about 21.8% a year.
+
+That leaves 44.6% − 21.8% = 22.8% in log terms, or e<sup>0.228</sup> − 1 = 25.6% a year. The true figure, below, is 25.8%.
 
 ### Worked example
 
@@ -189,7 +191,7 @@ Check it against the prices.
 | Compound rate | 6.29<sup>1/8</sup> − 1 = 25.8% a year |
 | Average day × 365 | 44.6% a year |
 
-If 44.6% had compounded for 8 years the price would have grown 19× to about \$266,000. It grew 6.3×. The median day was only +0.08%, so even the typical day was smaller than the average.
+If 44.6% had compounded for 8 years the price would have grown 19× to about \$266,000. It grew 6.3×. The median day was only +0.08%, so the typical day was smaller than the average one.
 
 > **Common mistake.** Annualising an average daily return and reading it as the yearly gain to expect. Backtest reports do this often.
 
@@ -211,7 +213,7 @@ Concept: annualising · Card 5 · 9 min
 
 ### The point
 
-An average return adds up over time, so a year holds 365 daily averages. Volatility does not add. When returns on different days are independent, the variance adds, and volatility grows with the square root of time.
+An average log return adds up over time, so a year holds 365 daily averages. Volatility does not add. When returns on different days are independent, the variance adds, and volatility grows with the square root of time.
 
 ### How it works
 
@@ -231,7 +233,7 @@ Bitcoin trades every day, so the year has 365 periods. Stocks use 252.
 
 The three answers above come from different data and land within 1.5 points of each other. That agreement is evidence that, on this window, one day's return told you little about the next.
 
-The rule also runs backwards. At 66% yearly volatility, an ordinary day is 66% ÷ √365 = 3.46%. At the end-2025 price of \$87,517 that is about \$3,020 a day, before anything unusual happens.
+The rule also runs backwards. At 66% yearly volatility, a one-standard-deviation day is 66% ÷ √365 = 3.46%. At the end-2025 price of \$87,517 that is about \$3,020. Most days are smaller than that, as the next lesson shows.
 
 > **Common mistake.** Multiplying volatility by time. 3.46% × 365 gives 1,261%, which is not a volatility of anything.
 

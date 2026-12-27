@@ -112,7 +112,7 @@ Concept: correlation · Card 13 · 9 min
 
 ### The point
 
-Correlation runs from −1 to +1 and measures how closely two return series move together. Bitcoin's correlation with stocks was 0.41. With gold it was −0.03, which is no relationship at all. On monthly data the "digital gold" label does not show up.
+Correlation runs from −1 to +1 and measures how closely two return series move together. Bitcoin's correlation with stocks was 0.41. With gold it was −0.03, which is close to no relationship. On monthly data the "digital gold" label does not show up.
 
 ### How it works
 
@@ -149,7 +149,7 @@ Run the same sum with a correlation of 1 and nothing is removed.
 
 ---
 
-## B1-14 · Bitcoin's correlation with stocks has risen
+## B1-14 · Bitcoin's measured correlation with stocks has risen
 
 Concept: changing correlation · Card 14 · 9 min
 
@@ -176,13 +176,13 @@ A rolling correlation uses only the most recent 36 months and moves forward one 
 
 ### Worked example
 
-Before reading a story into the line, check how precisely 36 months can measure a correlation. The standard error is roughly (1 − r²) ÷ √n.
+Before reading a story into the line, check whether the rise from 0.31 to 0.53 is larger than the measurement error. Each half has 72 months, and the standard error of a correlation is roughly (1 − r²) ÷ √n.
 
-1. With r = 0.4 and n = 36: (1 − 0.16) ÷ 6 = 0.14.
-2. For the gap between two such estimates: 0.14 × √2 = 0.20.
-3. The gap between the low and the high: 0.57 − 0.20 = 0.37, or 1.9 standard errors.
+1. With r = 0.4 and n = 72: (1 − 0.16) ÷ 8.49 = 0.10.
+2. For the gap between two such estimates: 0.10 × √2 = 0.14.
+3. The gap itself: 0.53 − 0.31 = 0.22, or 1.6 standard errors.
 
-The rise is likely real and not beyond doubt. The smaller wiggles are well inside the noise. These cards do not test why it rose.
+The usual bar is 2, so the rise is suggestive and unproven. Comparing the lowest and highest points of the chart would look more convincing and mean less, because those two points were picked for being extreme.
 
 > **Common mistake.** Sizing a position today from a correlation averaged over a decade, or treating every turn in a rolling line as a regime change.
 
@@ -225,7 +225,7 @@ Nothing between the two dates enters the formula. A start at a cycle low gives t
 | November 2021 | \$60,685 | 9.8% | 11.5% |
 | December 2022 | \$16,937 | 73.8% | 22.2% |
 
-Bitcoin beat stocks from five of the six dates and trailed them from November 2021. Its figures range from 10% to 74% a year, while stocks stay between 11% and 22%. That spread is itself a risk measure.
+Bitcoin beat stocks from five of the six dates and trailed them from November 2021. Its figures range from 10% to 74% a year, while stocks stay between 11% and 22%. A spread that wide is a sign of how much risk was taken.
 
 > **Common mistake.** Charts that begin "since the 2022 low" or "since the 2021 high". Each one is true and each was chosen.
 

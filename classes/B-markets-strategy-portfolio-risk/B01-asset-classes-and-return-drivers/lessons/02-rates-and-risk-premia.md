@@ -20,7 +20,7 @@ Concept: risk-free rate and real yield · Card 6 · 9 min
 
 ### The point
 
-Lending to the US government carries no default risk in dollars, so its yield is the return you can have without taking a view. Every risky asset is judged by what it pays above that. Subtract inflation and you have the real yield, which is what safe lending adds to purchasing power.
+Lending to the US government is treated as free of default risk, so its yield is the return you can lock in by holding to maturity. Every risky asset is judged by what it pays above that. Subtract inflation and you have the real yield, which is what safe lending adds to purchasing power.
 
 ### How it works
 
@@ -28,7 +28,7 @@ Lending to the US government carries no default risk in dollars, so its yield is
 real yield ≈ yield − inflation
 ```
 
-The strict risk-free rate is the Treasury bill, which matures in months. These cards use the 10-year yield because a long free history exists for it.
+The strict risk-free rate is the Treasury bill, which matures in months. These cards use the 10-year yield because a long free history exists for it. Sold before maturity, a 10-year bond can still lose money, as the next lesson shows.
 
 | December | Yield | Inflation | Real yield |
 | --- | ---: | ---: | ---: |
@@ -41,7 +41,7 @@ The strict risk-free rate is the Treasury bill, which matures in months. These c
 
 The yield peaked at 15.3% in September 1981 and bottomed at 0.6% in July 2020. In 10 of the 66 Decembers since 1960 the real yield was negative, so safe lending lost purchasing power.
 
-The real yield is also the cost of holding something that pays nothing. At −5.6% in 2021, gold or Bitcoin gave up no income against Treasuries. At +1.5% at the end of 2025, holding them means passing up a positive real return.
+The real yield is also the cost of holding something that pays nothing. At −5.6% in 2021, Treasuries were losing purchasing power, so holding gold or Bitcoin cost little in forgone income. At +1.5% at the end of 2025, holding them means passing up a positive real return.
 
 > **Common mistake.** Judging a return without the safe rate of its time. An 8% year was a poor result in 1981, when Treasuries paid 14%, and an excellent one in 2020.
 
@@ -63,7 +63,7 @@ Concept: equity risk premium · Card 7 · 10 min
 
 ### The point
 
-Stocks returned 10.4% a year over the century and Treasuries 4.8%. The gap of 5.7 points is the equity risk premium. It exists because stocks lose the most in recessions, when investors can least afford it, and they demand to be paid for that.
+Stocks returned 10.4% a year over the century and Treasuries 4.8%. The gap of 5.7 points is the equity risk premium. The usual explanation is that stocks lose the most in recessions, when investors can least afford it, so they demand to be paid for holding them.
 
 ### How it works
 
@@ -172,7 +172,7 @@ Look at the range column before using this. The most expensive group produced an
 
 At the end of 2025 CAPE was 40, higher than in 98% of months since 1926. The table says the odds for the coming decade are below average. It does not say when.
 
-> **Common mistake.** Using valuation to time the market. An expensive market stayed expensive, and kept rising, for the whole decade after 2015.
+> **Common mistake.** Using valuation to time the market. From December 2015 to December 2025 CAPE never fell below 24, so the market sat in the most expensive group for ten years while it returned 11.2% a year after inflation.
 
 **Keep this:** Valuation shifts the odds for the next decade. It does not call the next year.
 

@@ -24,7 +24,7 @@ Concept: dates · Card 16 · 9 min
 
 ### The point
 
-The script prints ['10/1/2021', '11/15/2021', '2/1/2021']. February comes last. The values are text, and text is sorted character by character, so "1" sorts before "2" whatever the month. Until a column is parsed into real dates, sorting, slicing by year and resampling are all wrong or fail outright.
+The script prints ['10/1/2021', '11/15/2021', '2/1/2021']. February comes last. The values are text, and text is sorted character by character, so "1" sorts before "2" whatever the month. Until a column is parsed into real dates, sorting can be wrong, and slicing by year and resampling fail.
 
 ### How it works
 
@@ -34,7 +34,7 @@ The script prints ['10/1/2021', '11/15/2021', '2/1/2021']. February comes last. 
 | Parsed dates | 2/1/2021, 10/1/2021, 11/15/2021 | yes |
 | Text, year-month-day | 2021-02-01, 2021-10-01, 2021-11-15 | yes |
 
-The year-month-day format sorts correctly even as text, which is why data vendors use it. Parsing is one argument: `pd.read_csv(file, parse_dates=["time"])`.
+The year-month-day format sorts correctly even as text, which makes it the safest way to store a date. Parsing is one argument: `pd.read_csv(file, parse_dates=["time"])`.
 
 ### Worked example
 
@@ -94,11 +94,11 @@ Daily data has a quieter version of the same problem. Bitcoin trades 365 days a 
 
 | Next line | Effect |
 | --- | --- |
-| `dropna()` | deletes every weekend move from Bitcoin's history |
-| `ffill()` | copies Friday's stock price forward, creating zero returns |
-| nothing | correlations use only the days both have |
+| `dropna()` on the prices | folds Bitcoin's weekend move into its Monday return |
+| `ffill()` on the prices | copies Friday's stock price forward, creating zero returns |
+| `dropna()` on the returns | deletes Bitcoin's weekend moves altogether |
 
-All three run without error and each gives a different correlation between the two assets.
+All three run without error, and each can give a different correlation between the two assets.
 
 > **Common mistake.** Not printing the row count after a join. A join that keeps 3 rows and a join that keeps 3,000 both return a table.
 
@@ -214,7 +214,8 @@ Concept: reviewing a script · Card 20 · 10 min
  3  ma = px.rolling(200).mean()
  4  sig = px > ma
  5  strat = sig * ret
- 6  print(strat.mean() * 365)
+ 6  strat = strat["2018":"2025"]
+ 7  print(strat.mean() * 365)
 ```
 
 *An agent-written backtest of a 200-day trend rule. One line is wrong.*
@@ -241,7 +242,7 @@ Question 3 finds it. Line 4 builds the signal from today's close. Line 5 multipl
 | With `shift(1)` | 31.6% | 0.67 |
 | Buy and hold | 44.6% | 0.68 |
 
-The corrected rule earned less than holding, with about the same Sharpe ratio. The bug acted on only 65 days of 2,922, the days on which price crossed its average, and that was enough to more than double the result. Question 4 finds a second, smaller issue: the first 199 rows have no average and are silently treated as "not held".
+The corrected rule earned less than holding, with about the same Sharpe ratio. The bug acted on only 65 days of 2,922, the days on which price crossed its average, and that was enough to more than double the result. Question 4 finds a second issue: the first 199 rows of the price history have no average and are silently treated as "not held". They fall before 2018, so they do no harm here. On the full history they would.
 
 > **Common mistake.** Reviewing a script only when its result looks wrong. This one looked good, and good results are the ones nobody checks.
 

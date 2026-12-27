@@ -76,7 +76,7 @@ P(up, given up yesterday) = days with both ÷ days after an up day
 
 ### Worked example
 
-Direction barely remembers the day before. Size does. Call a move of more than 5% in either direction a big day.
+An up day was followed by another up day less often than a down day was, a gap of 7 points. Size carries over far more strongly. Call a move of more than 5% in either direction a big day.
 
 | Condition | Days counted | Big days | Chance |
 | --- | ---: | ---: | ---: |
@@ -105,7 +105,7 @@ Concept: base rates and signals · Card 3 · 10 min
 
 ### The point
 
-A signal is worth what it adds to the base rate. Bitcoin fell more than 5% on 5.5% of all days. On days that began below the 200-day average the figure was 5.8%. The signal moved the odds by a third of a percentage point.
+A signal is worth what it adds to the base rate. Bitcoin fell more than 5% on 5.5% of all days. On days that began below the 200-day average the figure was 5.8%. The signal moved the odds by 0.3 of a percentage point.
 
 ### How it works
 
@@ -146,7 +146,7 @@ Concept: reversing a condition · Card 4 · 9 min
 
 ### The point
 
-"Given a crash, price was below its average" and "given price below its average, a crash" sound alike and differ by a factor of eight. Research notes usually report the first. A position needs the second.
+"Given a crash, price was below its average" and "given price below its average, a crash" sound alike and differ by a factor of eight. Research notes often report the first. A position needs the second.
 
 ### How it works
 
@@ -213,7 +213,7 @@ The check against history uses all 2,832 overlapping 90-day windows from 2018 to
 | 30% or more | 19.6% | 19.2% |
 | 40% or more | 11.3% | 7.9% |
 
-The two agree at 30% and part at 40%. Shuffling the days breaks up the clusters of bad days seen on card 2, so the simulation has too few deep falls.
+The two agree at 30%. The simulation gives more 20% falls than history and fewer 40% falls. That is what you would expect from shuffling, which breaks up the clusters of large days seen on card 2. The history column is soft too: 2,832 overlapping windows hold only about 31 that do not share days.
 
 A simulation also has its own noise. With 2,000 paths instead of 20,000, twenty repeat runs gave answers from 17.6% to 20.5%.
 

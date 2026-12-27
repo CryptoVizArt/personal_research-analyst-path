@@ -130,11 +130,11 @@ Take the single worst day, 12 March 2020, with a log return of −47.1%.
 | Sum of all 2,922 squared returns | 3.490 |
 | Share from that one day | 6.3% |
 
-One day in 2,922 carried 6.3% of eight years of variance. A volatility estimate from a window that contains such a day is mostly a record of that day.
+One day in 2,922 carried 6.3% of eight years of variance. In a shorter window it takes over: among 90 otherwise average days, that one day would be 69% of the variance.
 
 > **Common mistake.** Reading a volatility figure as a steady property of the asset. Ask which few days are inside the window that produced it.
 
-**Keep this:** Volatility is set by the few largest days.
+**Keep this:** A few large days carry an outsized share of volatility.
 
 <sub>Sources: [Coin Metrics community data](https://github.com/coinmetrics/data), Bitcoin daily prices (CC BY-NC 4.0).</sub>
 
@@ -156,7 +156,7 @@ Remove 10 days out of 2,922 and the eight-year result changes from 6.3× to 1.5�
 
 ### How it works
 
-Returns multiply. Taking out a +18% day divides the final value by 1.18, and the 10 best days together are worth a factor of 4.1.
+Returns multiply. Taking out a +18.5% day divides the final value by 1.185, and the 10 best days together are worth a factor of 4.1.
 
 | Best days | Return | Worst days | Return |
 | --- | ---: | --- | ---: |
@@ -164,11 +164,11 @@ Returns multiply. Taking out a +18% day divides the final value by 1.18, and the
 | 8 February 2021 | +18.3% | 5 February 2018 | −17.0% |
 | 25 October 2019 | +16.1% | 13 June 2022 | −16.8% |
 
-The best and worst days sit close together: 4 of the 10 best days came within 30 days of one of the 10 worst. A rule that steps aside in turmoil tends to miss both.
+Some of the best days come right beside the worst: 4 of the 10 best fell within 30 days of one of the 10 worst, where chance alone would put about 2. A rule that steps aside in turmoil risks missing some of the best days too.
 
 ### Worked example
 
-Missing both sets leaves 10.1×, more than holding. The 10 worst days were larger than the 10 best, so avoiding turmoil altogether would have paid in this sample.
+Missing both sets leaves 10.1×, more than holding. The 10 worst days were larger than the 10 best, so skipping all 20 would have paid in this sample.
 
 That is a statement about 20 days. A timing rule tested on this window is really being tested on whether it was in or out on those 20 days, which is far too few to tell skill from luck.
 
@@ -180,7 +180,7 @@ That is a statement about 20 days. A timing rule tested on this window is really
 
 ---
 
-## A1-10 · Tails thin out as the horizon grows
+## A1-10 · Tails usually thin out as the horizon grows
 
 Concept: time aggregation · Card 10 · 9 min
 
@@ -196,7 +196,7 @@ Add up enough separate days and their extremes partly cancel. Weekly returns hav
 
 ### How it works
 
-A monthly return is the sum of about 30 daily log returns. One wild day is a large share of a day and a small share of a month.
+A monthly return is the sum of about 30 daily log returns. One wild day is the whole of a daily return and a small part of a monthly one.
 
 | Horizon | Returns | Excess kurtosis | Skewness |
 | --- | ---: | ---: | ---: |
@@ -213,11 +213,11 @@ Now look at the sample sizes. The monthly figure rests on 96 months. Start the w
 | 2018 to 2025 | 96 | 0.13 |
 | 2013 to 2025 | 156 | 10.09 |
 
-Tail statistics need far more data than averages, and a longer horizon leaves you with fewer data points. Both effects are true at once.
+One month does most of that. Bitcoin rose 451% in November 2013, and without that month the figure for 2013 to 2025 drops to 1.72. Tail statistics need far more data than averages, and a longer horizon leaves you with fewer data points.
 
 > **Common mistake.** Declaring monthly Bitcoin returns "normal" on the strength of 96 months, or setting a monthly risk limit from daily tail statistics.
 
-**Keep this:** Longer horizons have thinner tails, and fewer data points to prove it.
+**Keep this:** Longer horizons usually have thinner tails, and fewer data points to prove it.
 
 <sub>Sources: [Coin Metrics community data](https://github.com/coinmetrics/data), Bitcoin daily prices (CC BY-NC 4.0).</sub>
 

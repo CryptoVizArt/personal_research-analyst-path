@@ -105,6 +105,8 @@ out["cape"] = {"n": int(len(cs)), "corr": round(float(cs["cape"].corr(cs["fwd"])
                "buckets": [[round(float(g["cape"].min()), 1), round(float(g["cape"].max()), 1), pct(g["fwd"].mean()), pct(g["fwd"].min()), pct(g["fwd"].max())] for _, g in cs.groupby("bucket")],
                "now": round(float(CAPE["2025-12"]), 1), "share_of_history_below_now": pct((CAPE["1926-01":"2025-12"] < CAPE["2025-12"]).mean()),
                "cape_2015_12": round(float(CAPE["2015-12"]), 1), "fwd_2015_12": pct(fwd_real["2015-12"])}
+out["cape"]["min_2015_2025"] = round(float(CAPE["2015-12":"2025-12"].min()), 1)
+out["bond"]["lowest_yield_month"] = str(Y.idxmin())
 s0 = "1970-12"
 out["real"] = {"cpi_multiple": round(float(CPI[b] / CPI[s0]), 2), "inflation": pct(cagr(CPI, s0, b)),
                "rows": [[name, pct(cagr(s, s0, b)), pct((1 + cagr(s, s0, b)) / (1 + cagr(CPI, s0, b)) - 1)] for name, s in (("Stocks", STOCK), ("Bonds", BOND), ("Gold", GOLD))]}

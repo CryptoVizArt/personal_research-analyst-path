@@ -134,20 +134,20 @@ Every value has a type, and the type decides what `*`, `+` and `<` do. Doubling 
 
 ### Worked example
 
-Prices exported with thousands separators arrive as text. Compare two of them.
+Prices exported with thousands separators arrive as text. Ask for the higher of two.
 
 ```text
- 1  prices = ["9800", "44049"]
+ 1  prices = ["9,800", "44,049"]
  2  print(max(prices))
 
-prints: 9800
+prints: 9,800
 ```
 
-Text is compared character by character, and "9" comes after "4". So the "highest price" is 9800. A sort, a maximum or a filter on such a column gives wrong answers without any warning.
+Text is compared character by character, and "9" comes after "4". So the "highest price" is 9,800. A sort, a maximum or a filter on such a column gives wrong answers without any warning.
 
 The Coin Metrics file has one such column: `time` loads as text. Card 16 shows what that breaks.
 
-> **Common mistake.** Assuming a column that looks numeric is numeric. One stray comma or blank turns the whole column into text.
+> **Common mistake.** Assuming a column that looks numeric is numeric. One price written as 44,941, or one `n.a.`, turns the whole column into text. A truly empty cell does not: it becomes `nan` and the column stays numeric.
 
 **Keep this:** Check the type before you trust the arithmetic.
 
